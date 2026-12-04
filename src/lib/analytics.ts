@@ -1,0 +1,58 @@
+export type WhatsAppLocation =
+  | "hero_desktop"
+  | "hero_mobile"
+  | "header"
+  | "process"
+  | "guarantee"
+  | "footer"
+  | "not_found"
+  | "lightbox";
+
+export type SocialNetwork = "Instagram" | "Facebook" | "Google";
+
+export type AnalyticsEventMap = {
+  whatsapp_click: {
+    location: WhatsAppLocation;
+  };
+  budget_whatsapp_submit: {
+    environments_count: number;
+    has_custom_other: boolean;
+    project_stage: string;
+  };
+  maps_click: {
+    location: "footer_desktop" | "footer_mobile";
+  };
+  google_reviews_click: {
+    location:
+      | "hero_desktop"
+      | "hero_mobile"
+      | "guarantee_desktop"
+      | "guarantee_mobile"
+      | "footer_desktop"
+      | "footer_mobile";
+  };
+  social_click: {
+    network: SocialNetwork;
+    location:
+      | "header_mobile"
+      | "hero_desktop"
+      | "hero_mobile"
+      | "footer_desktop"
+      | "footer_mobile";
+  };
+};
+
+export function trackEvent<K extends keyof AnalyticsEventMap>(
+  eventName: K,
+  params: AnalyticsEventMap[K]
+): void {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+    return;
+  }
+
+  try {
+    window.gtag("event", eventName, params);
+  } catch {
+    // Nunca interrompe navegação externa se analytics falhar
+  }
+}
