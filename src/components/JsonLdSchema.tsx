@@ -1,4 +1,5 @@
 import { jlhContent } from "@/data/jlh-content";
+import { HOME_FAQS } from "@/data/materials-reviews-faq";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/site-config";
 
 const SERVED_CITIES = [
@@ -186,6 +187,18 @@ export function JsonLdSchema() {
           "@type": "ImageObject",
           url: `${OG_IMAGE_URL}?v=3`,
         },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: HOME_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };

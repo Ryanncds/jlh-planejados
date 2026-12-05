@@ -1144,6 +1144,64 @@ a {
     width: 85%;
   }
 
+  .jlh-swatch-wood {
+    background-image:
+      repeating-linear-gradient(
+        88deg,
+        rgba(20, 14, 8, 0.08) 0px,
+        rgba(20, 14, 8, 0.08) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        92deg,
+        rgba(255, 244, 226, 0.06) 0px,
+        rgba(255, 244, 226, 0.06) 2px,
+        transparent 2px,
+        transparent 11px
+      ),
+      linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.14) 100%);
+  }
+
+  .jlh-swatch-matte {
+    background-image: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(0, 0, 0, 0.06) 100%
+    );
+  }
+
+  .jlh-swatch-btn {
+    border: 1px solid rgba(28, 25, 22, 0.14);
+    border-radius: 6px;
+    background-color: #FAF8F4;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+  }
+  .jlh-swatch-btn:hover {
+    border-color: rgba(28, 25, 22, 0.34);
+  }
+  .jlh-swatch-btn:active {
+    transform: scale(0.98);
+  }
+  .jlh-swatch-btn--on {
+    border-color: #1C1916;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 1px #1C1916;
+  }
+
+  .jlh-faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 280ms var(--ease-editorial);
+  }
+  .jlh-faq-panel--open {
+    grid-template-rows: 1fr;
+  }
+  .jlh-faq-inner {
+    overflow: hidden;
+  }
+
   .jlh-xmas-hero-glow {
     background-image:
       radial-gradient(
@@ -1215,6 +1273,8 @@ a {
   .luxury-arrow-in,
   .luxury-arrow-diag-out,
   .luxury-arrow-diag-in,
+  .jlh-faq-panel,
+  .jlh-swatch-btn,
   .btn-ghost-arch,
   .chip-arch,
   .input-arch,

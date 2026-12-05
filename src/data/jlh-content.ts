@@ -132,6 +132,7 @@ export const jlhContent = {
     items: [
       { label: "Sobre", href: "#sobre" },
       { label: "Ambientes", href: "#ambientes" },
+      { label: "Materiais", href: "#materiais" },
       { label: "Processo", href: "#processo" },
       { label: "Garantia", href: "#garantia" },
       { label: "Contato", href: "#contato" },

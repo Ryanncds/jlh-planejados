@@ -4,6 +4,8 @@ export type WhatsAppLocation =
   | "header"
   | "process"
   | "guarantee"
+  | "materials_studio"
+  | "faq_section"
   | "footer"
   | "not_found"
   | "lightbox";
@@ -28,6 +30,7 @@ export type AnalyticsEventMap = {
       | "hero_mobile"
       | "guarantee_desktop"
       | "guarantee_mobile"
+      | "reviews_section"
       | "footer_desktop"
       | "footer_mobile";
   };

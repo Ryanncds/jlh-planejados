@@ -1,4 +1,9 @@
 import { jlhContent } from "@/data/jlh-content";
+import {
+  HOME_FAQS,
+  PROVENANCE_BRANDS,
+} from "@/data/materials-reviews-faq";
+import { SEO_LANDING_PAGES } from "@/data/seo-landing-pages";
 import { SITE_URL } from "@/lib/site-config";
 
 export const VALID_MARKDOWN_ROUTES = new Set(["/", "/privacidade", "/cookies"]);
@@ -75,10 +80,22 @@ export function buildHomeMarkdown(): string {
     "",
     processMd,
     "",
-    `## Garantia e pós-venda`,
+    `## Materiais, ferragens e garantia`,
     "",
+    `- **Chapas e fitas:** ${PROVENANCE_BRANDS.boards.join(", ")} (MDF 15mm e 18mm via distribuição especializada como ${PROVENANCE_BRANDS.distributor}).`,
+    `- **Ferragens:** ${PROVENANCE_BRANDS.hardware.join(", ")} (corrediças ocultas, telescópicas e dobradiças slow motion).`,
     `- **${guarantees.warrantyLabel}:** ${guarantees.warrantySummary}`,
     `- **${guarantees.afterSalesLabel}:** ${guarantees.afterSalesSummary}`,
+    "",
+    `## Dúvidas frequentes`,
+    "",
+    ...HOME_FAQS.map((faq) => `- **${faq.question}** ${faq.answer}`),
+    "",
+    `## Guias por ambiente e cidade`,
+    "",
+    ...SEO_LANDING_PAGES.map(
+      (page) => `- [${page.shortLabel}](${SITE_URL}/${page.slug}): ${page.lead}`
+    ),
     "",
     `## Endereço, área de atendimento e contato`,
     "",
@@ -215,7 +232,10 @@ export function buildLlmsTxt(): string {
     "",
     `## Páginas principais`,
     "",
-    `- [Página inicial](${SITE_URL}/): Ambientes planejados, processo em 4 etapas, garantia de 5+ anos e simulador de orçamento para WhatsApp.`,
+    `- [Página inicial](${SITE_URL}/): Ambientes planejados, atelier de materiais, processo em 4 etapas, avaliações reais do Google, FAQ e simulador para WhatsApp.`,
+    ...SEO_LANDING_PAGES.map(
+      (page) => `- [${page.shortLabel}](${SITE_URL}/${page.slug}): ${page.lead}`
+    ),
     `- [Política de Privacidade](${SITE_URL}/privacidade): Regras de tratamento de dados e atendimento direto.`,
     `- [Política de Cookies](${SITE_URL}/cookies): Categorias de cookies e gestão de preferências.`,
     `- [Sitemap XML](${SITE_URL}/sitemap.xml): Índice canônico de páginas.`,

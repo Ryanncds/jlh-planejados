@@ -13,6 +13,7 @@ import {
 } from "@/components/SiteIcons";
 import { scrollToMobileSection, scrollToMobileTop } from "@/components/mobile/mobileScroll";
 import { jlhContent } from "@/data/jlh-content";
+import { SEO_LANDING_PAGES } from "@/data/seo-landing-pages";
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
 import { SEASONAL_THEME } from "@/lib/seasonal";
@@ -217,6 +218,22 @@ export function MobileFooter() {
             — {SEASONAL_THEME.footerMessage}
           </p>
         )}
+
+        {/* Faixa de Especialidades e Regiões */}
+        <nav
+          aria-label="Ambientes e regiões atendidas"
+          className="mt-6 border-t border-[#F5F2EB]/10 pt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-[#F5F2EB]/72"
+        >
+          {SEO_LANDING_PAGES.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/${page.slug}`}
+              className="inline-flex min-h-[44px] items-center py-1 hover:text-[#C5A47E] transition-colors"
+            >
+              {page.shortLabel}
+            </Link>
+          ))}
+        </nav>
 
         {/* Faixa Legal e Direitos Autorais Completa */}
         <div className="mt-6 border-t border-[#F5F2EB]/10 pt-5 flex flex-col gap-2">

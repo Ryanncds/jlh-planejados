@@ -14,6 +14,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { BudgetBuilder } from "@/components/BudgetBuilder";
 import { HairlineRule, MaskText } from "@/components/motion/EditorialMotion";
 import { jlhContent } from "@/data/jlh-content";
+import { SEO_LANDING_PAGES } from "@/data/seo-landing-pages";
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
 import { SEASONAL_THEME } from "@/lib/seasonal";
@@ -275,6 +276,25 @@ export function ContactFooter() {
             — {SEASONAL_THEME.footerMessage}
           </p>
         )}
+
+        {/* Guias locais e por ambiente */}
+        <nav
+          aria-label="Ambientes e regiões atendidas"
+          className="border-t border-[#F5F2EB]/8 py-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#F5F2EB]/65"
+        >
+          <span className="font-medium text-[#C5A47E]">
+            Especialidades e regiões:
+          </span>
+          {SEO_LANDING_PAGES.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/${page.slug}`}
+              className="hover:text-[#C5A47E] transition-colors duration-200"
+            >
+              {page.shortLabel}
+            </Link>
+          ))}
+        </nav>
 
         {/* Faixa Legal / Copyright Final */}
         <div className="border-t border-[#F5F2EB]/8 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F5F2EB]/50">

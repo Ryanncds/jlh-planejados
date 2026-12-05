@@ -5,6 +5,15 @@ const SITE_URL = `https://${HOST}`;
 const INDEXNOW_KEY = "8f3c9a2e4b7d1056a9e2c4f8b1d30762";
 const KEY_URL = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 
+const EXPECTED_LANDING_SLUGS = [
+  "cozinhas-planejadas",
+  "areas-gourmet",
+  "closets-e-dormitorios",
+  "salas-e-paineis",
+  "moveis-planejados-jundiai",
+  "moveis-planejados-campo-limpo-paulista",
+];
+
 const results = [];
 
 function record(status, check, detail) {
@@ -256,6 +265,30 @@ async function auditOnPageAndLegal() {
       record("FAIL", `Isolamento ${path}`, err.message);
     }
   }
+
+  for (const slug of EXPECTED_LANDING_SLUGS) {
+    try {
+      const { res, text: html } = await fetchText(`${SITE_URL}/${slug}`, {
+        Accept: "text/html",
+      });
+      const robots = extractMeta(html, "name", "robots");
+      const h1Count = [...html.matchAll(/<h1\b[^>]*>/gi)].length;
+      const hasFaqSchema = /"FAQPage"/i.test(html);
+      const ok =
+        res.status === 200 &&
+        /index/i.test(robots) &&
+        !/noindex/i.test(robots) &&
+        h1Count === 1 &&
+        hasFaqSchema;
+      record(
+        ok ? "PASS" : "FAIL",
+        `SEO Landing /${slug}`,
+        `HTTP ${res.status} | robots="${robots}" | h1=${h1Count} | faqSchema=${hasFaqSchema}`
+      );
+    } catch (err) {
+      record("FAIL", `SEO Landing /${slug}`, err.message);
+    }
+  }
 }
 
 async function submitIndexNow(urlList) {
@@ -349,12 +382,18 @@ async function main() {
 
   const sitemapXml = await checkRedirectsAndAssets();
   const sitemapUrls = parseSitemapUrls(sitemapXml);
+  const hasForbidden = sitemapUrls.some((u) =>
+    /\/(?:cookies|privacidade|llms\.txt)\/?$/i.test(u)
+  );
+  const hasAllExpected =
+    sitemapUrls.includes(`${SITE_URL}/`) &&
+    EXPECTED_LANDING_SLUGS.every((s) => sitemapUrls.includes(`${SITE_URL}/${s}`));
   record(
-    sitemapUrls.length === 1 && sitemapUrls[0] === `${SITE_URL}/`
+    !hasForbidden && hasAllExpected && sitemapUrls.length >= 7
       ? "PASS"
-      : "WARN",
+      : "FAIL",
     "URLs no sitemap.xml",
-    sitemapUrls.join(", ") || "(vazio)"
+    `total=${sitemapUrls.length} | forbidden=${hasForbidden} | (${sitemapUrls.join(", ") || "vazio"})`
   );
 
   await auditOnPageAndLegal();
