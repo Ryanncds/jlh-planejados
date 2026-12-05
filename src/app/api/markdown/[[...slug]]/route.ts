@@ -21,10 +21,8 @@ function markdownResponse(
     Vary: "Accept",
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow",
   };
-  if (status >= 400) {
-    headers["X-Robots-Tag"] = "noindex";
-  }
 
   return new NextResponse(method === "HEAD" ? null : body, {
     status,

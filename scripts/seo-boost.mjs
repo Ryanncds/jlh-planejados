@@ -106,6 +106,15 @@ async function checkRedirectsAndAssets() {
           label,
           `HTTP ${res.status} (${sitemapXml.length} bytes)`
         );
+      } else if (label === "llms.txt") {
+        await res.arrayBuffer();
+        const xRobots = res.headers.get("x-robots-tag") || "";
+        const ok = res.status === 200 && /noindex/i.test(xRobots);
+        record(
+          ok ? "PASS" : "FAIL",
+          label,
+          `HTTP ${res.status} | x-robots-tag="${xRobots || "(ausente)"}"`
+        );
       } else {
         await res.arrayBuffer();
         record(res.status === 200 ? "PASS" : "FAIL", label, `HTTP ${res.status}`);
