@@ -72,12 +72,14 @@ export function MaterialsStudioSection() {
   const activePalette =
     CURATED_PALETTES.find((item) => item.id === activePaletteId) ?? null;
 
+  const activeCustomSwatch =
+    customSlot === "contrast" ? contrastSwatch : primarySwatch;
   const stagePhoto = activePalette
     ? activePalette.photo
-    : primarySwatch.photo;
+    : activeCustomSwatch.photo;
   const stagePhotoLabel = activePalette
     ? activePalette.photoLabel
-    : primarySwatch.photoLabel;
+    : activeCustomSwatch.photoLabel;
   const stageDescription = activePalette
     ? activePalette.description
     : `${primarySwatch.name} combinado com ${contrastSwatch.name} e ${activeHardware.title.toLowerCase()}.`;
@@ -189,7 +191,7 @@ export function MaterialsStudioSection() {
                   >
                     <Image
                       src={stagePhoto}
-                      alt={`${stagePhotoLabel} — projeto executado pela JLH Planejados`}
+                      alt={`Referência visual de acabamento em MDF — ${stagePhotoLabel}`}
                       fill
                       loading="lazy"
                       quality={92}
@@ -199,6 +201,9 @@ export function MaterialsStudioSection() {
                   </motion.div>
                 </AnimatePresence>
               </div>
+              <p className="font-sans text-[0.76rem] text-muted">
+                Referência visual de acabamento · {stagePhotoLabel}
+              </p>
 
               {/* Duas Placas Táteis Lado a Lado Sem Corte de Texto */}
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
@@ -321,7 +326,7 @@ export function MaterialsStudioSection() {
                   onClick={() => setIsCustomizing((prev) => !prev)}
                   className="min-h-[44px] w-full rounded-[6px] border border-[#1C1916]/16 bg-transparent px-3.5 py-2 flex items-center justify-between gap-2 font-sans text-[0.84rem] font-medium text-ink transition-colors duration-150 hover:border-[#1C1916]/40 cursor-pointer"
                 >
-                  <span>Personalizar tons manualmente (10 padrões)</span>
+                  <span>Personalizar tons (10 padrões)</span>
                   <span className="text-[#7D5E3A]">
                     {isCustomizing ? "Fechar" : "Abrir"}
                   </span>
@@ -384,7 +389,7 @@ export function MaterialsStudioSection() {
                                   swatch={swatch}
                                   className="h-7 w-7 shrink-0 rounded-[4px] border"
                                 />
-                                <span className="truncate font-sans text-[0.78rem] font-medium text-ink">
+                                <span className="font-sans text-[0.76rem] leading-tight font-medium text-ink">
                                   {swatch.name}
                                 </span>
                               </button>
