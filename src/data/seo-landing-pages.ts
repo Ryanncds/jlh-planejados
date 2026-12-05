@@ -91,7 +91,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
     ],
-    reviewIndices: [5, 2],
+    reviewIndices: [3, 2],
     faqs: [
       {
         id: "cozinha-medidas",
@@ -185,7 +185,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
     ],
-    reviewIndices: [0, 3],
+    reviewIndices: [0, 1],
     faqs: [
       {
         id: "gourmet-condominio",
@@ -279,7 +279,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
     ],
-    reviewIndices: [4, 1],
+    reviewIndices: [1, 0],
     faqs: [
       {
         id: "closet-porta-correr",
@@ -405,7 +405,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
   },
   {
     slug: "moveis-planejados-jundiai",
-    shortLabel: "Jundiaí",
+    shortLabel: "Jundiaí e região",
     group: "cidade",
     metaTitle: "Móveis Planejados em Jundiaí — Marcenaria JLH",
     metaDescription:
@@ -467,7 +467,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
     ],
-    reviewIndices: [1, 5],
+    reviewIndices: [1, 3],
     faqs: [
       {
         id: "jundiai-bairros",
@@ -562,7 +562,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
     ],
-    reviewIndices: [2, 4],
+    reviewIndices: [2, 0],
     faqs: [
       {
         id: "clp-endereco",

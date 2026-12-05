@@ -14,6 +14,23 @@ export interface MaterialSwatch {
   photoLabel: string;
 }
 
+export interface CuratedPalette {
+  id: string;
+  name: string;
+  primaryId: string;
+  contrastId: string;
+  hardwareId: string;
+  photo: string;
+  photoLabel: string;
+  description: string;
+}
+
+export interface BrandShowcaseItem {
+  name: string;
+  category: string;
+  wordmarkClass: string;
+}
+
 export interface HardwareSystem {
   id: string;
   title: string;
@@ -161,6 +178,64 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
   },
 ];
 
+export const CURATED_PALETTES: CuratedPalette[] = [
+  {
+    id: "freijo-grafite",
+    name: "Freijó & Grafite",
+    primaryId: "louro-freijo",
+    contrastId: "grafite",
+    hardwareId: "invisivel-slow",
+    photo: "/images/projetos/area-gourmet-ilha-v2.webp",
+    photoLabel: "Área gourmet e cozinha com ilha e ripado",
+    description:
+      "Contraste arquitetônico entre madeira quente e cinza escuro fosco — favorito para cozinhas e áreas gourmet.",
+  },
+  {
+    id: "carvalho-oliva",
+    name: "Carvalho & Oliva",
+    primaryId: "carvalho-brun",
+    contrastId: "verde-oliva",
+    hardwareId: "invisivel-slow",
+    photo: "/images/projetos/living-painel-v2.jpg",
+    photoLabel: "Living com estante, arcos e tom oliva",
+    description:
+      "Composição autoral para livings, estantes e cristaleiras com presença acolhedora.",
+  },
+  {
+    id: "freijo-fendi",
+    name: "Freijó & Fendi",
+    primaryId: "freijo-puro",
+    contrastId: "fendi",
+    hardwareId: "invisivel-slow",
+    photo: "/images/projetos/home-theater-ripado.webp",
+    photoLabel: "Painel ripado com iluminação embutida",
+    description:
+      "Equilíbrio neutro e iluminado entre ripado natural e taupe suave para salas e dormitórios.",
+  },
+  {
+    id: "branco-cristal",
+    name: "Branco & Cristal",
+    primaryId: "branco-texturizado",
+    contrastId: "cristal",
+    hardwareId: "telescopica-reforcada",
+    photo: "/images/projetos/foto12-v2.webp",
+    photoLabel: "Gabinete provençal branco sob medida",
+    description:
+      "Leveza clássica para banheiros, lavanderias e cozinhas claras com fácil manutenção.",
+  },
+  {
+    id: "nogueira-gianduia",
+    name: "Nogueira & Gianduia",
+    primaryId: "nogueira-ashi",
+    contrastId: "gianduia",
+    hardwareId: "deslizante-portas",
+    photo: "/images/projetos/dormitorio-closet-v2.jpg",
+    photoLabel: "Dormitório e closet com portas deslizantes",
+    description:
+      "Tons quentes e sofisticados desenhados para closets, cabeceiras e dormitórios completos.",
+  },
+];
+
 export const HARDWARE_SYSTEMS: HardwareSystem[] = [
   {
     id: "invisivel-slow",
@@ -188,12 +263,65 @@ export const HARDWARE_SYSTEMS: HardwareSystem[] = [
   },
 ];
 
+export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
+  {
+    name: "Madeiranit",
+    category: "Distribuição especializada",
+    wordmarkClass: "tracking-[-0.03em] font-semibold",
+  },
+  {
+    name: "Duratex",
+    category: "Chapas MDF",
+    wordmarkClass: "tracking-[-0.02em] font-semibold",
+  },
+  {
+    name: "Guararapes",
+    category: "Painéis MDF",
+    wordmarkClass: "tracking-[0.03em] font-medium",
+  },
+  {
+    name: "ARAUCO",
+    category: "Madeirados",
+    wordmarkClass: "tracking-[0.14em] text-[0.95rem] font-semibold",
+  },
+  {
+    name: "BERNECK",
+    category: "Painéis & MDF",
+    wordmarkClass: "tracking-[0.1em] text-[0.95rem] font-semibold",
+  },
+  {
+    name: "blum",
+    category: "Ferragens de precisão",
+    wordmarkClass: "tracking-[-0.04em] text-[1.2rem] font-bold lowercase",
+  },
+  {
+    name: "HÄFELE",
+    category: "Amortecimento",
+    wordmarkClass: "tracking-[0.16em] text-[0.95rem] font-semibold",
+  },
+  {
+    name: "FGVTN",
+    category: "Corrediças & dobradiças",
+    wordmarkClass: "tracking-[0.12em] text-[0.98rem] font-bold",
+  },
+  {
+    name: "Rometal",
+    category: "Portas deslizantes",
+    wordmarkClass: "tracking-[-0.015em] font-semibold",
+  },
+  {
+    name: "Hettich",
+    category: "Articulação & trilhos",
+    wordmarkClass: "tracking-[-0.02em] font-semibold",
+  },
+];
+
 export const PROVENANCE_BRANDS = {
   boards: ["Duratex", "Guararapes", "Arauco", "Berneck", "Eucatex", "Rehau"],
   hardware: ["Blum", "Häfele", "FGVTN", "Rometal", "Hettich"],
   distributor: "Madeiranit",
   legalNotice:
-    "Utilizamos chapas de MDF 15mm e 18mm, fitas de borda e ferragens de grandes marcas adquiridas via distribuição especializada (como Madeiranit). As marcas citadas pertencem aos seus respectivos titulares e têm caráter exclusivamente informativo sobre a procedência dos insumos empregados.",
+    "Utilizamos chapas de MDF 15mm e 18mm, fitas de borda e ferragens originais adquiridas via distribuição especializada (como Madeiranit). Os nomes de fabricantes citados têm caráter informativo sobre a procedência dos insumos empregados (LPI, art. 132).",
 } as const;
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
@@ -213,16 +341,6 @@ export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
     text: "Excelente profissional, comprometido, respeita os prazos, preço justo. O desafio desse trabalho foi instalar uma lava-louça em um armário que já existia, e o Júlio conseguiu executar o trabalho com excelência — nem parece que a lava-louça foi encaixada em um antigo paneleiro.",
   },
   {
-    author: "Mayla Brito",
-    dateLabel: "3 anos atrás",
-    text: "Super recomendo! Excelente profissional, atencioso e prestativo, material de qualidade e agilidade na entrega! Não tenho do que reclamar, só agradecer.",
-  },
-  {
-    author: "Amauri Lucca",
-    dateLabel: "3 anos atrás",
-    text: "Excelente trabalho, ficou muito bem feito, lindo demais, recomendo a todos. A entrega então, nem imaginava que ia sair dentro do prazo dado de 20 dias — saiu antes, em apenas 9 dias.",
-  },
-  {
     author: "Leila Godoy",
     dateLabel: "6 anos atrás",
     text: "Profissional competente, pontual e muito detalhista, material de ótima qualidade. Recomendo o trabalho da empresa, além do preço justo. Amei a minha cozinha.",
@@ -234,7 +352,7 @@ export const HOME_FAQS: FaqItem[] = [
     id: "cidades-atendidas",
     question: "Quais cidades a JLH Planejados atende?",
     answer:
-      "Nossa marcenaria própria fica em Campo Limpo Paulista (Vila Chacrinha / Botujuru) e atendemos toda a região: Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva, com medição presencial na obra e montagem pela nossa própria equipe.",
+      "Atendemos Jundiaí e região — incluindo Campo Limpo Paulista (onde fica nossa marcenaria própria), Várzea Paulista, Itupeva, Louveira e Cabreúva — com medição presencial na obra e montagem feita pela nossa própria equipe.",
   },
   {
     id: "como-pedir-orcamento",
@@ -252,13 +370,13 @@ export const HOME_FAQS: FaqItem[] = [
     id: "garantia-pos-venda",
     question: "Qual é a garantia e como funciona o pós-venda?",
     answer:
-      "Oferecemos mais de 5 anos de garantia estrutural e de acabamento na marcenaria executada pela JLH, além de pós-venda direto com a nossa própria equipe para regulagens de portas, corrediças e ajustes sempre que necessário.",
+      "Oferecemos mais de 5 anos de garantia estrutural e de acabamento na marcenaria executada pela JLH em Jundiaí e região, além de pós-venda direto com a nossa própria equipe para regulagens de portas, corrediças e ajustes sempre que necessário.",
   },
   {
     id: "fabricacao-propria",
     question: "A fabricação e a instalação são próprias ou terceirizadas?",
     answer:
-      "Todo o processo é executado pela nossa própria estrutura: medição presencial, projeto executivo em 3D, corte e usinagem na oficina em Campo Limpo Paulista e montagem feita diretamente pela equipe da JLH, sem terceirizar a instalação.",
+      "Todo o processo é executado pela nossa própria estrutura: medição presencial, projeto executivo em 3D, corte e usinagem na oficina em Campo Limpo Paulista e montagem feita diretamente pela equipe da JLH em Jundiaí e região, sem terceirizar a instalação.",
   },
   {
     id: "um-ambiente-ou-casa-toda",

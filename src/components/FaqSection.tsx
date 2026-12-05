@@ -53,7 +53,7 @@ export function FaqSection() {
 
             <div className="border-t border-[#1C1916]/12 pt-5 flex flex-col gap-2.5">
               <h3 className="font-display text-[0.95rem] font-semibold tracking-[-0.015em] text-ink">
-                Guias por ambiente e cidade
+                Ambientes e atendimento em Jundiaí e região
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
                 {SEO_LANDING_PAGES.map((page) => (

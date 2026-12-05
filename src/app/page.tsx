@@ -92,8 +92,7 @@ export default function Home() {
     <>
       <JsonLdSchema />
       <h1 className="sr-only">
-        JLH Planejados — Móveis Planejados Sob Medida em Campo Limpo Paulista,
-        Jundiaí e Região
+        JLH Planejados — Móveis Planejados Sob Medida em Jundiaí e Região
       </h1>
       <SiteIconSprite />
       <BrandPreloader />

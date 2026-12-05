@@ -358,8 +358,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   Nota 5,0 nas avaliações reais do Google.
                 </h2>
                 <p className="mt-2 font-sans text-sm text-[#F5F2EB]/72">
-                  Comentários reais de clientes atendidos em Campo Limpo
-                  Paulista, Jundiaí e região.
+                  Comentários reais de clientes atendidos em Jundiaí e região.
                 </p>
               </div>
               <a

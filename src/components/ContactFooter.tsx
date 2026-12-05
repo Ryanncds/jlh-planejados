@@ -283,7 +283,7 @@ export function ContactFooter() {
           className="border-t border-[#F5F2EB]/8 py-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#F5F2EB]/65"
         >
           <span className="font-medium text-[#C5A47E]">
-            Especialidades e regiões:
+            Especialidades · Jundiaí e região:
           </span>
           {SEO_LANDING_PAGES.map((page) => (
             <Link
@@ -324,7 +324,7 @@ export function ContactFooter() {
               </button>
             </nav>
           </div>
-          <p>R. das Américas, 60 — Campo Limpo Paulista · Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva</p>
+          <p>R. das Américas, 60 — Jundiaí e região (Campo Limpo Paulista, SP)</p>
         </div>
       </div>
     </footer>
