@@ -208,10 +208,9 @@ export function BrandPreloader() {
               duration: TRACK_REVEAL_DURATION_S,
               ease: REVEAL_EASE,
             }}
-            className="relative z-10 mt-2 inline-flex items-center gap-1.5 font-sans text-[11px] tracking-[0.14em] text-[#C5A47E]/85"
+            className="relative z-10 mt-2 font-sans text-[11px] tracking-[0.14em] text-[#C5A47E]/85"
           >
-            <span aria-hidden="true">✦</span>
-            <span>{SEASONAL_THEME.greeting}</span>
+            {SEASONAL_THEME.greeting}
           </motion.span>
         )}
 

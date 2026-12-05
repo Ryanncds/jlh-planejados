@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { PhotoReveal } from "@/components/motion/EditorialMotion";
 import { jlhContent } from "@/data/jlh-content";
 import { EASE_EXPO } from "@/lib/motion";
-import { SEASONAL_THEME } from "@/lib/seasonal";
 
 const { essence } = jlhContent;
 
@@ -50,16 +49,6 @@ export function MobileEssence() {
             aria-hidden="true"
             className="w-10 h-[3px] rounded-full bg-[#C5A47E]/55 mx-auto mb-1"
           />
-
-          {SEASONAL_THEME.christmas && (
-            <div className="flex items-center gap-3 pt-0.5">
-              <span aria-hidden="true" className="h-px flex-1 bg-[#8F6A43]/20" />
-              <span className="font-sans text-[0.72rem] font-medium tracking-[0.06em] text-[#8F6A43]">
-                ✦ {SEASONAL_THEME.greeting}
-              </span>
-              <span aria-hidden="true" className="h-px flex-1 bg-[#8F6A43]/20" />
-            </div>
-          )}
 
           <motion.div
             initial={reducedMotion ? false : { y: 16 }}

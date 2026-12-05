@@ -4,6 +4,7 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
+      data-season={SEASONAL_THEME.christmas ? "christmas" : undefined}
       className={`${plusJakarta.variable} ${dmSans.variable} antialiased overflow-x-clip`}
     >
       <body className="min-h-[100svh] flex flex-col bg-[#141210] text-[#F5F2EB] overflow-x-clip">

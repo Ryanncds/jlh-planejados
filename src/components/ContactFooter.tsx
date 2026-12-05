@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import {
@@ -268,23 +267,12 @@ export function ContactFooter() {
         </div>
 
         {SEASONAL_THEME.christmas && (
-          <div className="jlh-xmas-strip mb-6 w-fit rounded-full px-4 py-2">
-            <Image
-              src="/images/christmas-sprig.svg"
-              alt=""
-              aria-hidden="true"
-              width={36}
-              height={16}
-              unoptimized
-              className="h-4 w-9 shrink-0 opacity-90"
-            />
-            <p className="font-sans text-xs text-[#F5F2EB]/78">
-              <span className="font-medium text-[#C5A47E]">
-                {SEASONAL_THEME.greeting}
-              </span>{" "}
-              — {SEASONAL_THEME.footerMessage}
-            </p>
-          </div>
+          <p className="border-t border-[#C5A47E]/20 py-4 font-sans text-xs text-[#F5F2EB]/72">
+            <span className="font-medium text-[#C5A47E]">
+              {SEASONAL_THEME.greeting}
+            </span>{" "}
+            — {SEASONAL_THEME.footerMessage}
+          </p>
         )}
 
         {/* Faixa Legal / Copyright Final */}

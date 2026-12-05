@@ -9,7 +9,6 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ChristmasAmbient } from "@/components/ChristmasAmbient";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcons";
 import { scrollToMobileSection } from "@/components/mobile/mobileScroll";
@@ -174,21 +173,6 @@ export function MobileHero() {
           )}
         </div>
 
-        {SEASONAL_THEME.christmas && (
-          <>
-            <ChristmasAmbient mode="mobile" />
-            <Image
-              src="/images/christmas-garland-mobile.svg"
-              alt=""
-              aria-hidden="true"
-              width={390}
-              height={118}
-              unoptimized
-              className="jlh-xmas-garland pointer-events-none absolute inset-x-0 top-0 z-[6] w-full h-auto"
-            />
-          </>
-        )}
-
         {/* Coluna vertical minimalista de redes sociais sobre faixa limpa da foto */}
         <motion.aside
           aria-label="Canais oficiais da JLH Planejados"
@@ -260,31 +244,8 @@ export function MobileHero() {
         </motion.aside>
 
         {/* Zona editorial inferior sobreposta à fusão para #141210 */}
-        <div
-          className={`relative z-10 flex flex-col gap-3.5 px-5 pb-12 ${
-            SEASONAL_THEME.christmas
-              ? "pt-[clamp(246px,42lvh,384px)]"
-              : "pt-[clamp(270px,46lvh,410px)]"
-          }`}
-        >
+        <div className="relative z-10 flex flex-col gap-3.5 px-5 pt-[clamp(270px,46lvh,410px)] pb-12">
           <div className="flex flex-col gap-2">
-            {SEASONAL_THEME.christmas && (
-              <div className="mb-1 inline-flex w-fit items-center gap-2 rounded-full border border-[#C5A47E]/30 bg-[#141210]/70 px-3 py-1 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <Image
-                  src="/images/christmas-sprig.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={28}
-                  height={13}
-                  unoptimized
-                  className="h-3.5 w-7 shrink-0"
-                />
-                <span className="font-sans text-[0.72rem] font-medium tracking-[0.03em] text-[#E8D5B7]">
-                  Feliz Natal · {SEASONAL_THEME.greeting}
-                </span>
-              </div>
-            )}
-
             <div className="font-display font-semibold text-[clamp(1.95rem,8vw,2.55rem)] leading-[1.02] tracking-[-0.035em] text-[#F5F2EB] max-w-[16ch] text-balance">
               {titleLines.map((line, idx) => {
                 const isAccent = idx === titleLines.length - 1;

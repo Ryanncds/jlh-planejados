@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChristmasAmbient } from "@/components/ChristmasAmbient";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcons";
 import { jlhContent } from "@/data/jlh-content";
@@ -168,13 +167,10 @@ export function HeroDesktop() {
         className="hero-grain pointer-events-none absolute inset-0 z-[3]"
       />
       {SEASONAL_THEME.christmas && (
-        <>
-          <div
-            aria-hidden="true"
-            className="jlh-xmas-hero-glow pointer-events-none absolute inset-0 z-[3]"
-          />
-          <ChristmasAmbient mode="desktop" />
-        </>
+        <div
+          aria-hidden="true"
+          className="jlh-xmas-hero-glow pointer-events-none absolute inset-0 z-[3]"
+        />
       )}
 
       {/* Lateral esquerda minimalista com ícones reais clicáveis e filete champagne */}
@@ -330,9 +326,8 @@ export function HeroDesktop() {
                     aria-hidden="true"
                     className="h-3 w-px bg-[#C5A47E]/30"
                   />
-                  <span className="inline-flex items-center gap-1.5 type-label text-[#C5A47E]/90">
-                    <span aria-hidden="true">✦</span>
-                    <span>{SEASONAL_THEME.greeting}</span>
+                  <span className="type-label text-[#C5A47E]/90">
+                    {SEASONAL_THEME.greeting}
                   </span>
                 </>
               )}

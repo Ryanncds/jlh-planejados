@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -210,23 +209,12 @@ export function MobileFooter() {
         </div>
 
         {SEASONAL_THEME.christmas && (
-          <div className="jlh-xmas-strip mt-5 rounded-xl px-4 py-3">
-            <Image
-              src="/images/christmas-sprig.svg"
-              alt=""
-              aria-hidden="true"
-              width={36}
-              height={16}
-              unoptimized
-              className="h-4 w-9 shrink-0 opacity-90"
-            />
-            <p className="font-sans text-xs leading-relaxed text-[#F5F2EB]/78">
-              <span className="font-medium text-[#C5A47E]">
-                {SEASONAL_THEME.greeting}
-              </span>{" "}
-              — {SEASONAL_THEME.footerMessage}
-            </p>
-          </div>
+          <p className="mt-6 border-t border-[#C5A47E]/22 pt-5 font-sans text-xs leading-relaxed text-[#F5F2EB]/76">
+            <span className="font-medium text-[#C5A47E]">
+              {SEASONAL_THEME.greeting}
+            </span>{" "}
+            — {SEASONAL_THEME.footerMessage}
+          </p>
         )}
 
         {/* Faixa Legal e Direitos Autorais Completa */}

@@ -50,6 +50,11 @@
   --duration-frame: 0.85s;
 }
 
+:root[data-season="christmas"] {
+  --color-xmas-gold: #D9BE94;
+  --color-xmas-crimson: #C81E24;
+}
+
 @media (min-width: 768px) {
   :root {
     --header-height: 92px;
@@ -1161,21 +1166,20 @@ a {
       );
   }
 
-  .jlh-xmas-garland {
-    animation: jlh-xmas-breathe 4.8s ease-in-out infinite;
-    will-change: opacity;
-  }
-
   .jlh-xmas-dock-rim {
     border-color: rgba(197, 164, 126, 0.28);
   }
 
-  .jlh-xmas-strip {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    border: 1px solid rgba(197, 164, 126, 0.2);
-    background-color: rgba(197, 164, 126, 0.045);
+  .jlh-xmas-top-foil {
+    height: 2px;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(217, 190, 148, 0.45) 22%,
+      rgba(245, 242, 235, 0.72) 50%,
+      rgba(217, 190, 148, 0.45) 78%,
+      transparent 100%
+    );
   }
 }
 
@@ -1210,23 +1214,7 @@ a {
   }
 }
 
-@keyframes jlh-xmas-breathe {
-  0%,
-  100% {
-    opacity: 0.78;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .jlh-xmas-garland {
-    animation: none;
-    opacity: 0.92;
-    will-change: auto;
-  }
-
   .hero-kenburns,
   .luxury-btn--pulse::before {
     animation: none;

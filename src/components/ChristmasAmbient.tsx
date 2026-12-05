@@ -3,73 +3,114 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { SEASONAL_THEME } from "@/lib/seasonal";
 
-interface ChristmasAmbientProps {
-  mode: "desktop" | "mobile";
-}
-
-interface AmbientMote {
+interface SnowParticle {
   x: number;
   y: number;
   r: number;
   vy: number;
+  vxBias: number;
   driftAmp: number;
   driftSpeed: number;
   phase: number;
+  angle: number;
+  spin: number;
   alpha: number;
-  warm: boolean;
-  bokeh: boolean;
+  crystal: boolean;
 }
 
 const subscribeNoop = () => () => {};
 const getClientMounted = () => true;
 const getServerMounted = () => false;
 
-function createMotes(
+function buildCrystalSprite(dpr: number): HTMLCanvasElement {
+  const size = 32;
+  const sprite = document.createElement("canvas");
+  sprite.width = Math.round(size * dpr);
+  sprite.height = Math.round(size * dpr);
+  const sctx = sprite.getContext("2d");
+  if (!sctx) return sprite;
+
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sctx.translate(size / 2, size / 2);
+  sctx.strokeStyle = "#FAF8F4";
+  sctx.lineWidth = 1.15;
+  sctx.lineCap = "round";
+  sctx.shadowColor = "rgba(92, 78, 62, 0.42)";
+  sctx.shadowBlur = 2.5;
+
+  const arm = 10.5;
+  for (let i = 0; i < 6; i++) {
+    sctx.save();
+    sctx.rotate((i * Math.PI) / 3);
+    sctx.beginPath();
+    sctx.moveTo(0, 0);
+    sctx.lineTo(0, -arm);
+    // Delicate architectural chevron barbs
+    sctx.moveTo(0, -5.2);
+    sctx.lineTo(-2.5, -7.4);
+    sctx.moveTo(0, -5.2);
+    sctx.lineTo(2.5, -7.4);
+    sctx.stroke();
+    sctx.restore();
+  }
+
+  sctx.fillStyle = "#FAF8F4";
+  sctx.beginPath();
+  sctx.arc(0, 0, 1.25, 0, Math.PI * 2);
+  sctx.fill();
+
+  return sprite;
+}
+
+function createParticles(
   width: number,
   height: number,
-  mode: "desktop" | "mobile"
-): AmbientMote[] {
-  const isMobile = mode === "mobile";
-  const count = isMobile ? 26 : 36;
-  const bokehCount = 8;
-  const motes: AmbientMote[] = [];
+  isMobile: boolean
+): SnowParticle[] {
+  const count = isMobile ? 26 : 42;
+  const crystalCount = isMobile ? 6 : 10;
+  const list: SnowParticle[] = [];
 
   for (let i = 0; i < count; i++) {
-    const isBokeh = i < bokehCount;
-    const r = isBokeh
+    const isCrystal = i < crystalCount;
+    const r = isCrystal
       ? isMobile
-        ? 2.8 + (i % 4) * 0.72
-        : 2.4 + (i % 4) * 0.55
+        ? 4.6 + (i % 3) * 1.1
+        : 5.0 + (i % 4) * 0.9
       : isMobile
-        ? 1.4 + ((i * 7) % 10) * 0.18
-        : 1.15 + ((i * 7) % 10) * 0.16;
+        ? 1.05 + ((i * 7) % 10) * 0.11
+        : 1.0 + ((i * 7) % 10) * 0.12;
 
-    const alpha = isBokeh
+    const alpha = isCrystal
       ? isMobile
-        ? 0.3 + (i % 3) * 0.1
-        : 0.28 + (i % 3) * 0.08
+        ? 0.56 + (i % 3) * 0.1
+        : 0.48 + (i % 3) * 0.11
       : isMobile
-        ? 0.45 + ((i * 17) % 10) * 0.036
-        : 0.34 + ((i * 17) % 10) * 0.032;
+        ? 0.34 + ((i * 17) % 10) * 0.036
+        : 0.28 + ((i * 17) % 10) * 0.032;
 
-    motes.push({
+    list.push({
       x: ((i * 137.5) % 100) * 0.01 * width,
       y: ((i * 73.1) % 100) * 0.01 * height,
       r,
-      vy: 0.22 + ((i * 19) % 10) * 0.034,
-      driftAmp: 0.14 + ((i * 13) % 7) * 0.045,
-      driftSpeed: 0.42 + ((i * 11) % 5) * 0.14,
+      vy: isCrystal
+        ? 0.32 + (i % 4) * 0.08
+        : 0.22 + ((i * 19) % 10) * 0.03,
+      vxBias: ((i % 5) - 2) * 0.035,
+      driftAmp: isCrystal ? 0.22 : 0.14 + ((i * 13) % 7) * 0.035,
+      driftSpeed: 0.36 + ((i * 11) % 5) * 0.12,
       phase: i * 1.17,
+      angle: i * 0.72,
+      spin: ((i % 2 === 0 ? 1 : -1) * (0.004 + (i % 3) * 0.002)),
       alpha,
-      warm: isBokeh || i % 3 === 0,
-      bokeh: isBokeh,
+      crystal: isCrystal,
     });
   }
 
-  return motes;
+  return list;
 }
 
-export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
+export function ChristmasAmbient() {
   const mounted = useSyncExternalStore(
     subscribeNoop,
     getClientMounted,
@@ -86,32 +127,43 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = motionQuery.matches;
-    let inViewport = true;
     let tabVisible = !document.hidden;
     let rafId = 0;
     let lastDrawMs = 0;
     let width = 0;
     let height = 0;
-    let motes: AmbientMote[] = [];
+    let isMobile = window.innerWidth < 1024;
+    let dpr = 1;
+    let particles: SnowParticle[] = [];
+    let sprite = buildCrystalSprite(Math.min(window.devicePixelRatio || 1, 1.75));
+    let lastScrollY = window.scrollY;
+    let scrollPush = 0;
 
-    const maxDpr = mode === "desktop" ? 1.75 : 1.5;
-    const minFrameGap = mode === "desktop" ? 0 : 28;
+    const setup = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      if (width <= 0 || height <= 0) return;
 
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      width = rect.width;
-      height = rect.height;
+      const nextMobile = width < 1024;
+      const maxDpr = nextMobile ? 1.5 : 1.75;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+
+      if (nextDpr !== dpr) {
+        dpr = nextDpr;
+        sprite = buildCrystalSprite(dpr);
+      }
+
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (motes.length === 0) {
-        motes = createMotes(width, height, mode);
+
+      if (particles.length === 0 || nextMobile !== isMobile) {
+        isMobile = nextMobile;
+        particles = createParticles(width, height, isMobile);
       } else {
-        for (const mote of motes) {
-          mote.x = mote.x % width;
-          mote.y = mote.y % height;
+        for (const p of particles) {
+          p.x = p.x % width;
+          p.y = p.y % height;
         }
       }
     };
@@ -125,8 +177,9 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
 
     const tick = (now: number) => {
       rafId = 0;
-      if (reducedMotion || !inViewport || !tabVisible) return;
+      if (reducedMotion || !tabVisible) return;
 
+      const minFrameGap = isMobile ? 28 : 0;
       if (minFrameGap > 0 && now - lastDrawMs < minFrameGap) {
         rafId = window.requestAnimationFrame(tick);
         return;
@@ -136,53 +189,49 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
       if (width > 0 && height > 0) {
         ctx.clearRect(0, 0, width, height);
         const t = now * 0.001;
+        const scrollShift = scrollPush;
+        scrollPush *= 0.84;
 
-        for (const mote of motes) {
-          mote.y += mote.vy;
-          mote.x += Math.sin(t * mote.driftSpeed + mote.phase) * mote.driftAmp;
+        for (const p of particles) {
+          const depth = p.crystal ? 1.0 : 0.65;
+          p.y += p.vy - scrollShift * 0.08 * depth;
+          p.x +=
+            p.vxBias +
+            Math.sin(t * p.driftSpeed + p.phase) * p.driftAmp;
 
-          if (mote.y > height + 10) {
-            mote.y = -10;
-            mote.x = (mote.x + width * 0.37) % width;
+          if (p.y > height + 14) {
+            p.y = -14;
+            p.x = (p.x + width * 0.37) % width;
+          } else if (p.y < -14) {
+            p.y = height + 14;
           }
-          if (mote.x < -10) mote.x = width + 10;
-          if (mote.x > width + 10) mote.x = -10;
+          if (p.x < -14) p.x = width + 14;
+          else if (p.x > width + 14) p.x = -14;
 
-          if (mote.bokeh) {
-            const radius = mote.r * 3.1;
-            const grad = ctx.createRadialGradient(
-              mote.x,
-              mote.y,
-              0,
-              mote.x,
-              mote.y,
-              radius
+          if (p.crystal) {
+            p.angle += p.spin;
+            const drawSize = p.r * 2.2;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.drawImage(
+              sprite,
+              -drawSize / 2,
+              -drawSize / 2,
+              drawSize,
+              drawSize
             );
-            grad.addColorStop(0, `rgba(255, 243, 214, ${mote.alpha})`);
-            grad.addColorStop(0.45, `rgba(197, 164, 126, ${mote.alpha * 0.42})`);
-            grad.addColorStop(1, "rgba(197, 164, 126, 0)");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(mote.x, mote.y, radius, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.restore();
           } else {
-            const coreRgb = mote.warm ? "255, 248, 232" : "255, 253, 248";
-            const radius = mote.r * 1.45;
-            const grad = ctx.createRadialGradient(
-              mote.x,
-              mote.y,
-              0,
-              mote.x,
-              mote.y,
-              radius
-            );
-            grad.addColorStop(0, `rgba(${coreRgb}, ${mote.alpha})`);
-            grad.addColorStop(0.65, `rgba(245, 242, 235, ${mote.alpha * 0.65})`);
-            grad.addColorStop(1, "rgba(245, 242, 235, 0)");
-            ctx.fillStyle = grad;
+            ctx.save();
+            ctx.shadowColor = "rgba(92, 78, 62, 0.32)";
+            ctx.shadowBlur = 2;
+            ctx.fillStyle = `rgba(255, 253, 248, ${p.alpha})`;
             ctx.beginPath();
-            ctx.arc(mote.x, mote.y, radius, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
           }
         }
       }
@@ -191,7 +240,7 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
     };
 
     const syncLoop = () => {
-      if (reducedMotion || !inViewport || !tabVisible) {
+      if (reducedMotion || !tabVisible) {
         stopLoop();
         if (reducedMotion && width > 0 && height > 0) {
           ctx.clearRect(0, 0, width, height);
@@ -202,41 +251,40 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
       }
     };
 
-    resize();
-    syncLoop();
-
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        inViewport = Boolean(entries[0]?.isIntersecting);
-        syncLoop();
-      },
-      { threshold: 0.01 }
-    );
-    io.observe(canvas);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollY;
+      lastScrollY = y;
+      scrollPush = Math.max(-18, Math.min(18, scrollPush + delta * 0.25));
+    };
 
     const handleVisibility = () => {
       tabVisible = !document.hidden;
       syncLoop();
     };
+
     const handleMotion = () => {
       reducedMotion = motionQuery.matches;
       syncLoop();
     };
 
+    setup();
+    syncLoop();
+
+    const ro = new ResizeObserver(setup);
+    ro.observe(document.documentElement);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
     motionQuery.addEventListener("change", handleMotion);
 
     return () => {
       stopLoop();
       ro.disconnect();
-      io.disconnect();
+      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibility);
       motionQuery.removeEventListener("change", handleMotion);
     };
-  }, [mode, mounted]);
+  }, [mounted]);
 
   if (!SEASONAL_THEME.christmas || !mounted) {
     return null;
@@ -246,7 +294,7 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[45] h-full w-full"
     />
   );
 }

@@ -51,10 +51,10 @@ export function MobileHeader() {
       <header className="absolute top-0 inset-x-0 z-30 pointer-events-none">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[calc(env(safe-area-inset-top,0px)+8rem)] bg-gradient-to-b from-[#141210]/90 via-[#141210]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[calc(env(safe-area-inset-top,0px)+8.5rem)] bg-gradient-to-b from-[#141210]/90 via-[#141210]/48 to-transparent"
         />
 
-        <div className="relative z-10 flex justify-center pt-[calc(env(safe-area-inset-top,0px)+22px)] px-3">
+        <div className="relative z-10 flex flex-col items-center pt-[calc(env(safe-area-inset-top,0px)+20px)] px-3">
           <a
             href="#m-hero"
             onClick={(event) => {
@@ -88,6 +88,14 @@ export function MobileHeader() {
               </span>
             </span>
           </a>
+
+          {SEASONAL_THEME.christmas && (
+            <span className="mt-2 inline-flex items-center gap-2.5 font-sans text-[11px] font-medium tracking-[0.08em] text-[#E8D5B7]/92 [text-shadow:0_1px_10px_rgba(20,18,16,0.9)]">
+              <span aria-hidden="true" className="h-px w-4 bg-[#C5A47E]/60" />
+              <span>{SEASONAL_THEME.holidayLabel}</span>
+              <span aria-hidden="true" className="h-px w-4 bg-[#C5A47E]/60" />
+            </span>
+          )}
         </div>
       </header>
 
@@ -131,11 +139,11 @@ export function MobileHeader() {
             aria-hidden="true"
             className="inline-flex items-center gap-1.5 pl-2 border-l border-[#C5A47E]/30"
           >
-            {SEASONAL_THEME.christmas ? (
-              <span className="text-[10px] leading-none text-[#E8D5B7]">✦</span>
-            ) : (
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C5A47E]" />
-            )}
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                SEASONAL_THEME.christmas ? "bg-[#C81E24]" : "bg-[#C5A47E]"
+              }`}
+            />
             <svg
               viewBox="0 0 12 12"
               fill="none"
