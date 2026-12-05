@@ -836,10 +836,6 @@ a {
     line-height: 1.52;
     color: rgba(245, 242, 235, 0.72);
     max-width: 54ch;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 
   .jlh-env-h3-m {
@@ -856,10 +852,6 @@ a {
     font-size: 0.84rem;
     line-height: 1.48;
     color: rgba(245, 242, 235, 0.7);
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 
   .jlh-soc-d {
@@ -869,12 +861,14 @@ a {
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    border: 1px solid rgba(245, 242, 235, 0.14);
-    color: rgba(245, 242, 235, 0.82);
+    background-color: rgba(20, 18, 16, 0.64);
+    border: 1px solid rgba(245, 242, 235, 0.24);
+    color: #F5F2EB;
     transition: all 200ms ease;
   }
   .jlh-soc-d:hover {
-    border-color: rgba(197, 164, 126, 0.55);
+    border-color: rgba(197, 164, 126, 0.75);
+    background-color: rgba(20, 18, 16, 0.82);
     color: #C5A47E;
   }
   .jlh-soc-d:active {
@@ -883,15 +877,13 @@ a {
 
   .jlh-soc-m {
     display: inline-flex;
-    height: 2.25rem;
-    width: 2.25rem;
+    height: 2.75rem;
+    width: 2.75rem;
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    background-color: rgba(20, 18, 16, 0.55);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(245, 242, 235, 0.18);
+    background-color: rgba(20, 18, 16, 0.82);
+    border: 1px solid rgba(245, 242, 235, 0.24);
     color: #F5F2EB;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 16px rgba(0, 0, 0, 0.34);
     transition: transform 200ms ease, border-color 200ms ease, color 200ms ease;
@@ -1173,7 +1165,7 @@ a {
 
 @keyframes hero-kenburns {
   from {
-    transform: scale3d(1.085, 1.085, 1);
+    transform: scale3d(1.035, 1.035, 1);
   }
   to {
     transform: scale3d(1, 1, 1);

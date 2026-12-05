@@ -126,6 +126,7 @@ export function MobileHero() {
                 alt={currentSlide.alt}
                 fill
                 priority
+                quality={92}
                 fetchPriority="high"
                 sizes="100vw"
                 draggable={false}

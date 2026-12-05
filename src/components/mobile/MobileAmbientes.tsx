@@ -116,6 +116,7 @@ export function MobileAmbientes() {
                       alt={item.media.alt}
                       fill
                       loading="lazy"
+                      quality={92}
                       sizes="84vw"
                       style={{
                         objectPosition: item.media.objectPosition || "50% 50%",

@@ -34,7 +34,7 @@ export function MobileEssence() {
     { ...photoKitchen, objectPosition: photoKitchen.objectPosition || "45% 42%" },
     { ...photoDorm, objectPosition: "50% 42%" },
     { ...photoLed, objectPosition: "50% 44%" },
-    { ...photoBath, objectPosition: "84% 52%" },
+    { ...photoBath, objectPosition: "62% 52%" },
   ];
 
   return (
@@ -58,8 +58,7 @@ export function MobileEssence() {
             className="flex flex-col gap-3 pt-1"
           >
             <h2 className="font-display font-semibold text-[clamp(1.78rem,7.8vw,2.15rem)] leading-[1.04] tracking-[-0.035em] text-[#141210] text-balance">
-              Cada móvel nasce das{" "}
-              <span className="text-[#8F6A43]">medidas reais</span> do seu espaço.
+              {essence.title}
             </h2>
 
             <p className="type-body-m text-muted">
@@ -83,6 +82,7 @@ export function MobileEssence() {
                   alt={photo.alt}
                   fill
                   loading="lazy"
+                  quality={92}
                   sizes="45vw"
                   style={{ objectPosition: photo.objectPosition }}
                   className="object-cover"

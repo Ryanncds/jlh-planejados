@@ -13,7 +13,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { IconArrowDownRight, IconArrowRight } from "@/components/SiteIcons";
 
 export type LuxuryButtonVariant = "primary" | "champagne" | "glass" | "light";
 export type LuxuryButtonSize = "sm" | "md" | "lg";
@@ -57,7 +57,7 @@ const ORB_VARIANT_CLASSES: Record<LuxuryButtonVariant, string> = {
 const SIZE_WITH_ORB_CLASSES: Record<LuxuryButtonSize, string> = {
   sm: "min-h-[44px] pl-4 pr-1.5 py-1.5 text-[0.8125rem] gap-2.5",
   md: "min-h-[52px] pl-4 sm:pl-5 pr-1.5 py-1.5 text-[0.84rem] sm:text-[0.875rem] gap-2.5 sm:gap-3",
-  lg: "min-h-[54px] pl-6 pr-2 py-2 text-[0.9375rem] gap-3.5",
+  lg: "min-h-[54px] pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-2 text-[0.84rem] sm:text-[0.9375rem] gap-2.5 sm:gap-3.5",
 };
 
 const SIZE_PLAIN_CLASSES: Record<LuxuryButtonSize, string> = {
@@ -146,7 +146,7 @@ export function LuxuryButton({
   const hasOrb = resolvedShowOrb && icon !== "none";
 
   const composedClasses = [
-    "luxury-btn inline-flex items-center rounded-full font-sans font-medium tracking-[-0.01em] whitespace-nowrap select-none cursor-pointer transition-colors duration-200",
+    "luxury-btn inline-flex max-w-full items-center rounded-full font-sans font-medium tracking-[-0.01em] whitespace-nowrap select-none cursor-pointer transition-colors duration-200",
     pulseSweep ? "luxury-btn--pulse" : "",
     hasOrb ? "justify-between" : "justify-center",
     hasOrb ? SIZE_WITH_ORB_CLASSES[size] : SIZE_PLAIN_CLASSES[size],
@@ -157,7 +157,7 @@ export function LuxuryButton({
     .join(" ");
 
   const isDiag = icon === "arrow-down-right";
-  const IconComp = isDiag ? ArrowDownRight : ArrowRight;
+  const IconComp = isDiag ? IconArrowDownRight : IconArrowRight;
   const outClass = isDiag ? "luxury-arrow-diag-out" : "luxury-arrow-out";
   const inClass = isDiag ? "luxury-arrow-diag-in" : "luxury-arrow-in";
 
@@ -178,7 +178,7 @@ export function LuxuryButton({
 
   const innerContent = (
     <>
-      <span className="relative z-10 inline-flex items-center gap-2">
+      <span className="relative z-10 inline-flex min-w-0 items-center gap-2 truncate">
         {children}
       </span>
       {arrowSwap &&

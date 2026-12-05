@@ -147,6 +147,7 @@ export function HeroDesktop() {
                 alt={currentSlide.alt}
                 fill
                 priority
+                quality={92}
                 fetchPriority="high"
                 sizes="100vw"
                 style={{ objectPosition: currentSlide.objectPosition }}
@@ -248,8 +249,8 @@ export function HeroDesktop() {
                       initial={reducedMotion ? false : { y: "105%" }}
                       animate={{ y: "0%" }}
                       transition={{
-                        duration: 1.05,
-                        delay: 0.42 + idx * 0.07,
+                        duration: 0.78,
+                        delay: 0.12 + idx * 0.06,
                         ease: HERO_EASE,
                       }}
                       className={`block will-change-transform ${
@@ -267,7 +268,7 @@ export function HeroDesktop() {
             <motion.p
               initial={reducedMotion ? false : { clipPath: WIPE_HIDDEN, y: 12 }}
               animate={{ clipPath: WIPE_SHOWN, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.7, ease: HERO_EASE }}
+              transition={{ duration: 0.72, delay: 0.28, ease: HERO_EASE }}
               className="font-sans text-[1.02rem] leading-[1.6] text-[#F5F2EB]/84 max-w-[44ch]"
             >
               {description}
@@ -276,7 +277,7 @@ export function HeroDesktop() {
             <motion.div
               initial={reducedMotion ? false : { clipPath: WIPE_HIDDEN, y: 14 }}
               animate={{ clipPath: WIPE_SHOWN, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.8, ease: HERO_EASE }}
+              transition={{ duration: 0.72, delay: 0.36, ease: HERO_EASE }}
               className="flex flex-wrap items-center gap-4 pt-1"
             >
               <LuxuryButton

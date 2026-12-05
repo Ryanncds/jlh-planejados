@@ -104,6 +104,7 @@ export function EssenceSection() {
                   alt={photoKitchen.alt}
                   fill
                   loading="lazy"
+                  quality={92}
                   sizes="(min-width: 1024px) 34vw, 58vw"
                   style={{
                     objectPosition: photoKitchen.objectPosition || "50% 50%",
@@ -122,6 +123,7 @@ export function EssenceSection() {
                   alt={photoDorm.alt}
                   fill
                   loading="lazy"
+                  quality={92}
                   sizes="(min-width: 1024px) 24vw, 42vw"
                   style={{ objectPosition: "50% 42%" }}
                   className="object-cover"
@@ -138,6 +140,7 @@ export function EssenceSection() {
                   alt={photoLed.alt}
                   fill
                   loading="lazy"
+                  quality={92}
                   sizes="(min-width: 1024px) 24vw, 42vw"
                   style={{ objectPosition: "50% 44%" }}
                   className="object-cover"
@@ -154,8 +157,9 @@ export function EssenceSection() {
                   alt={photoBath.alt}
                   fill
                   loading="lazy"
+                  quality={92}
                   sizes="(min-width: 1024px) 34vw, 58vw"
-                  style={{ objectPosition: "84% 52%" }}
+                  style={{ objectPosition: "62% 52%" }}
                   className="object-cover"
                 />
               </ScrollDepthFrame>

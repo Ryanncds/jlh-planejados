@@ -9,7 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { IconArrowLeft, IconArrowRight, IconClose } from "@/components/SiteIcons";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { jlhContent, type EnvironmentItem } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
@@ -168,7 +168,7 @@ export function ProjectLightbox({
                 }
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-[#F5F2EB] transition-all duration-200 hover:border-[#C5A47E]/55 hover:bg-white/15 hover:text-white active:scale-[0.96] cursor-pointer"
               >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <IconArrowLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -176,7 +176,7 @@ export function ProjectLightbox({
                 onClick={() => onSelect((activeIndex + 1) % items.length)}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-[#F5F2EB] transition-all duration-200 hover:border-[#C5A47E]/55 hover:bg-white/15 hover:text-white active:scale-[0.96] cursor-pointer"
               >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <IconArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -187,7 +187,7 @@ export function ProjectLightbox({
                 <span className="type-label text-[0.75rem] font-medium">
                   Fechar
                 </span>
-                <X className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <IconClose className="h-4 w-4 shrink-0" />
               </button>
             </div>
           </div>
@@ -225,6 +225,7 @@ export function ProjectLightbox({
                       alt={activeItem.media.alt}
                       width={0}
                       height={0}
+                      quality={92}
                       sizes="(min-width: 1024px) 66vw, 94vw"
                       className="block w-auto h-auto max-w-full max-h-[50dvh] lg:max-h-[72dvh] rounded-xl border border-[#F5F2EB]/12 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
                     />

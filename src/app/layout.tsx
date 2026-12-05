@@ -23,7 +23,7 @@ const dmSans = DM_Sans({
 });
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
-const OG_IMAGE_V2 = `${SITE_URL}/images/og-jlh.jpg?v=2`;
+const OG_IMAGE_V2 = `${SITE_URL}/images/og-jlh.jpg?v=3`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,23 +36,34 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "JLH Planejados — Móveis planejados sob medida em Jundiaí e região",
+      "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
     template: "%s | JLH Planejados",
   },
   description:
-    "Móveis planejados sob medida com fabricação própria em Campo Limpo Paulista para Jundiaí e região. 5+ anos de garantia e pós-venda dedicado pela marcenaria.",
+    "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
   keywords: [
     "JLH Planejados",
+    "Marcenaria JLH",
     "móveis planejados",
     "marcenaria sob medida",
     "móveis planejados Jundiaí",
+    "móveis planejados Campo Limpo Paulista",
     "marcenaria Campo Limpo Paulista",
+    "marcenaria Jundiaí",
+    "móveis planejados Várzea Paulista",
+    "móveis planejados Itupeva",
+    "móveis planejados Louveira",
+    "móveis planejados Cabreúva",
     "cozinhas planejadas",
     "áreas gourmet",
     "closets sob medida",
   ],
+  category: "Móveis planejados e marcenaria",
   alternates: {
     canonical: "/",
+    languages: {
+      "pt-BR": "/",
+    },
   },
   robots: {
     index: true,
@@ -68,11 +79,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: "JLH Planejados",
-    title: "JLH Planejados — Móveis sob medida em Jundiaí e região",
+    title: "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
     description:
-      "Fabricação própria em Campo Limpo Paulista. Cozinhas, áreas gourmet, closets e painéis sob medida com 5+ anos de garantia.",
+      "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
     images: [
       {
         url: OG_IMAGE_V2,
@@ -80,16 +91,22 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "JLH Planejados — Móveis planejados sob medida em Jundiaí e região",
+        alt: "JLH Planejados — Móveis planejados sob medida em Jundiaí e Campo Limpo Paulista",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "JLH Planejados — Móveis sob medida em Jundiaí e região",
+    title: "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
     description:
-      "Fabricação própria em Campo Limpo Paulista. Cozinhas, áreas gourmet, closets e painéis sob medida com 5+ anos de garantia.",
+      "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
     images: [OG_IMAGE_V2],
+  },
+  other: {
+    "geo.region": "BR-SP",
+    "geo.placename": "Campo Limpo Paulista, SP",
+    "geo.position": "-23.2284874;-46.7709492",
+    ICBM: "-23.2284874, -46.7709492",
   },
   icons: {
     icon: [

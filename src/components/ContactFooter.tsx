@@ -101,6 +101,7 @@ export function ContactFooter() {
             href={contact.googleRating.url}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Nota 5,0 nas avaliações reais da JLH Planejados no Google — abrir avaliações"
             onClick={() =>
               trackEvent("google_reviews_click", { location: "footer_desktop" })
             }
@@ -133,7 +134,7 @@ export function ContactFooter() {
                   </span>
                 </div>
                 <p className="mt-2 type-body text-[0.9375rem] text-[#F4F5F3]/72">
-                  Clientes atendidos em Campo Limpo Paulista, Jundiaí e região.
+                  Clientes atendidos em Campo Limpo Paulista, Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva.
                 </p>
               </div>
             </div>
@@ -221,7 +222,7 @@ export function ContactFooter() {
                   {brand.shortName}
                 </span>
                 <span className="mt-1.5 font-sans text-xs text-[#F5F2EB]/65 leading-snug">
-                  Marcenaria sob medida · Fabricação própria em Campo Limpo Paulista
+                  Marcenaria JLH · Fabricação própria em Campo Limpo Paulista
                 </span>
               </div>
             </div>
@@ -303,7 +304,7 @@ export function ContactFooter() {
               </button>
             </nav>
           </div>
-          <p>R. das Américas, 60 — Campo Limpo Paulista · Atendimento em Jundiaí e região</p>
+          <p>R. das Américas, 60 — Campo Limpo Paulista · Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva</p>
         </div>
       </div>
     </footer>

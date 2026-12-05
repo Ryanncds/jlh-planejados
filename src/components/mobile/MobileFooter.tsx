@@ -70,6 +70,7 @@ export function MobileFooter() {
           href={contact.googleRating.url}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Nota 5,0 nas avaliações reais da JLH Planejados no Google — abrir avaliações"
           onClick={() =>
             trackEvent("google_reviews_click", { location: "footer_mobile" })
           }
@@ -199,7 +200,7 @@ export function MobileFooter() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={scrollToMobileTop}
-            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#C5A47E]/25 bg-[#141210]/70 backdrop-blur-md px-4 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 active:border-[#C5A47E]/55 cursor-pointer"
+            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#C5A47E]/25 bg-[#141210] px-4 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 active:border-[#C5A47E]/55 cursor-pointer"
           >
             <span>Voltar ao topo</span>
             <IconArrowUp
@@ -227,18 +228,18 @@ export function MobileFooter() {
           </p>
           <nav
             aria-label="Links legais"
-            className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[11px] text-[#F5F2EB]/55"
+            className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-sans text-[11px] text-[#F5F2EB]/55"
           >
             <Link
               href="/privacidade"
-              className="hover:text-[#C5A47E] transition-colors"
+              className="inline-flex min-h-[44px] items-center py-2 hover:text-[#C5A47E] transition-colors"
             >
               Política de Privacidade
             </Link>
             <span aria-hidden="true">·</span>
             <Link
               href="/cookies"
-              className="hover:text-[#C5A47E] transition-colors"
+              className="inline-flex min-h-[44px] items-center py-2 hover:text-[#C5A47E] transition-colors"
             >
               Política de Cookies
             </Link>
@@ -246,7 +247,7 @@ export function MobileFooter() {
             <button
               type="button"
               onClick={() => openCookieSettings()}
-              className="hover:text-[#C5A47E] transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] items-center py-2 hover:text-[#C5A47E] transition-colors cursor-pointer"
             >
               Preferências de cookies
             </button>

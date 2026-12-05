@@ -76,6 +76,34 @@ export const IconArrowUpRight = ({ className = "h-4 w-4" }: IconProps) => (
   <StrokeUse id="jlh-ic-arrow-ur" className={className} />
 );
 
+export const IconArrowRight = ({ className = "h-4 w-4" }: IconProps) => (
+  <svg viewBox="0 0 24 24" className={`jlh-ic ${className}`} aria-hidden="true">
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+export const IconArrowDownRight = ({ className = "h-4 w-4" }: IconProps) => (
+  <svg viewBox="0 0 24 24" className={`jlh-ic ${className}`} aria-hidden="true">
+    <path d="m7 7 10 10" />
+    <path d="M17 7v10H7" />
+  </svg>
+);
+
+export const IconArrowLeft = ({ className = "h-4 w-4" }: IconProps) => (
+  <svg viewBox="0 0 24 24" className={`jlh-ic ${className}`} aria-hidden="true">
+    <path d="m12 19-7-7 7-7" />
+    <path d="M19 12H5" />
+  </svg>
+);
+
+export const IconClose = ({ className = "h-4 w-4" }: IconProps) => (
+  <svg viewBox="0 0 24 24" className={`jlh-ic ${className}`} aria-hidden="true">
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </svg>
+);
+
 export const IconArrowUp = ({ className = "h-3.5 w-3.5" }: IconProps) => (
   <StrokeUse id="jlh-ic-arrow-up" className={className} />
 );

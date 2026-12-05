@@ -91,7 +91,13 @@ export function Header() {
           />
 
           <a
-            href="#"
+            href="#hero"
+            onClick={(event) => {
+              event.preventDefault();
+              window.dispatchEvent(
+                new CustomEvent("jlh:scroll-to", { detail: { top: 0 } })
+              );
+            }}
             aria-label={`${jlhContent.brand.name} — Início`}
             className="relative z-10 group inline-flex items-center gap-3 md:gap-3.5 shrink-0"
           >

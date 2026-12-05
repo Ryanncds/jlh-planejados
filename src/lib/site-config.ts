@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jlh-planejados.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.jlhplanejados.com.br"
 ).replace(/\/$/, "");
 
 export const OG_IMAGE_PATH = "/images/og-jlh.jpg";

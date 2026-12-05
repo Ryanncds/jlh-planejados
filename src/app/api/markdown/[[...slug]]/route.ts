@@ -16,15 +16,19 @@ function markdownResponse(
   cacheControl: string,
   method: string
 ): NextResponse {
+  const headers: Record<string, string> = {
+    "Content-Type": "text/markdown; charset=utf-8",
+    Vary: "Accept",
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (status >= 400) {
+    headers["X-Robots-Tag"] = "noindex";
+  }
+
   return new NextResponse(method === "HEAD" ? null : body, {
     status,
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      Vary: "Accept",
-      "Cache-Control": cacheControl,
-      "X-Robots-Tag": "noindex",
-      "X-Content-Type-Options": "nosniff",
-    },
+    headers,
   });
 }
 

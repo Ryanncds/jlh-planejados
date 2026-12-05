@@ -121,7 +121,7 @@ export function CookieConsentBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
           transition={{ duration: 0.38, ease: EASE_EXPO }}
-          className="glass-dock fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] lg:inset-x-auto lg:bottom-6 lg:left-6 lg:w-[420px] lg:max-w-[calc(100vw-3rem)] z-[95] rounded-[12px] border border-[#C5A47E]/25 bg-[#181512]/94 p-4 sm:p-5 text-[#F5F2EB] shadow-[0_24px_60px_rgba(8,6,4,0.68),inset_0_1px_0_rgba(245,242,235,0.08)]"
+          className="glass-dock fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] lg:top-24 lg:bottom-auto lg:left-auto lg:right-6 lg:w-[390px] lg:max-w-[calc(100vw-3rem)] z-[95] rounded-[12px] border border-[#C5A47E]/25 bg-[#181512]/94 p-4 sm:p-5 text-[#F5F2EB] shadow-[0_24px_60px_rgba(8,6,4,0.68),inset_0_1px_0_rgba(245,242,235,0.08)]"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2">

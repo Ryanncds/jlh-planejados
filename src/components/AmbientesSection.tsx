@@ -157,6 +157,7 @@ export function AmbientesSection() {
                         alt={item.media.alt}
                         fill
                         loading="lazy"
+                        quality={92}
                         sizes={
                           activeCategory === "todos"
                             ? "(min-width: 768px) 58vw, 100vw"

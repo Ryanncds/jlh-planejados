@@ -54,7 +54,7 @@ export function MobileGuarantee() {
   return (
     <section
       id="m-garantia"
-      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 pt-14 pb-24 px-5"
+      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 pt-14 pb-28 px-5"
     >
       <div className="mx-auto max-w-[540px] flex flex-col gap-5">
         {/* Palco centralizado da Medalha 3D calibrado para celular */}

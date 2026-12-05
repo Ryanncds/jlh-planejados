@@ -155,7 +155,7 @@ export function MobileBottomBar() {
           className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] z-[55] pointer-events-none will-change-transform"
         >
           <div
-            className={`pointer-events-auto mx-auto max-w-[410px] rounded-full dock-arch pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
+            className={`pointer-events-auto mx-auto max-w-[410px] rounded-full dock-arch !bg-[#141210]/94 border-[#F5F2EB]/14 pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
               SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
             }`}
           >

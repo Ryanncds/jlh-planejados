@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check } from "lucide-react";
+import { IconCheck } from "@/components/SiteIcons";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
@@ -105,7 +105,7 @@ export function BudgetBuilder() {
                         aria-hidden="true"
                         className="inline-flex items-center justify-center overflow-hidden text-[#141210]"
                       >
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        <IconCheck className="h-3.5 w-3.5" />
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -203,7 +203,7 @@ export function BudgetBuilder() {
                         aria-hidden="true"
                         className="relative z-10 inline-flex items-center overflow-hidden text-[#C5A47E]"
                       >
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        <IconCheck className="h-3.5 w-3.5" />
                       </motion.span>
                     )}
                   </AnimatePresence>

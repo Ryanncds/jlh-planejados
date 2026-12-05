@@ -196,7 +196,7 @@ export function buildLlmsTxt(): string {
   return [
     `# ${brand.name}`,
     "",
-    `> Marcenaria própria de móveis planejados sob medida em Campo Limpo Paulista (SP), atendendo Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva com 5+ anos de garantia e pós-venda direto.`,
+    `> Marcenaria JLH (Marcenaria JLh móveis planejados) — fabricação própria de móveis planejados sob medida em Campo Limpo Paulista (SP), atendendo Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva com 5+ anos de garantia e pós-venda direto.`,
     "",
     `## When to use this`,
     "",
