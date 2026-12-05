@@ -51,16 +51,22 @@ async function checkRedirectsAndAssets() {
     `https://jlhplanejados.com.br/`,
   ]) {
     try {
-      const res = await fetchManual(probe);
-      const location = res.headers.get("location") || "";
+      const hop1 = await fetchManual(probe);
+      const location = hop1.headers.get("location") || "";
+      const finalRes = await fetch(probe, {
+        signal: AbortSignal.timeout(12000),
+      });
+      await finalRes.arrayBuffer();
       const ok =
-        res.status >= 300 &&
-        res.status < 400 &&
-        location.startsWith(SITE_URL);
+        hop1.status >= 300 &&
+        hop1.status < 400 &&
+        location.startsWith("https://") &&
+        finalRes.status === 200 &&
+        finalRes.url === `${SITE_URL}/`;
       record(
         ok ? "PASS" : "FAIL",
         `Redirect ${probe}`,
-        `HTTP ${res.status} -> ${location || "(sem Location)"}`
+        `HTTP ${hop1.status} -> ${location || "(sem Location)"} (final ${finalRes.status} ${finalRes.url})`
       );
     } catch (err) {
       record("FAIL", `Redirect ${probe}`, err.message);
