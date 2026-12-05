@@ -13,7 +13,7 @@ export function FaqSection() {
   return (
     <section
       id="duvidas"
-      className="relative z-20 scroll-mt-24 overflow-x-clip surface-light-ambient text-ink border-t border-[#1C1916]/10 pt-14 pb-24 lg:py-24"
+      className="relative z-20 scroll-mt-28 overflow-x-clip surface-light-ambient text-ink border-t border-[#1C1916]/10 pt-14 pb-24 lg:py-24"
     >
       <div className="container-arch">
         <div className="grid grid-cols-12 items-start gap-y-8 lg:gap-x-12">

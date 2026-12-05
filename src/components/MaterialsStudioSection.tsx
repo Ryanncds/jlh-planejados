@@ -92,7 +92,7 @@ export function MaterialsStudioSection() {
   return (
     <section
       id="materiais"
-      className="relative z-20 scroll-mt-24 overflow-x-clip surface-light-ambient text-ink border-t border-[#1C1916]/10 py-14 lg:py-24"
+      className="relative z-20 scroll-mt-28 overflow-x-clip surface-light-ambient text-ink border-t border-[#1C1916]/10 py-14 lg:py-24"
     >
       <div className="container-arch">
         <div className="grid grid-cols-12 items-start gap-y-6 lg:gap-x-12">
@@ -129,32 +129,32 @@ export function MaterialsStudioSection() {
                 <div className="overflow-hidden rounded-[6px] border border-[#1C1916]/12">
                   <div className="grid grid-cols-12 h-28 sm:h-44">
                     <div
-                      className={`col-span-8 relative p-2 sm:p-3.5 flex flex-col justify-end ${
+                      className={`col-span-7 relative p-2 sm:p-3.5 flex flex-col justify-end ${
                         primarySwatch.family === "amadeirado"
                           ? "jlh-swatch-wood"
                           : "jlh-swatch-matte"
                       }`}
                       style={{ backgroundColor: primarySwatch.baseHex }}
                     >
-                      <span className="inline-block w-fit max-w-full truncate rounded-[4px] bg-[#141210]/82 px-1.5 sm:px-2 py-0.5 sm:py-1 font-sans text-[0.68rem] sm:text-[0.75rem] font-medium text-[#F5F2EB]">
+                      <span className="inline-block w-fit max-w-full rounded-[4px] bg-[#141210]/82 px-1.5 sm:px-2 py-0.5 sm:py-1 font-sans text-[0.68rem] sm:text-[0.75rem] font-medium leading-tight text-[#F5F2EB]">
                         {primarySwatch.name}
                       </span>
                     </div>
                     <div
-                      className={`col-span-4 relative p-1.5 sm:p-3 flex flex-col justify-end border-l border-[#1C1916]/10 ${
+                      className={`col-span-5 relative p-1.5 sm:p-3 flex flex-col justify-end border-l border-[#1C1916]/10 ${
                         contrastSwatch.family === "amadeirado"
                           ? "jlh-swatch-wood"
                           : "jlh-swatch-matte"
                       }`}
                       style={{ backgroundColor: contrastSwatch.baseHex }}
                     >
-                      <span className="inline-block w-fit max-w-full truncate rounded-[4px] bg-[#141210]/82 px-1.5 sm:px-2 py-0.5 sm:py-1 font-sans text-[0.65rem] sm:text-[0.72rem] font-medium text-[#F5F2EB]">
+                      <span className="inline-block w-fit max-w-full rounded-[4px] bg-[#141210]/82 px-1.5 sm:px-2 py-0.5 sm:py-1 font-sans text-[0.68rem] sm:text-[0.72rem] font-medium leading-tight text-[#F5F2EB]">
                         {contrastSwatch.name}
                       </span>
                     </div>
                   </div>
-                  <div className="bg-[#1C1916] px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-1 text-[0.68rem] sm:text-[0.75rem] text-[#F5F2EB]">
-                    <span className="truncate">{activeHardware.title}</span>
+                  <div className="bg-[#1C1916] px-2.5 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-1 text-[0.72rem] sm:text-[0.75rem] leading-snug text-[#F5F2EB]">
+                    <span>{activeHardware.title}</span>
                     <span className="hidden sm:inline text-[#C5A47E]">
                       {activeHardware.finish}
                     </span>

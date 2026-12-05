@@ -11,7 +11,7 @@ export function ReviewsSection() {
   return (
     <section
       id="avaliacoes"
-      className="relative z-20 scroll-mt-24 overflow-x-clip surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 py-14 lg:py-24"
+      className="relative z-20 scroll-mt-28 overflow-x-clip surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 py-14 lg:py-24"
     >
       <div className="container-arch">
         {/* Cabeçalho Assimétrico: Headline + Credencial Real 5,0 / 66 */}
