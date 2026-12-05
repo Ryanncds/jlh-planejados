@@ -13,22 +13,28 @@ export function FaqSection() {
   return (
     <section
       id="duvidas"
-      className="relative z-20 scroll-mt-24 surface-light-ambient text-ink border-t border-[#1C1916]/10 pt-16 pb-24 lg:py-24"
+      className="relative z-20 scroll-mt-24 overflow-x-clip surface-light-ambient text-ink border-t border-[#1C1916]/10 pt-14 pb-24 lg:py-24"
     >
       <div className="container-arch">
-        <div className="grid grid-cols-12 items-start gap-y-10 lg:gap-x-12">
-          {/* Coluna Esquerda: Título + Links para Páginas de Ambientes e Cidades */}
-          <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
-            <div>
-              <h2 className="type-h2 text-ink">
-                Dúvidas frequentes sobre o projeto.
-              </h2>
-              <p className="mt-3.5 type-body text-muted">
-                Detalhes práticos sobre atendimento, medição técnica, marcas de
-                MDF e garantia antes de solicitar seu orçamento.
-              </p>
-            </div>
+        <div className="grid grid-cols-12 items-start gap-y-8 lg:gap-x-12">
+          {/* Bloco 1: Título */}
+          <div className="col-span-12 lg:col-span-4 lg:col-start-1 lg:row-start-1">
+            <h2 className="type-h2 text-ink">
+              Dúvidas frequentes sobre o projeto.
+            </h2>
+            <p className="mt-3 type-body text-muted">
+              Detalhes práticos sobre atendimento, medição técnica, marcas de
+              MDF e garantia antes de solicitar seu orçamento.
+            </p>
+          </div>
 
+          {/* Bloco 2: Accordion (Logo abaixo do título no mobile) */}
+          <div className="col-span-12 lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2">
+            <FaqAccordion items={HOME_FAQS} idPrefix="home-faq" />
+          </div>
+
+          {/* Bloco 3: CTA WhatsApp + Guias por Ambiente e Cidade */}
+          <div className="col-span-12 lg:col-span-4 lg:col-start-1 lg:row-start-2 flex flex-col gap-6">
             <div>
               <LuxuryButton
                 variant="light"
@@ -39,6 +45,7 @@ export function FaqSection() {
                 onClick={() =>
                   trackEvent("whatsapp_click", { location: "faq_section" })
                 }
+                className="w-full sm:w-auto"
               >
                 Tirar dúvida no WhatsApp
               </LuxuryButton>
@@ -53,7 +60,7 @@ export function FaqSection() {
                   <li key={page.slug}>
                     <Link
                       href={`/${page.slug}`}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 font-sans text-[0.875rem] font-medium text-[#7D5E3A] transition-colors duration-150 hover:text-ink"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 font-sans text-[0.875rem] font-medium text-[#7D5E3A] transition-colors duration-150 hover:text-ink"
                     >
                       <span>{page.shortLabel}</span>
                       <IconArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -62,11 +69,6 @@ export function FaqSection() {
                 ))}
               </ul>
             </div>
-          </div>
-
-          {/* Coluna Direita: Accordion SSR-friendly */}
-          <div className="col-span-12 lg:col-span-8">
-            <FaqAccordion items={HOME_FAQS} idPrefix="home-faq" />
           </div>
         </div>
       </div>

@@ -146,7 +146,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Dobra Inicial Escura (Hero Editorial) */}
         <section className="surface-dark-ambient py-12 sm:py-16 lg:py-20">
           <div className="container-arch grid grid-cols-12 items-center gap-y-10 lg:gap-x-12">
@@ -170,13 +170,14 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                 {page.lead}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <LuxuryButton
                   variant="champagne"
                   size="md"
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="w-full sm:w-auto"
                 >
                   Solicitar orçamento
                 </LuxuryButton>
@@ -186,6 +187,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   icon="arrow-down-right"
                   showOrb={false}
                   href="#galeria-projetos"
+                  className="w-full sm:w-auto"
                 >
                   Ver projetos reais
                 </LuxuryButton>
@@ -261,9 +263,12 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-2 jlh-scroll-rail md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
                 {page.gallery.map((media) => (
-                  <figure key={media.src} className="flex flex-col gap-2.5">
+                  <figure
+                    key={media.src}
+                    className="w-[82vw] max-w-[336px] shrink-0 snap-start md:w-auto md:max-w-none flex flex-col gap-2.5"
+                  >
                     <div className="jlh-photo-grade relative aspect-[4/3] w-full bg-[#1C1916]">
                       <Image
                         src={media.src}
@@ -271,7 +276,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                         fill
                         loading="lazy"
                         quality={92}
-                        sizes="(min-width: 768px) 33vw, 100vw"
+                        sizes="(min-width: 768px) 33vw, 82vw"
                         className="object-cover"
                       />
                     </div>
@@ -304,11 +309,11 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
               </div>
 
               <div className="col-span-12 lg:col-span-8 flex flex-col gap-5">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                   {recommendedSwatches.map((swatch) => (
                     <div
                       key={swatch.id}
-                      className="rounded-[6px] border border-[#1C1916]/14 bg-[#FAF8F4] p-3 flex flex-col gap-2"
+                      className="min-w-0 rounded-[6px] border border-[#1C1916]/14 bg-[#FAF8F4] p-3 flex flex-col gap-2"
                     >
                       <span
                         aria-hidden="true"
@@ -368,11 +373,11 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
               </a>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-5 px-5 pb-2 jlh-scroll-rail md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible">
               {featuredReviews.map((review) => (
                 <article
                   key={review.author}
-                  className="border-t border-[#F5F2EB]/14 pt-5 flex flex-col justify-between gap-4"
+                  className="w-[84vw] max-w-[330px] shrink-0 snap-start md:w-auto md:max-w-none border-t border-[#F5F2EB]/14 pt-5 flex flex-col justify-between gap-4"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2">
@@ -412,6 +417,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="w-full sm:w-auto"
                 >
                   Solicitar orçamento
                 </LuxuryButton>

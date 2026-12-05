@@ -11,7 +11,7 @@ export function ReviewsSection() {
   return (
     <section
       id="avaliacoes"
-      className="relative z-20 scroll-mt-24 surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 section-y"
+      className="relative z-20 scroll-mt-24 overflow-x-clip surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 py-14 lg:py-24"
     >
       <div className="container-arch">
         {/* Cabeçalho Assimétrico: Headline + Credencial Real 5,0 / 66 */}
@@ -56,12 +56,17 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {/* Grade Editorial Aberta por Filetes Arquitetônicos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+        {/* Dica tátil apenas no mobile antes do carrossel horizontal */}
+        <p className="md:hidden mb-4 font-sans text-[0.78rem] text-[#C5A47E]">
+          Deslize lateralmente para ler os 6 relatos
+        </p>
+
+        {/* Carrossel Snap Horizontal no Mobile -> Grade Editorial Aberta no Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-5 px-5 pb-2 jlh-scroll-rail md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-10 md:gap-y-8 md:overflow-visible">
           {GOOGLE_REVIEWS.map((review) => (
             <article
               key={review.author}
-              className="border-t border-[#F5F2EB]/14 pt-5 flex flex-col justify-between gap-5"
+              className="w-[84vw] max-w-[330px] shrink-0 snap-start md:w-auto md:max-w-none border-t border-[#F5F2EB]/14 pt-5 flex flex-col justify-between gap-5"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">

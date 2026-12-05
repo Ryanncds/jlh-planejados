@@ -9,7 +9,7 @@ const TAB_SPRING = { type: "spring" as const, stiffness: 420, damping: 32 };
 
 type NavSectionId =
   | "m-ambientes"
-  | "m-processo"
+  | "materiais"
   | "m-garantia"
   | "m-orcamento";
 
@@ -21,7 +21,7 @@ interface BottomNavItem {
 
 const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
   { id: "m-ambientes", label: "Projetos" },
-  { id: "m-processo", label: "Processo" },
+  { id: "materiais", label: "Materiais" },
   { id: "m-garantia", label: "Garantia" },
   { id: "m-orcamento", label: "Orçamento", isCta: true },
 ];
@@ -31,6 +31,9 @@ const TRACKED_SECTION_IDS = [
   "m-ambientes",
   "m-processo",
   "m-garantia",
+  "materiais",
+  "avaliacoes",
+  "duvidas",
   "m-orcamento",
   "m-contato",
 ] as const;
@@ -88,9 +91,14 @@ export function MobileBottomBar() {
       const mappedActive: NavSectionId | null =
         currentId === "m-contato"
           ? "m-orcamento"
-          : currentId === "m-sobre" || currentId === null
-            ? null
-            : currentId;
+          : currentId === "m-processo"
+            ? "m-ambientes"
+            : currentId === "avaliacoes" ||
+                currentId === "duvidas" ||
+                currentId === "m-sobre" ||
+                currentId === null
+              ? null
+              : currentId;
 
       setActiveSection((prev) =>
         prev === mappedActive ? prev : mappedActive
