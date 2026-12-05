@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { scrollToMobileSection } from "@/components/mobile/mobileScroll";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 const TAB_SPRING = { type: "spring" as const, stiffness: 420, damping: 32 };
 
@@ -153,7 +154,11 @@ export function MobileBottomBar() {
           transition={{ type: "spring", stiffness: 380, damping: 32 }}
           className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] z-[55] pointer-events-none will-change-transform"
         >
-          <div className="pointer-events-auto mx-auto max-w-[410px] rounded-full dock-arch pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1">
+          <div
+            className={`pointer-events-auto mx-auto max-w-[410px] rounded-full dock-arch pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
+              SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
+            }`}
+          >
             {BOTTOM_NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
 

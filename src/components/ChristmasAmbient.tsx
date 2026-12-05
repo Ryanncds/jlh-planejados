@@ -29,22 +29,39 @@ function createMotes(
   height: number,
   mode: "desktop" | "mobile"
 ): AmbientMote[] {
-  const count = mode === "desktop" ? 28 : 14;
+  const isMobile = mode === "mobile";
+  const count = isMobile ? 26 : 36;
+  const bokehCount = 8;
   const motes: AmbientMote[] = [];
 
   for (let i = 0; i < count; i++) {
-    const isBokeh = mode === "desktop" && i < 5;
-    const r = isBokeh ? 2.1 + (i % 3) * 0.35 : 0.95 + ((i * 7) % 10) * 0.14;
+    const isBokeh = i < bokehCount;
+    const r = isBokeh
+      ? isMobile
+        ? 2.8 + (i % 4) * 0.72
+        : 2.4 + (i % 4) * 0.55
+      : isMobile
+        ? 1.4 + ((i * 7) % 10) * 0.18
+        : 1.15 + ((i * 7) % 10) * 0.16;
+
+    const alpha = isBokeh
+      ? isMobile
+        ? 0.3 + (i % 3) * 0.1
+        : 0.28 + (i % 3) * 0.08
+      : isMobile
+        ? 0.45 + ((i * 17) % 10) * 0.036
+        : 0.34 + ((i * 17) % 10) * 0.032;
+
     motes.push({
       x: ((i * 137.5) % 100) * 0.01 * width,
       y: ((i * 73.1) % 100) * 0.01 * height,
       r,
-      vy: 0.18 + ((i * 19) % 10) * 0.03,
-      driftAmp: 0.12 + ((i * 13) % 7) * 0.04,
-      driftSpeed: 0.4 + ((i * 11) % 5) * 0.15,
+      vy: 0.22 + ((i * 19) % 10) * 0.034,
+      driftAmp: 0.14 + ((i * 13) % 7) * 0.045,
+      driftSpeed: 0.42 + ((i * 11) % 5) * 0.14,
       phase: i * 1.17,
-      alpha: isBokeh ? 0.22 + (i % 2) * 0.08 : 0.16 + ((i * 23) % 10) * 0.026,
-      warm: i % 3 === 0 || isBokeh,
+      alpha,
+      warm: isBokeh || i % 3 === 0,
       bokeh: isBokeh,
     });
   }
@@ -78,7 +95,7 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
     let motes: AmbientMote[] = [];
 
     const maxDpr = mode === "desktop" ? 1.75 : 1.5;
-    const minFrameGap = mode === "desktop" ? 0 : 32;
+    const minFrameGap = mode === "desktop" ? 0 : 28;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -124,35 +141,47 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
           mote.y += mote.vy;
           mote.x += Math.sin(t * mote.driftSpeed + mote.phase) * mote.driftAmp;
 
-          if (mote.y > height + 8) {
-            mote.y = -8;
+          if (mote.y > height + 10) {
+            mote.y = -10;
             mote.x = (mote.x + width * 0.37) % width;
           }
-          if (mote.x < -8) mote.x = width + 8;
-          if (mote.x > width + 8) mote.x = -8;
-
-          const rgb = mote.warm ? "232, 213, 183" : "245, 242, 235";
+          if (mote.x < -10) mote.x = width + 10;
+          if (mote.x > width + 10) mote.x = -10;
 
           if (mote.bokeh) {
+            const radius = mote.r * 3.1;
             const grad = ctx.createRadialGradient(
               mote.x,
               mote.y,
               0,
               mote.x,
               mote.y,
-              mote.r * 3.1
+              radius
             );
-            grad.addColorStop(0, `rgba(${rgb}, ${mote.alpha})`);
-            grad.addColorStop(0.45, `rgba(${rgb}, ${mote.alpha * 0.35})`);
-            grad.addColorStop(1, `rgba(${rgb}, 0)`);
+            grad.addColorStop(0, `rgba(255, 243, 214, ${mote.alpha})`);
+            grad.addColorStop(0.45, `rgba(197, 164, 126, ${mote.alpha * 0.42})`);
+            grad.addColorStop(1, "rgba(197, 164, 126, 0)");
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(mote.x, mote.y, mote.r * 3.1, 0, Math.PI * 2);
+            ctx.arc(mote.x, mote.y, radius, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            ctx.fillStyle = `rgba(${rgb}, ${mote.alpha})`;
+            const coreRgb = mote.warm ? "255, 248, 232" : "255, 253, 248";
+            const radius = mote.r * 1.45;
+            const grad = ctx.createRadialGradient(
+              mote.x,
+              mote.y,
+              0,
+              mote.x,
+              mote.y,
+              radius
+            );
+            grad.addColorStop(0, `rgba(${coreRgb}, ${mote.alpha})`);
+            grad.addColorStop(0.65, `rgba(245, 242, 235, ${mote.alpha * 0.65})`);
+            grad.addColorStop(1, "rgba(245, 242, 235, 0)");
+            ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+            ctx.arc(mote.x, mote.y, radius, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -217,7 +246,7 @@ export function ChristmasAmbient({ mode }: ChristmasAmbientProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[4] h-full w-full"
+      className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
     />
   );
 }

@@ -1131,38 +1131,43 @@ a {
 
   .jlh-santa-hat {
     position: absolute;
-    top: -21%;
-    left: 14%;
-    width: 84%;
+    top: -23%;
+    left: 12%;
+    width: 88%;
     height: auto;
     pointer-events: none;
     user-select: none;
     z-index: 2;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.34));
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.38));
   }
 
   .jlh-santa-hat--compact {
-    top: -19%;
-    left: 15%;
-    width: 82%;
+    top: -21%;
+    left: 13%;
+    width: 85%;
   }
 
   .jlh-xmas-hero-glow {
     background-image:
       radial-gradient(
-        ellipse 68% 42% at 78% 12%,
-        rgba(232, 213, 183, 0.11) 0%,
-        transparent 66%
+        ellipse 76% 46% at 80% 10%,
+        rgba(232, 213, 183, 0.16) 0%,
+        transparent 68%
       ),
       radial-gradient(
-        ellipse 52% 38% at 18% 8%,
-        rgba(200, 30, 36, 0.055) 0%,
-        transparent 65%
+        ellipse 58% 40% at 16% 8%,
+        rgba(200, 30, 36, 0.085) 0%,
+        transparent 66%
       );
   }
 
+  .jlh-xmas-garland {
+    animation: jlh-xmas-breathe 4.8s ease-in-out infinite;
+    will-change: opacity;
+  }
+
   .jlh-xmas-dock-rim {
-    border-color: rgba(197, 164, 126, 0.24);
+    border-color: rgba(197, 164, 126, 0.28);
   }
 
   .jlh-xmas-strip {
@@ -1205,7 +1210,23 @@ a {
   }
 }
 
+@keyframes jlh-xmas-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .jlh-xmas-garland {
+    animation: none;
+    opacity: 0.92;
+    will-change: auto;
+  }
+
   .hero-kenburns,
   .luxury-btn--pulse::before {
     animation: none;

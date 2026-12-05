@@ -1,75 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
   <defs>
-    <linearGradient id="jlhHatVelvet" x1="22" y1="8" x2="96" y2="66" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E22229"/>
-      <stop offset="52%" stop-color="#C21820"/>
-      <stop offset="100%" stop-color="#8C1016"/>
+    <linearGradient id="jlhHatVelvet" x1="20" y1="6" x2="98" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8242C"/>
+      <stop offset="52%" stop-color="#C4161E"/>
+      <stop offset="100%" stop-color="#870E14"/>
     </linearGradient>
-    <linearGradient id="jlhHatSpecular" x1="28" y1="12" x2="66" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF787D" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#E22229" stop-opacity="0"/>
+    <linearGradient id="jlhHatSpecular" x1="26" y1="10" x2="68" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF878C" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#E8242C" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="jlhHatCuff" x1="12" y1="42" x2="84" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FCFBF8"/>
-      <stop offset="60%" stop-color="#F5F2EB"/>
-      <stop offset="100%" stop-color="#EAE4D8"/>
+    <linearGradient id="jlhHatCuff" x1="10" y1="40" x2="86" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#F5F2EB"/>
+      <stop offset="100%" stop-color="#E6DFD2"/>
     </linearGradient>
-    <radialGradient id="jlhHatPom" cx="0.35" cy="0.3" r="0.72">
-      <stop offset="0%" stop-color="#FCFBF8"/>
-      <stop offset="65%" stop-color="#F2EDE2"/>
-      <stop offset="100%" stop-color="#DFD7C8"/>
+    <radialGradient id="jlhHatPom" cx="0.34" cy="0.28" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F4EFE4"/>
+      <stop offset="100%" stop-color="#DDD4C3"/>
     </radialGradient>
   </defs>
 
-  <!-- Subtle contact shadow hugging the circular emblem rim -->
+  <!-- Crisp dark contact shadow separating the white cuff from the red JLH emblem -->
   <path
-    d="M12 58.5C28 45.5 64 45 84 59.5C64 52 30 51.5 12 58.5Z"
-    fill="#141210"
-    fill-opacity="0.26"
+    d="M9.5 59.5C27 45 65 44.5 85.5 60.5C64.5 52.5 29 52 9.5 59.5Z"
+    fill="#0E0C0A"
+    fill-opacity="0.42"
   />
 
-  <!-- Velvet crimson crown curving cleanly into the top-right quadrant -->
+  <!-- Sculpted velvet crimson crown curving cleanly into the top-right quadrant -->
   <path
-    d="M16 49C18 28 33 12 55 10C77 8 96 20 105 46C106.5 50.5 106 54.5 103.5 57C98.5 54 91.5 50 83 51.5C66 42 36 41.5 16 49Z"
+    d="M15 48.5C17.5 26 33.5 9.5 55.5 8C78 6.5 97 19.5 105.5 45.5C107 50 106.2 54.5 103.5 57.5C98.5 54 91.5 49.8 83 51.2C66 41.2 35.5 40.8 15 48.5Z"
     fill="url(#jlhHatVelvet)"
   />
 
   <!-- Soft specular sheen along the upper-left curve -->
   <path
-    d="M22 44C25 27 38 15 56 13C66 12 75 15 82 21C69 17 51 19 38 29C30 35 25 40 22 44Z"
+    d="M21.5 43.5C24.5 25.5 38 13.5 56 11.5C66.5 10.5 75.5 13.5 82.5 20C69 15.8 51 18 37.5 28.5C29.5 34.5 24.5 39.5 21.5 43.5Z"
     fill="url(#jlhHatSpecular)"
   />
 
   <!-- Subtle fabric fold shadow near the rightward tip -->
   <path
-    d="M73 32C84 35 93 43 99 54.5C94 52.5 89 51 83.5 51.5C78 44 75 37 73 32Z"
-    fill="#5D080D"
-    fill-opacity="0.32"
+    d="M73 30.5C84 34 93.5 42.5 99.5 54.5C94.2 52.2 89 50.8 83.5 51.2C78 43.2 75 36.2 73 30.5Z"
+    fill="#56060A"
+    fill-opacity="0.36"
   />
 
-  <!-- Warm-linen arched cuff hugging the top disc arc -->
+  <!-- Fuller warm-linen arched cuff for high legibility at small mobile sizes -->
   <path
-    d="M10 55.5C9.2 51.2 11.4 47.4 15.6 46C36 39 62 39.2 81.8 47.6C85.6 49.2 87.2 53 85.4 56.6C84 59.2 80.6 59.8 77.6 58.2C59.8 49.4 35.4 49.2 17 57.6C13.8 59 10.6 58.2 10 55.5Z"
+    d="M9 55.8C8 50.8 10.6 46.4 15.4 44.8C36 37.6 62.5 37.8 82.5 46.4C86.6 48.2 88.2 52.6 86.2 56.6C84.6 59.6 80.8 60.2 77.4 58.4C59.5 49 35 48.8 16.5 57.8C13.1 59.4 9.7 58.6 9 55.8Z"
     fill="url(#jlhHatCuff)"
   />
 
   <!-- Champagne-gold architectural hairline trim along cuff seam -->
   <path
-    d="M16.5 46.6C36.2 40 61.5 40.2 80.8 48.2"
+    d="M16.2 45.6C36.2 38.8 62 39 81.4 47.2"
     stroke="#C5A47E"
-    stroke-opacity="0.55"
-    stroke-width="1.05"
+    stroke-opacity="0.65"
+    stroke-width="1.15"
     stroke-linecap="round"
   />
 
-  <!-- Soft warm-linen pom-pom nestled in empty top-right space -->
-  <circle cx="105" cy="61.5" r="10.2" fill="url(#jlhHatPom)" />
+  <!-- Crisp warm-linen pom-pom nestled in empty top-right space -->
+  <circle cx="105" cy="61" r="11" fill="url(#jlhHatPom)" />
   <circle
     cx="105"
-    cy="61.5"
-    r="9.7"
+    cy="61"
+    r="10.4"
     stroke="#C5A47E"
-    stroke-opacity="0.24"
-    stroke-width="0.9"
+    stroke-opacity="0.32"
+    stroke-width="1"
   />
 </svg>

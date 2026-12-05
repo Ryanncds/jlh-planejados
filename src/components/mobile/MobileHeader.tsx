@@ -54,7 +54,7 @@ export function MobileHeader() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[calc(env(safe-area-inset-top,0px)+8rem)] bg-gradient-to-b from-[#141210]/90 via-[#141210]/45 to-transparent"
         />
 
-        <div className="relative z-10 flex justify-center pt-[calc(env(safe-area-inset-top,0px)+18px)] px-3">
+        <div className="relative z-10 flex justify-center pt-[calc(env(safe-area-inset-top,0px)+22px)] px-3">
           <a
             href="#m-hero"
             onClick={(event) => {
@@ -70,7 +70,7 @@ export function MobileHeader() {
               height={jlhContent.brand.logo.height}
               unoptimized
               loading="eager"
-              className="w-11 h-11"
+              className="w-12 h-12"
               imgClassName="drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
             />
 
@@ -131,7 +131,11 @@ export function MobileHeader() {
             aria-hidden="true"
             className="inline-flex items-center gap-1.5 pl-2 border-l border-[#C5A47E]/30"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A47E]" />
+            {SEASONAL_THEME.christmas ? (
+              <span className="text-[10px] leading-none text-[#E8D5B7]">✦</span>
+            ) : (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C5A47E]" />
+            )}
             <svg
               viewBox="0 0 12 12"
               fill="none"
