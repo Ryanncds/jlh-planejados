@@ -59,6 +59,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|images/|favicon\\.ico|icon\\.png|apple-icon\\.png|icon-jlh\\.png|apple-icon-jlh\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|googled332d0b96583700a\\.html|BingSiteAuth\\.xml).*)",
+    "/((?!_next/static|_next/image|images/|favicon\\.ico|icon\\.png|apple-icon\\.png|icon-192\\.png|icon-jlh\\.png|apple-icon-jlh\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|googled332d0b96583700a\\.html|BingSiteAuth\\.xml).*)",
   ],
 };

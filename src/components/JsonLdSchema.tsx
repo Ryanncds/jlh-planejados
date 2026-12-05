@@ -28,12 +28,14 @@ export function JsonLdSchema() {
         "@id": `${SITE_URL}/#organization`,
         name: brand.name,
         alternateName: [
+          "JLHPlanejados",
+          "jlhplanejados",
           "Marcenaria JLh móveis planejados",
           "Marcenaria JLH",
           "JLH Móveis Planejados",
         ],
         description: hero.description,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
           url: `${SITE_URL}${brand.logo.src}`,
@@ -156,7 +158,11 @@ export function JsonLdSchema() {
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: brand.name,
-        alternateName: "Marcenaria JLH",
+        alternateName: [
+          "JLHPlanejados",
+          "Marcenaria JLH",
+          "JLH Planejados Móveis Sob Medida",
+        ],
         inLanguage: "pt-BR",
         publisher: {
           "@id": `${SITE_URL}/#organization`,
@@ -167,6 +173,8 @@ export function JsonLdSchema() {
         "@id": `${SITE_URL}/#webpage`,
         url: `${SITE_URL}/`,
         name: "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
+        description:
+          "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
         inLanguage: "pt-BR",
         isPartOf: {
           "@id": `${SITE_URL}/#website`,
@@ -176,7 +184,7 @@ export function JsonLdSchema() {
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: OG_IMAGE_URL,
+          url: `${OG_IMAGE_URL}?v=3`,
         },
       },
     ],

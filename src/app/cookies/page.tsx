@@ -6,30 +6,28 @@ import { CookiePreferencesTrigger } from "@/components/CookiePreferencesTrigger"
 import { jlhContent } from "@/data/jlh-content";
 import { SITE_URL } from "@/lib/site-config";
 
-const OG_IMAGE_V2 = `${SITE_URL}/images/og-jlh.jpg?v=2`;
+const APP_ROUTE_PATH = "/cookies";
 
 export const metadata: Metadata = {
   title: "Política de Cookies",
   description:
     "Entenda quais cookies utilizamos no site da JLH Planejados e gerencie suas preferências a qualquer momento.",
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
   alternates: {
-    canonical: "/cookies",
+    canonical: APP_ROUTE_PATH,
   },
   openGraph: {
     title: "Política de Cookies | JLH Planejados",
     description:
       "Entenda quais cookies utilizamos no site da JLH Planejados e gerencie suas preferências a qualquer momento.",
-    url: `${SITE_URL}/cookies`,
-    images: [
-      {
-        url: OG_IMAGE_V2,
-        secureUrl: OG_IMAGE_V2,
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "JLH Planejados — Móveis planejados sob medida em Jundiaí e região",
-      },
-    ],
+    url: `${SITE_URL}${APP_ROUTE_PATH}`,
   },
 };
 

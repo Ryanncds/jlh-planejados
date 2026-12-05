@@ -20,23 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       images: projectImages,
     },
-    {
-      url: `${SITE_URL}/privacidade`,
-      lastModified: "2026-12-05",
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/cookies`,
-      lastModified: "2026-12-05",
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/llms.txt`,
-      lastModified: "2026-12-05",
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
   ];
 }

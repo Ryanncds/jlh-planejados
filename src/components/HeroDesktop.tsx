@@ -237,7 +237,7 @@ export function HeroDesktop() {
       >
         <div className="flex flex-row items-end justify-between gap-10">
           <div className="flex flex-col gap-5 max-w-[600px]">
-            <h1 className="type-display text-[#F5F2EB] max-w-[15ch]">
+            <p className="type-display text-[#F5F2EB] max-w-[15ch]">
               {titleLines.map((line, idx) => {
                 const isAccent = idx === titleLines.length - 1;
                 return (
@@ -263,7 +263,7 @@ export function HeroDesktop() {
                   </span>
                 );
               })}
-            </h1>
+            </p>
 
             <motion.p
               initial={reducedMotion ? false : { clipPath: WIPE_HIDDEN, y: 12 }}

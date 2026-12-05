@@ -6,30 +6,28 @@ import { CookiePreferencesTrigger } from "@/components/CookiePreferencesTrigger"
 import { jlhContent } from "@/data/jlh-content";
 import { SITE_URL } from "@/lib/site-config";
 
-const OG_IMAGE_V2 = `${SITE_URL}/images/og-jlh.jpg?v=2`;
+const APP_ROUTE_PATH = "/privacidade";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
     "Como a JLH Planejados cuida das suas informações pessoais com transparência e respeito à LGPD — Campo Limpo Paulista, Jundiaí e região.",
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+    },
+  },
   alternates: {
-    canonical: "/privacidade",
+    canonical: APP_ROUTE_PATH,
   },
   openGraph: {
     title: "Política de Privacidade | JLH Planejados",
     description:
       "Como a JLH Planejados cuida das suas informações pessoais com transparência e respeito à LGPD — Campo Limpo Paulista, Jundiaí e região.",
-    url: `${SITE_URL}/privacidade`,
-    images: [
-      {
-        url: OG_IMAGE_V2,
-        secureUrl: OG_IMAGE_V2,
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "JLH Planejados — Móveis planejados sob medida em Jundiaí e região",
-      },
-    ],
+    url: `${SITE_URL}${APP_ROUTE_PATH}`,
   },
 };
 
