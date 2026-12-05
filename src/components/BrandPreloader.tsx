@@ -153,7 +153,7 @@ export function BrandPreloader() {
             alt={jlhContent.brand.logo.alt}
             width={56}
             height={56}
-            priority
+            loading="eager"
             unoptimized
             className="h-14 w-14 aspect-square object-contain"
           />

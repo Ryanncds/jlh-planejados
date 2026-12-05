@@ -1,9 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
-  buildCookiesMarkdown,
-  buildHomeMarkdown,
+  VALID_MARKDOWN_ROUTES,
   buildNotFoundMarkdown,
-  buildPrivacyMarkdown,
   wantsMarkdown,
 } from "@/lib/agent-markdown";
 
@@ -42,31 +40,8 @@ export function proxy(request: NextRequest) {
   const isMarkdown = wantsMarkdown(request.headers.get("accept"));
 
   if (isMarkdown && (request.method === "GET" || request.method === "HEAD")) {
-    if (pathname === "/") {
-      return markdownResponse(
-        buildHomeMarkdown(),
-        200,
-        "public, max-age=300, stale-while-revalidate=3600",
-        request.method
-      );
-    }
-
-    if (pathname === "/privacidade") {
-      return markdownResponse(
-        buildPrivacyMarkdown(),
-        200,
-        "public, max-age=3600",
-        request.method
-      );
-    }
-
-    if (pathname === "/cookies") {
-      return markdownResponse(
-        buildCookiesMarkdown(),
-        200,
-        "public, max-age=3600",
-        request.method
-      );
+    if (VALID_MARKDOWN_ROUTES.has(pathname)) {
+      return NextResponse.next();
     }
 
     return markdownResponse(

@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: [
     "localhost",
     "127.0.0.1",
-    "192.168.3.101",
+    ...(process.env.DEV_LAN_ORIGIN ? [process.env.DEV_LAN_ORIGIN] : []),
     "192.168.*.*",
     "10.*.*.*",
     "172.16.*.*",
@@ -81,6 +81,46 @@ const nextConfig: NextConfig = {
     qualities: [75, 100],
     deviceSizes: [640, 1200, 1920],
     imageSizes: [256],
+  },
+  async rewrites() {
+    const markdownAcceptHas = [
+      {
+        type: "header" as const,
+        key: "accept",
+        value: ".*[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN].*",
+      },
+    ];
+    const markdownAcceptMissing = [
+      {
+        type: "header" as const,
+        key: "accept",
+        value:
+          ".*[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN]\\s*;\\s*[qQ]\\s*=\\s*0(\\.0+)?(\\s*,|$).*",
+      },
+    ];
+
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/api/markdown",
+          has: markdownAcceptHas,
+          missing: markdownAcceptMissing,
+        },
+        {
+          source: "/privacidade",
+          destination: "/api/markdown/privacidade",
+          has: markdownAcceptHas,
+          missing: markdownAcceptMissing,
+        },
+        {
+          source: "/cookies",
+          destination: "/api/markdown/cookies",
+          has: markdownAcceptHas,
+          missing: markdownAcceptMissing,
+        },
+      ],
+    };
   },
   async headers() {
     return [

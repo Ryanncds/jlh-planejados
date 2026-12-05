@@ -10,7 +10,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
     let rafId = 0;
+    let listening = false;
 
     const evaluate = () => {
       rafId = 0;
@@ -27,11 +29,30 @@ export function Header() {
       rafId = window.requestAnimationFrame(evaluate);
     };
 
-    scheduleCheck();
-    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    const syncListener = () => {
+      if (desktopQuery.matches && !listening) {
+        listening = true;
+        scheduleCheck();
+        window.addEventListener("scroll", scheduleCheck, { passive: true });
+      } else if (!desktopQuery.matches && listening) {
+        listening = false;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        window.removeEventListener("scroll", scheduleCheck);
+      }
+    };
+
+    syncListener();
+    desktopQuery.addEventListener("change", syncListener);
+
     return () => {
+      desktopQuery.removeEventListener("change", syncListener);
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleCheck);
+      if (listening) {
+        window.removeEventListener("scroll", scheduleCheck);
+      }
     };
   }, []);
 
@@ -76,7 +97,8 @@ export function Header() {
               alt={jlhContent.brand.logo.alt}
               width={64}
               height={64}
-              priority
+              loading="eager"
+              unoptimized
               className={`h-11 w-11 md:h-[52px] md:w-[52px] aspect-square object-contain origin-left drop-shadow-[0_3px_12px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled ? "scale-[0.84]" : "scale-100"
               }`}

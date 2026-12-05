@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IconArrowUpRight, IconShield, IconWrench } from "@/components/SiteIcons";
 import { HairlineRule, MaskText } from "@/components/motion/EditorialMotion";
 import { LuxuryButton } from "@/components/LuxuryButton";
@@ -26,7 +26,33 @@ export function GuaranteeSection() {
   const { guarantees, contact, brand } = jlhContent;
   const viewportMode = useViewportMode();
   const sectionRef = useRef<HTMLElement>(null);
+  const medalStageRef = useRef<HTMLDivElement>(null);
+  const [shouldMountMedal, setShouldMountMedal] = useState(false);
   useEditorialReveal(sectionRef, "desktop");
+
+  useEffect(() => {
+    if (viewportMode !== "desktop" || shouldMountMedal) return;
+    const target = medalStageRef.current;
+    if (!target) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      queueMicrotask(() => setShouldMountMedal(true));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountMedal(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px", threshold: 0 }
+    );
+    observer.observe(target);
+
+    return () => observer.disconnect();
+  }, [viewportMode, shouldMountMedal]);
 
   return (
     <section
@@ -37,12 +63,15 @@ export function GuaranteeSection() {
       <div className="container-arch relative z-10 grid grid-cols-12 items-center gap-y-6 lg:gap-x-12">
         {/* Palco da Medalha 3D Real em Three.js */}
         <div className="col-span-12 lg:col-span-5 flex flex-col items-center">
-          <div className="relative h-[290px] sm:h-[380px] lg:h-[460px] w-full max-w-[460px] flex items-center justify-center">
+          <div
+            ref={medalStageRef}
+            className="relative h-[290px] sm:h-[380px] lg:h-[460px] w-full max-w-[460px] flex items-center justify-center"
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(197,164,126,0.16)_0%,rgba(197,164,126,0.04)_48%,transparent_72%)]"
             />
-            {viewportMode === "desktop" ? (
+            {viewportMode === "desktop" && shouldMountMedal ? (
               <GuaranteeMedal3D />
             ) : (
               <div className="h-56 w-56 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_24px_60px_rgba(0,0,0,0.5)]" />

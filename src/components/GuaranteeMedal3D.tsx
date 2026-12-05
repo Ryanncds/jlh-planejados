@@ -404,7 +404,8 @@ export function GuaranteeMedal3D() {
     let renderer: THREE.WebGLRenderer | null = null;
     let rafId = 0;
     let isDisposed = false;
-    let isInView = true;
+    let isInView = false;
+    let isPageVisible = !document.hidden;
 
     const disposables: Array<{ dispose: () => void }> = [];
     let envRenderTarget: THREE.WebGLRenderTarget | null = null;
@@ -761,21 +762,17 @@ export function GuaranteeMedal3D() {
       resizeObserver.observe(container);
       updateSize();
 
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          isInView = entries.some((entry) => entry.isIntersecting);
-          if (isInView) lastFrameTime = performance.now();
-        },
-        { threshold: 0.05 }
-      );
-      intersectionObserver.observe(container);
-
       const startTime = performance.now();
 
-      const animate = (now: number) => {
+      const stopLoop = () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+
+      const renderFrame = (now: number) => {
         if (isDisposed || !renderer) return;
-        rafId = window.requestAnimationFrame(animate);
-        if (!isInView) return;
 
         const dt = Math.min(
           Math.max((now - lastFrameTime) / 1000, 0.001),
@@ -845,13 +842,54 @@ export function GuaranteeMedal3D() {
         renderer.render(scene, camera);
       };
 
-      rafId = window.requestAnimationFrame(animate);
+      const animate = (now: number) => {
+        rafId = 0;
+        if (isDisposed || !renderer || !isInView || !isPageVisible) return;
+        renderFrame(now);
+        if (!isDisposed && isInView && isPageVisible) {
+          rafId = window.requestAnimationFrame(animate);
+        }
+      };
+
+      const startLoop = () => {
+        if (isDisposed || !renderer || !isInView || !isPageVisible || rafId) {
+          return;
+        }
+        lastFrameTime = performance.now();
+        rafId = window.requestAnimationFrame(animate);
+      };
+
+      renderFrame(performance.now());
+
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          isInView = entries.some((entry) => entry.isIntersecting);
+          if (isInView) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      intersectionObserver.observe(container);
+
+      const onVisibilityChange = () => {
+        isPageVisible = !document.hidden;
+        if (isPageVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      };
+      document.addEventListener("visibilitychange", onVisibilityChange);
 
       return () => {
         isDisposed = true;
-        window.cancelAnimationFrame(rafId);
+        stopLoop();
         resizeObserver?.disconnect();
         intersectionObserver?.disconnect();
+        document.removeEventListener("visibilitychange", onVisibilityChange);
         motionQuery.removeEventListener("change", onMotionChange);
         canvas.removeEventListener("pointermove", onPointerMove);
         canvas.removeEventListener("pointerdown", onPointerDown);

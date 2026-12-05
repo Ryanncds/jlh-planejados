@@ -125,6 +125,7 @@ export function MobileHero() {
                 alt={currentSlide.alt}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="100vw"
                 draggable={false}
                 style={{ objectPosition: currentSlide.mobileObjectPosition }}

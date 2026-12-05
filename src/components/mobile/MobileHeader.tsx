@@ -69,7 +69,7 @@ export function MobileHeader() {
               width={jlhContent.brand.logo.width}
               height={jlhContent.brand.logo.height}
               unoptimized
-              priority
+              loading="eager"
               className="w-11 h-11 aspect-square object-contain shrink-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
             />
 

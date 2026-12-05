@@ -2,11 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import type LenisType from "lenis";
 
 declare global {
   interface Window {
@@ -20,7 +16,6 @@ interface SmoothScrollProviderProps {
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
-    ScrollTrigger.config({ ignoreMobileResize: true });
     window.__jlhScrollVelocity = 0;
 
     // Guarantee clean initial overflow state on mount (prevents stuck mobile scroll)
@@ -31,9 +26,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       "(prefers-reduced-motion: reduce)"
     );
     const coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
 
     const activeLocks = new Set<string>();
-    let lenisInstance: Lenis | null = null;
+    let lenisInstance: LenisType | null = null;
+    let teardownDesktop: (() => void) | null = null;
+    let disposed = false;
+    let setupRunId = 0;
 
     const applyLockState = () => {
       const locked = activeLocks.size > 0;
@@ -79,98 +78,113 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     window.addEventListener("jlh:scroll-unlock", handleScrollUnlock);
     window.addEventListener("jlh:scroll-to", handleScrollTo);
 
-    const isMobileOrTouch =
-      reducedMotionQuery.matches ||
-      coarsePointerQuery.matches ||
-      window.innerWidth < 1024 ||
-      navigator.maxTouchPoints > 0;
+    const isDesktopEligible = () =>
+      !reducedMotionQuery.matches &&
+      !coarsePointerQuery.matches &&
+      desktopQuery.matches &&
+      navigator.maxTouchPoints === 0;
 
-    if (isMobileOrTouch) {
-      ScrollTrigger.refresh();
-      return () => {
-        window.__jlhScrollVelocity = 0;
-        window.removeEventListener("jlh:scroll-lock", handleScrollLock);
-        window.removeEventListener("jlh:scroll-unlock", handleScrollUnlock);
-        window.removeEventListener("jlh:scroll-to", handleScrollTo);
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
+    const stopDesktopSmoothScroll = () => {
+      setupRunId += 1;
+      teardownDesktop?.();
+      teardownDesktop = null;
+      window.__jlhScrollVelocity = 0;
+    };
+
+    const startDesktopSmoothScroll = async () => {
+      if (teardownDesktop || !isDesktopEligible()) return;
+      const runId = ++setupRunId;
+
+      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] =
+        await Promise.all([
+          import("lenis"),
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+        ]);
+
+      if (disposed || runId !== setupRunId || !isDesktopEligible()) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      let lenis: LenisType | null = null;
+      try {
+        lenis = new Lenis({
+          duration: 1.0,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          syncTouch: false,
+          touchMultiplier: 1,
+          anchors: {
+            offset: -92,
+          },
+        });
+      } catch {
+        return;
+      }
+
+      lenisInstance = lenis;
+      applyLockState();
+
+      const handleLenisScroll = (event: LenisType) => {
+        window.__jlhScrollVelocity = Number.isFinite(event.velocity)
+          ? event.velocity
+          : 0;
+        ScrollTrigger.update();
       };
-    }
 
-    let cancelled = false;
-    let lenis: Lenis | null = null;
-    try {
-      lenis = new Lenis({
-        duration: 1.0,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        syncTouch: false,
-        touchMultiplier: 1,
-        anchors: {
-          offset: -92,
-        },
+      lenis.on("scroll", handleLenisScroll);
+
+      const update = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+
+      gsap.ticker.add(update);
+      gsap.ticker.lagSmoothing(0);
+
+      let localCancelled = false;
+      const rafId = requestAnimationFrame(() => {
+        if (!localCancelled && !disposed) ScrollTrigger.refresh();
       });
-    } catch {
-      return () => {
-        window.__jlhScrollVelocity = 0;
-        window.removeEventListener("jlh:scroll-lock", handleScrollLock);
-        window.removeEventListener("jlh:scroll-unlock", handleScrollUnlock);
-        window.removeEventListener("jlh:scroll-to", handleScrollTo);
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-      };
-    }
-    lenisInstance = lenis;
-    applyLockState();
 
-    const handleLenisScroll = (event: Lenis) => {
-      window.__jlhScrollVelocity = Number.isFinite(event.velocity)
-        ? event.velocity
-        : 0;
-      ScrollTrigger.update();
-    };
+      document.fonts?.ready.then(() => {
+        if (!localCancelled && !disposed) ScrollTrigger.refresh();
+      });
 
-    lenis.on("scroll", handleLenisScroll);
-
-    const update = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-
-    const rafId = requestAnimationFrame(() => {
-      if (!cancelled) ScrollTrigger.refresh();
-    });
-
-    document.fonts?.ready.then(() => {
-      if (!cancelled) ScrollTrigger.refresh();
-    });
-
-    const handleMotionChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        window.__jlhScrollVelocity = 0;
+      teardownDesktop = () => {
+        localCancelled = true;
+        cancelAnimationFrame(rafId);
         lenis.off("scroll", handleLenisScroll);
         gsap.ticker.remove(update);
         lenis.destroy();
         lenisInstance = null;
+        window.__jlhScrollVelocity = 0;
+      };
+    };
+
+    const syncMode = () => {
+      if (isDesktopEligible()) {
+        void startDesktopSmoothScroll();
+      } else {
+        stopDesktopSmoothScroll();
       }
     };
 
-    reducedMotionQuery.addEventListener("change", handleMotionChange);
+    syncMode();
+
+    desktopQuery.addEventListener("change", syncMode);
+    reducedMotionQuery.addEventListener("change", syncMode);
+    coarsePointerQuery.addEventListener("change", syncMode);
 
     return () => {
-      cancelled = true;
-      window.__jlhScrollVelocity = 0;
-      cancelAnimationFrame(rafId);
+      disposed = true;
+      stopDesktopSmoothScroll();
       window.removeEventListener("jlh:scroll-lock", handleScrollLock);
       window.removeEventListener("jlh:scroll-unlock", handleScrollUnlock);
       window.removeEventListener("jlh:scroll-to", handleScrollTo);
-      reducedMotionQuery.removeEventListener("change", handleMotionChange);
-      lenis.off("scroll", handleLenisScroll);
-      gsap.ticker.remove(update);
-      lenis.destroy();
-      lenisInstance = null;
+      desktopQuery.removeEventListener("change", syncMode);
+      reducedMotionQuery.removeEventListener("change", syncMode);
+      coarsePointerQuery.removeEventListener("change", syncMode);
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };

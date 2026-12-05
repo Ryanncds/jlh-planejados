@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcons";
@@ -26,6 +24,7 @@ export function HeroDesktop() {
   const { whatsappUrl, socials } = jlhContent.contact;
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const reducedMotion = useReducedMotion() ?? false;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,64 +33,86 @@ export function HeroDesktop() {
   const railRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop || reducedMotion) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
     }, SLIDE_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [activeSlide, reducedMotion, slides.length]);
+  }, [activeSlide, isDesktop, reducedMotion, slides.length]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!isDesktop || reducedMotion) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
+    let cancelled = false;
+    let revertMm: (() => void) | null = null;
 
-    mm.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const ctx = gsap.context(() => {
-          const trigger = {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          };
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
 
-          if (bgParallaxRef.current && containerRef.current) {
-            gsap.to(bgParallaxRef.current, {
-              yPercent: 12,
-              scale: 1.06,
-              transformOrigin: "50% 100%",
-              ease: "none",
-              scrollTrigger: trigger,
-            });
+        gsap.registerPlugin(ScrollTrigger);
+        const mm = gsap.matchMedia();
+
+        mm.add(
+          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+          () => {
+            const ctx = gsap.context(() => {
+              const trigger = {
+                trigger: containerRef.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+                invalidateOnRefresh: true,
+              };
+
+              if (bgParallaxRef.current && containerRef.current) {
+                gsap.to(bgParallaxRef.current, {
+                  yPercent: 12,
+                  scale: 1.06,
+                  transformOrigin: "50% 100%",
+                  ease: "none",
+                  scrollTrigger: trigger,
+                });
+              }
+
+              if (contentRef.current && containerRef.current) {
+                gsap.to(contentRef.current, {
+                  y: -84,
+                  ease: "none",
+                  scrollTrigger: trigger,
+                });
+              }
+
+              if (railRef.current && containerRef.current) {
+                gsap.to(railRef.current, {
+                  y: -36,
+                  ease: "none",
+                  scrollTrigger: trigger,
+                });
+              }
+            }, containerRef);
+
+            return () => ctx.revert();
           }
+        );
 
-          if (contentRef.current && containerRef.current) {
-            gsap.to(contentRef.current, {
-              y: -84,
-              ease: "none",
-              scrollTrigger: trigger,
-            });
-          }
-
-          if (railRef.current && containerRef.current) {
-            gsap.to(railRef.current, {
-              y: -36,
-              ease: "none",
-              scrollTrigger: trigger,
-            });
-          }
-        }, containerRef);
-
-        return () => ctx.revert();
+        revertMm = () => mm.revert();
       }
     );
 
-    return () => mm.revert();
-  }, []);
+    return () => {
+      cancelled = true;
+      revertMm?.();
+    };
+  }, [isDesktop, reducedMotion]);
 
   const currentSlide = slides[activeSlide] ?? slides[0];
 
@@ -125,6 +146,7 @@ export function HeroDesktop() {
                 alt={currentSlide.alt}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="100vw"
                 style={{ objectPosition: currentSlide.objectPosition }}
                 className="object-cover brightness-[0.98] contrast-[1.03] saturate-[1.05]"

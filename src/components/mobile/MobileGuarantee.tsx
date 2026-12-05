@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { IconArrowUpRight, IconShield, IconWrench } from "@/components/SiteIcons";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { MobileMaskText } from "@/components/motion/EditorialMotion";
@@ -23,6 +24,32 @@ const GuaranteeMedal3D = dynamic(
 export function MobileGuarantee() {
   const { guarantees, contact, brand } = jlhContent;
   const viewportMode = useViewportMode();
+  const medalStageRef = useRef<HTMLDivElement>(null);
+  const [shouldMountMedal, setShouldMountMedal] = useState(false);
+
+  useEffect(() => {
+    if (viewportMode !== "mobile" || shouldMountMedal) return;
+    const target = medalStageRef.current;
+    if (!target) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      queueMicrotask(() => setShouldMountMedal(true));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountMedal(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px", threshold: 0 }
+    );
+    observer.observe(target);
+
+    return () => observer.disconnect();
+  }, [viewportMode, shouldMountMedal]);
 
   return (
     <section
@@ -31,12 +58,15 @@ export function MobileGuarantee() {
     >
       <div className="mx-auto max-w-[540px] flex flex-col gap-5">
         {/* Palco centralizado da Medalha 3D calibrado para celular */}
-        <div className="relative mx-auto h-[270px] w-full max-w-[300px] flex items-center justify-center">
+        <div
+          ref={medalStageRef}
+          className="relative mx-auto h-[270px] w-full max-w-[300px] flex items-center justify-center"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(197,164,126,0.16)_0%,rgba(197,164,126,0.04)_48%,transparent_72%)]"
           />
-          {viewportMode === "mobile" ? (
+          {viewportMode === "mobile" && shouldMountMedal ? (
             <GuaranteeMedal3D />
           ) : (
             <div className="h-48 w-48 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_20px_50px_rgba(0,0,0,0.45)]" />
