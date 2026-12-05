@@ -228,26 +228,24 @@ export function NotFoundView() {
               href="/"
               variant="primary"
               size="lg"
-              pulseSweep
               className="w-full sm:w-auto"
             >
               Voltar para o início
             </LuxuryButton>
 
-            <a
+            <LuxuryButton
+              variant="secondary"
+              size="lg"
               href={jlhContent.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
                 trackEvent("whatsapp_click", { location: "not_found" })
               }
-              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border border-[#F5F2EB]/14 bg-[#1C1916]/80 px-6 text-[0.9375rem] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E]/45 hover:bg-[#1C1916] focus-visible:outline-2 focus-visible:outline-[#C5A47E] focus-visible:outline-offset-2 sm:w-auto"
+              className="w-full sm:w-auto"
             >
               Falar no WhatsApp
-              <span aria-hidden="true" className="text-[#C5A47E]">
-                ↗
-              </span>
-            </a>
+            </LuxuryButton>
           </motion.div>
 
           <nav

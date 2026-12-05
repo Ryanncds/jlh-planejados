@@ -81,7 +81,7 @@ export default function CookiesPage() {
 
         <Link
           href="/"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#F5F2EB]/14 bg-[#1C1916]/80 px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E]/45 hover:text-[#C5A47E]"
+          className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-300 ease-out hover:border-[#F5F2EB]/75 hover:bg-[#F5F2EB]/[0.06]"
         >
           <ArrowLeft className="h-3.5 w-3.5 text-[#C5A47E]" aria-hidden="true" />
           <span>Voltar ao início</span>
@@ -120,8 +120,8 @@ export default function CookiesPage() {
                   <span
                     className={
                       group.isRequired
-                        ? "rounded-full border border-[#C5A47E]/30 bg-[#C5A47E]/12 px-2.5 py-1 font-sans text-[0.72rem] font-medium text-[#C5A47E]"
-                        : "rounded-full border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.05] px-2.5 py-1 font-sans text-[0.72rem] font-medium text-[#F5F2EB]/72"
+                        ? "rounded-[2px] border border-[#C5A47E]/30 bg-[#C5A47E]/12 px-2.5 py-1 font-sans text-[0.72rem] font-medium text-[#C5A47E]"
+                        : "rounded-[2px] border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.05] px-2.5 py-1 font-sans text-[0.72rem] font-medium text-[#F5F2EB]/72"
                     }
                   >
                     {group.badge}

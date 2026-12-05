@@ -258,7 +258,7 @@ export function ContactFooter() {
                   new CustomEvent("jlh:scroll-to", { detail: { top: 0 } })
                 )
               }
-              className="group inline-flex w-fit items-center gap-2 rounded-full bg-[#1C1916] border border-[#C5A47E]/25 px-5 py-2.5 font-sans text-xs uppercase tracking-[0.14em] text-[#F5F2EB] hover:border-[#C5A47E]/60 hover:text-[#C5A47E] transition-colors duration-200 active:scale-[0.98] cursor-pointer lg:justify-self-end"
+              className="group inline-flex h-10 w-fit items-center gap-2 rounded-[2px] bg-transparent border border-[#F5F2EB]/22 px-5 font-sans text-xs font-medium uppercase tracking-[0.1em] text-[#F5F2EB] hover:border-[#C5A47E] hover:bg-[#F5F2EB]/[0.05] hover:text-[#C5A47E] transition-colors duration-300 ease-out active:scale-[0.99] cursor-pointer lg:justify-self-end"
             >
               <span>Voltar ao topo</span>
               <IconArrowUp

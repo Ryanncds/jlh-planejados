@@ -163,7 +163,7 @@ export function MobileBottomBar() {
           className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] z-[55] pointer-events-none will-change-transform"
         >
           <div
-            className={`pointer-events-auto mx-auto max-w-[410px] rounded-full dock-arch !bg-[#141210]/94 border-[#F5F2EB]/14 pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
+            className={`pointer-events-auto mx-auto max-w-[410px] rounded-[4px] dock-arch !bg-[#141210]/94 border-[#F5F2EB]/14 pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
               SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
             }`}
           >
@@ -180,8 +180,8 @@ export function MobileBottomBar() {
                       event.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`pointer-events-auto inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#C5A47E] px-4 font-sans text-[0.75rem] font-semibold text-[#141210] transition-[transform,box-shadow] duration-200 active:scale-[0.97] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_16px_rgba(0,0,0,0.3)] ${
-                      isActive ? "ring-2 ring-[#F5F2EB]/45" : ""
+                    className={`pointer-events-auto inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C5A47E] px-4 font-sans text-[0.75rem] font-medium text-[#141210] transition-[opacity,transform] duration-200 active:opacity-90 active:scale-[0.98] ${
+                      isActive ? "ring-1 ring-[#F5F2EB]/45" : ""
                     }`}
                   >
                     {item.label}
@@ -198,7 +198,7 @@ export function MobileBottomBar() {
                     event.preventDefault();
                     handleNavigate(item.id);
                   }}
-                  className={`pointer-events-auto relative inline-flex min-h-[48px] items-center justify-center rounded-full px-3 font-sans text-[0.75rem] font-medium transition-colors duration-200 active:scale-[0.98] ${
+                  className={`pointer-events-auto relative inline-flex min-h-[48px] items-center justify-center rounded-[2px] px-3 font-sans text-[0.75rem] font-medium transition-colors duration-200 active:scale-[0.98] ${
                     isActive
                       ? "text-[#F5F2EB]"
                       : "text-[#F5F2EB]/72 active:text-white"
@@ -209,7 +209,7 @@ export function MobileBottomBar() {
                       layoutId="m-bottom-active"
                       transition={TAB_SPRING}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#F5F2EB]/[0.08] border border-[#F5F2EB]/12"
+                      className="absolute inset-0 rounded-[2px] bg-[#F5F2EB]/[0.08] border border-[#F5F2EB]/12"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>

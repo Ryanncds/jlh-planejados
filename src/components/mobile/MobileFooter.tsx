@@ -201,7 +201,7 @@ export function MobileFooter() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={scrollToMobileTop}
-            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#C5A47E]/25 bg-[#141210] px-4 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 active:border-[#C5A47E]/55 cursor-pointer"
+            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#F5F2EB]/22 bg-transparent px-4 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 active:border-[#C5A47E] cursor-pointer"
           >
             <span>Voltar ao topo</span>
             <IconArrowUp

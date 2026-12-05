@@ -142,7 +142,7 @@ export function Header() {
 
           <div className="relative z-10 hidden md:flex items-center shrink-0">
             <LuxuryButton
-              variant="primary"
+              variant="navbar"
               size="sm"
               href={jlhContent.contact.whatsappUrl}
               target="_blank"

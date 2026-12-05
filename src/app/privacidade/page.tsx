@@ -57,7 +57,7 @@ export default function PrivacidadePage() {
 
         <Link
           href="/"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#F5F2EB]/14 bg-[#1C1916]/80 px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E]/45 hover:text-[#C5A47E]"
+          className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-300 ease-out hover:border-[#F5F2EB]/75 hover:bg-[#F5F2EB]/[0.06]"
         >
           <ArrowLeft className="h-3.5 w-3.5 text-[#C5A47E]" aria-hidden="true" />
           <span>Voltar ao início</span>
@@ -195,7 +195,7 @@ export default function PrivacidadePage() {
                   href={contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#F5F2EB]/16 bg-[#1C1916] px-5 py-2.5 font-sans text-[0.875rem] font-medium text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/50"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-5 py-2.5 font-sans text-[0.875rem] font-medium text-[#F5F2EB] transition-colors duration-300 ease-out hover:border-[#F5F2EB]/75 hover:bg-[#F5F2EB]/[0.06]"
                 >
                   <span>Falar pelo WhatsApp</span>
                   <ArrowUpRight className="h-4 w-4 text-[#C5A47E]" aria-hidden="true" />

@@ -166,7 +166,7 @@ export function ProjectLightbox({
                 onClick={() =>
                   onSelect((activeIndex - 1 + items.length) % items.length)
                 }
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-[#F5F2EB] transition-all duration-200 hover:border-[#C5A47E]/55 hover:bg-white/15 hover:text-white active:scale-[0.96] cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#141210]/85 border border-[#F5F2EB]/22 text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E] hover:bg-[#1C1916] hover:text-white active:scale-[0.99] cursor-pointer"
               >
                 <IconArrowLeft className="h-4 w-4" />
               </button>
@@ -174,7 +174,7 @@ export function ProjectLightbox({
                 type="button"
                 aria-label="Próximo projeto"
                 onClick={() => onSelect((activeIndex + 1) % items.length)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-[#F5F2EB] transition-all duration-200 hover:border-[#C5A47E]/55 hover:bg-white/15 hover:text-white active:scale-[0.96] cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#141210]/85 border border-[#F5F2EB]/22 text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E] hover:bg-[#1C1916] hover:text-white active:scale-[0.99] cursor-pointer"
               >
                 <IconArrowRight className="h-4 w-4" />
               </button>
@@ -182,7 +182,7 @@ export function ProjectLightbox({
                 type="button"
                 aria-label="Fechar visualização ampliada"
                 onClick={onClose}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 px-4 text-[#F5F2EB] transition-all duration-200 hover:border-[#C5A47E]/55 hover:bg-white/15 hover:text-white active:scale-[0.96] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#141210]/85 border border-[#F5F2EB]/22 px-4 text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E] hover:bg-[#1C1916] hover:text-white active:scale-[0.99] cursor-pointer"
               >
                 <span className="type-label text-[0.75rem] font-medium">
                   Fechar
@@ -260,7 +260,7 @@ export function ProjectLightbox({
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <LuxuryButton
-                      variant="champagne"
+                      variant="primary"
                       size="md"
                       href={whatsappHref}
                       target="_blank"

@@ -242,7 +242,7 @@ export function ReviewsSection() {
                 type="button"
                 onClick={goPrev}
                 aria-label="Avaliação anterior"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F2EB]/16 bg-[#1C1916] text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/60 hover:text-[#C5A47E] active:scale-95 cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#F5F2EB]/22 bg-transparent text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E] hover:bg-[#F5F2EB]/[0.05] hover:text-[#C5A47E] active:scale-[0.98] cursor-pointer"
               >
                 <IconArrowLeft className="h-4 w-4" />
               </button>
@@ -250,7 +250,7 @@ export function ReviewsSection() {
                 type="button"
                 onClick={goNext}
                 aria-label="Próxima avaliação"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F2EB]/16 bg-[#1C1916] text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/60 hover:text-[#C5A47E] active:scale-95 cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#F5F2EB]/22 bg-transparent text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E] hover:bg-[#F5F2EB]/[0.05] hover:text-[#C5A47E] active:scale-[0.98] cursor-pointer"
               >
                 <IconArrowRight className="h-4 w-4" />
               </button>
@@ -275,7 +275,7 @@ export function ReviewsSection() {
                       className="group relative h-8 px-1 flex items-center cursor-pointer"
                     >
                       <span
-                        className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
+                        className={`block h-1.5 rounded-[1px] transition-[width,background-color] duration-300 ease-out ${
                           isActive
                             ? "w-7 bg-[#C5A47E]"
                             : "w-3 bg-[#F5F2EB]/22 group-hover:bg-[#F5F2EB]/40"

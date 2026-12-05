@@ -54,7 +54,7 @@ export function MobileAmbientes() {
         <div
           role="tablist"
           aria-label="Filtrar ambientes"
-          className="no-scrollbar filter-fade-mask -mx-5 pl-5 pr-12 flex items-center gap-2 overflow-x-auto pb-1"
+          className="no-scrollbar filter-fade-mask -mx-5 pl-5 pr-12 flex items-center gap-5 overflow-x-auto border-b border-[#F5F2EB]/12"
         >
           {categories.map((cat) => {
             const isActive = cat.id === activeCategory;
@@ -67,15 +67,15 @@ export function MobileAmbientes() {
                 onClick={() => handleFilterChange(cat.id as FilterId)}
                 className={`jlh-tab ${isActive ? "jlh-tab--on" : ""}`}
               >
+                <span className="relative z-10">{cat.label}</span>
                 {isActive && (
                   <motion.span
-                    layoutId="m-ambientes-filter"
+                    layoutId="m-ambientes-filter-line"
                     transition={FILTER_SPRING}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-[#F5F2EB]"
+                    className="absolute inset-x-0 -bottom-px h-[1.5px] bg-[#C5A47E]"
                   />
                 )}
-                <span className="relative z-10">{cat.label}</span>
               </button>
             );
           })}

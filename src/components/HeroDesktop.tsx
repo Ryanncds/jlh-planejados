@@ -281,9 +281,8 @@ export function HeroDesktop() {
               className="flex flex-wrap items-center gap-4 pt-1"
             >
               <LuxuryButton
-                variant="champagne"
+                variant="primary"
                 size="md"
-                pulseSweep
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -295,10 +294,9 @@ export function HeroDesktop() {
               </LuxuryButton>
 
               <LuxuryButton
-                variant="glass"
+                variant="secondary"
                 size="md"
                 icon="arrow-down-right"
-                showOrb={false}
                 href={secondaryCta.href}
               >
                 {secondaryCta.label}

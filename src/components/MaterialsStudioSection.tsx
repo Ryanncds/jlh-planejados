@@ -135,7 +135,7 @@ export function MaterialsStudioSection() {
           <div
             role="tablist"
             aria-label="Alternar entre cores de MDF e ferragens"
-            className="grid w-full sm:w-auto grid-cols-2 sm:inline-flex rounded-[8px] border border-[#1C1916]/14 bg-[#EAE4D8]/70 p-1 shrink-0"
+            className="grid w-full sm:w-auto grid-cols-2 sm:inline-flex rounded-[2px] border border-[#1C1916]/16 bg-[#EAE4D8]/70 p-1 shrink-0"
           >
             {(
               [
@@ -151,7 +151,7 @@ export function MaterialsStudioSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setMode(tab.id)}
-                  className={`relative min-h-[44px] rounded-[6px] px-4 font-sans text-[0.84rem] font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative min-h-[44px] rounded-[2px] px-4 font-sans text-[0.84rem] font-medium transition-colors duration-200 cursor-pointer ${
                     isSelected ? "text-[#F5F2EB]" : "text-muted hover:text-ink"
                   }`}
                 >
@@ -160,7 +160,7 @@ export function MaterialsStudioSection() {
                       layoutId="materials-mode-tab"
                       transition={SPRING_LAYOUT}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-[6px] bg-[#1C1916]"
+                      className="absolute inset-0 rounded-[2px] bg-[#1C1916]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -302,7 +302,7 @@ export function MaterialsStudioSection() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => handleSelectPalette(palette.id)}
-                        className={`shrink-0 snap-start min-w-[232px] w-auto lg:w-full min-h-[52px] rounded-[6px] border px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
+                        className={`shrink-0 snap-start min-w-[232px] w-auto lg:w-full min-h-[52px] rounded-[2px] border px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
                           isSelected
                             ? "border-[#1C1916] bg-[#FFFFFF] shadow-[0_0_0_1px_#1C1916]"
                             : "border-[#1C1916]/14 bg-[#FAF8F4] hover:border-[#1C1916]/35"
@@ -330,7 +330,7 @@ export function MaterialsStudioSection() {
                         {isSelected && (
                           <span
                             aria-hidden="true"
-                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1C1916] text-[#F5F2EB]"
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-[#1C1916] text-[#F5F2EB]"
                           >
                             <IconCheck className="h-3 w-3" />
                           </span>
@@ -347,7 +347,7 @@ export function MaterialsStudioSection() {
                   type="button"
                   aria-expanded={isCustomizing}
                   onClick={() => setIsCustomizing((prev) => !prev)}
-                  className="min-h-[44px] w-full rounded-[6px] border border-[#1C1916]/16 bg-transparent px-3.5 py-2 flex items-center justify-between gap-2 font-sans text-[0.84rem] font-medium text-ink transition-colors duration-150 hover:border-[#1C1916]/40 cursor-pointer"
+                  className="min-h-[44px] w-full rounded-[2px] border border-[#1C1916]/16 bg-transparent px-3.5 py-2 flex items-center justify-between gap-2 font-sans text-[0.84rem] font-medium text-ink transition-colors duration-150 hover:border-[#1C1916]/40 cursor-pointer"
                 >
                   <span>Personalizar tons (10 padrões)</span>
                   <span className="text-[#7D5E3A]">
@@ -373,7 +373,7 @@ export function MaterialsStudioSection() {
                       className="overflow-hidden"
                     >
                       <div className="pt-1 flex flex-col gap-3">
-                        <div className="grid grid-cols-2 gap-1.5 rounded-[6px] border border-[#1C1916]/14 bg-[#EAE4D8]/60 p-1">
+                        <div className="grid grid-cols-2 gap-1.5 rounded-[2px] border border-[#1C1916]/14 bg-[#EAE4D8]/60 p-1">
                           {(
                             [
                               { id: "primary", label: "Editar principal" },
@@ -384,7 +384,7 @@ export function MaterialsStudioSection() {
                               key={slot.id}
                               type="button"
                               onClick={() => setCustomSlot(slot.id)}
-                              className={`min-h-[38px] rounded-[4px] font-sans text-[0.78rem] font-medium transition-colors duration-150 cursor-pointer ${
+                              className={`min-h-[38px] rounded-[2px] font-sans text-[0.78rem] font-medium transition-colors duration-150 cursor-pointer ${
                                 customSlot === slot.id
                                   ? "bg-[#1C1916] text-[#F5F2EB]"
                                   : "text-muted hover:text-ink"

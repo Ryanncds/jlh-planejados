@@ -58,48 +58,49 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           .jlh-ge-btn-primary {
             display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            min-height: 54px;
-            padding: 8px 8px 8px 24px;
-            border-radius: 9999px;
-            border: 1px solid rgba(245, 242, 235, 0.85);
-            background-color: #F5F2EB;
+            justify-content: center;
+            gap: 12px;
+            min-height: 52px;
+            padding: 0 28px;
+            border-radius: 2px;
+            border: none;
+            background-color: #C5A47E;
             color: #141210;
             font-family: inherit;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
-            letter-spacing: -0.01em;
+            letter-spacing: 0.02em;
             cursor: pointer;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 30px rgba(0, 0, 0, 0.28);
-            transition: background-color 180ms ease, transform 160ms ease;
+            transition: background-color 280ms ease-out, opacity 200ms ease, transform 160ms ease;
           }
           .jlh-ge-btn-primary:hover {
-            background-color: #FAF8F4;
+            background-color: #B5926A;
           }
           .jlh-ge-btn-primary:active {
-            transform: scale(0.97);
+            opacity: 0.9;
+            transform: scale(0.99);
           }
           .jlh-ge-btn-secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            min-height: 54px;
-            padding: 0 24px;
-            border-radius: 9999px;
-            border: 1px solid rgba(245, 242, 235, 0.14);
-            background-color: rgba(28, 25, 22, 0.85);
+            gap: 12px;
+            min-height: 52px;
+            padding: 0 28px;
+            border-radius: 2px;
+            border: 1px solid rgba(245, 242, 235, 0.25);
+            background-color: transparent;
             color: #F5F2EB;
             font-family: inherit;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
+            letter-spacing: 0.02em;
             text-decoration: none;
-            transition: border-color 180ms ease, background-color 180ms ease;
+            transition: border-color 280ms ease-out, background-color 280ms ease-out;
           }
           .jlh-ge-btn-secondary:hover {
-            border-color: rgba(197, 164, 126, 0.45);
-            background-color: #1C1916;
+            border-color: rgba(245, 242, 235, 0.75);
+            background-color: rgba(245, 242, 235, 0.06);
           }
           .jlh-ge-btn-primary:focus-visible,
           .jlh-ge-btn-secondary:focus-visible,
@@ -289,34 +290,20 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                   className="jlh-ge-btn-primary"
                 >
                   <span>Recarregar página</span>
-                  <span
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: 36,
-                      height: 36,
-                      borderRadius: "9999px",
-                      backgroundColor: "#141210",
-                      color: "#F5F2EB",
-                      flexShrink: 0,
-                    }}
                   >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </span>
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </button>
 
                 <a

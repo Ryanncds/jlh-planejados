@@ -147,7 +147,6 @@ export default function Error({ error, reset }: RouteErrorProps) {
               onClick={() => reset()}
               variant="primary"
               size="lg"
-              pulseSweep
               className="w-full sm:w-auto"
             >
               Tentar novamente
@@ -155,7 +154,7 @@ export default function Error({ error, reset }: RouteErrorProps) {
 
             <Link
               href="/"
-              className="inline-flex min-h-[54px] w-full items-center justify-center rounded-full border border-[#F5F2EB]/14 bg-[#1C1916]/80 px-6 text-[0.9375rem] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#C5A47E]/45 hover:bg-[#1C1916] focus-visible:outline-2 focus-visible:outline-[#C5A47E] focus-visible:outline-offset-2 sm:w-auto"
+              className="inline-flex h-[52px] w-full items-center justify-center rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-7 text-sm font-medium tracking-[0.02em] text-[#F5F2EB] transition-colors duration-300 ease-out hover:border-[#F5F2EB]/75 hover:bg-[#F5F2EB]/[0.06] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#C5A47E] focus-visible:outline-offset-2 sm:w-auto"
             >
               Voltar ao início
             </Link>

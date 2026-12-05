@@ -126,7 +126,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F5F2EB]/14 bg-[#1C1916]/80 px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/45 hover:text-[#C5A47E]"
+            className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#F5F2EB]/22 bg-transparent px-4 font-sans text-xs font-medium text-[#F5F2EB] transition-colors duration-300 ease-out hover:border-[#F5F2EB]/70 hover:bg-[#F5F2EB]/[0.06]"
           >
             <IconArrowLeft className="h-3.5 w-3.5 text-[#C5A47E]" />
             <span>Início</span>
@@ -134,7 +134,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
 
           <div className="hidden sm:block">
             <LuxuryButton
-              variant="champagne"
+              variant="navbar"
               size="sm"
               href={whatsappHref}
               target="_blank"
@@ -172,7 +172,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <LuxuryButton
-                  variant="champagne"
+                  variant="primary"
                   size="md"
                   href={whatsappHref}
                   target="_blank"
@@ -182,10 +182,9 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   Solicitar orçamento
                 </LuxuryButton>
                 <LuxuryButton
-                  variant="glass"
+                  variant="secondary"
                   size="md"
                   icon="arrow-down-right"
-                  showOrb={false}
                   href="#galeria-projetos"
                   className="w-full sm:w-auto"
                 >

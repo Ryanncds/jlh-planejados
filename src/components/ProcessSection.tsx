@@ -145,7 +145,7 @@ export function ProcessSection() {
 
                       <span
                         aria-hidden="true"
-                        className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                        className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border transition-colors duration-200 ${
                           isActive
                             ? "border-[#141210]/25 bg-[#141210]/8"
                             : "border-black/10 bg-white/70"

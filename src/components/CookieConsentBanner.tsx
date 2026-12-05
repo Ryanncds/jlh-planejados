@@ -142,7 +142,7 @@ export function CookieConsentBanner() {
                   setIsOpen(false);
                   setIsCustomizing(false);
                 }}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] text-[#F5F2EB]/75 transition-colors duration-150 hover:border-[#C5A47E]/45 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#F5F2EB]/18 bg-transparent text-[#F5F2EB]/75 transition-colors duration-150 hover:border-[#C5A47E]/60 hover:text-white cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -180,7 +180,7 @@ export function CookieConsentBanner() {
                     Necessários para o site funcionar e lembrar sua escolha.
                   </span>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#C5A47E]/30 bg-[#C5A47E]/12 px-2.5 py-1 font-sans text-[0.7rem] font-medium text-[#C5A47E]">
+                <span className="shrink-0 rounded-[2px] border border-[#C5A47E]/30 bg-[#C5A47E]/12 px-2.5 py-1 font-sans text-[0.7rem] font-medium text-[#C5A47E]">
                   Sempre ativos
                 </span>
               </div>
@@ -204,14 +204,14 @@ export function CookieConsentBanner() {
                   aria-checked={analyticsEnabled}
                   aria-labelledby="cookie-analytics-label"
                   onClick={() => setAnalyticsEnabled((prev) => !prev)}
-                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-200 cursor-pointer ${
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-[2px] border transition-colors duration-200 cursor-pointer ${
                     analyticsEnabled
                       ? "border-[#C5A47E] bg-[#C5A47E]"
                       : "border-[#F5F2EB]/20 bg-[#F5F2EB]/10"
                   }`}
                 >
                   <span
-                    className={`inline-block h-5 w-5 rounded-full transition-transform duration-200 ${
+                    className={`inline-block h-5 w-5 rounded-[1px] transition-transform duration-200 ${
                       analyticsEnabled
                         ? "translate-x-6 bg-[#141210]"
                         : "translate-x-1 bg-[#F5F2EB]/85"
@@ -239,14 +239,14 @@ export function CookieConsentBanner() {
                   aria-checked={marketingEnabled}
                   aria-labelledby="cookie-marketing-label"
                   onClick={() => setMarketingEnabled((prev) => !prev)}
-                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-200 cursor-pointer ${
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-[2px] border transition-colors duration-200 cursor-pointer ${
                     marketingEnabled
                       ? "border-[#C5A47E] bg-[#C5A47E]"
                       : "border-[#F5F2EB]/20 bg-[#F5F2EB]/10"
                   }`}
                 >
                   <span
-                    className={`inline-block h-5 w-5 rounded-full transition-transform duration-200 ${
+                    className={`inline-block h-5 w-5 rounded-[1px] transition-transform duration-200 ${
                       marketingEnabled
                         ? "translate-x-6 bg-[#141210]"
                         : "translate-x-1 bg-[#F5F2EB]/85"
@@ -259,7 +259,7 @@ export function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={() => commitPreferences(false, false)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F5F2EB]/18 bg-[#F5F2EB]/[0.05] px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/45 cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#F5F2EB]/70 hover:bg-[#F5F2EB]/[0.06] cursor-pointer"
                 >
                   Apenas essenciais
                 </button>
@@ -268,7 +268,7 @@ export function CookieConsentBanner() {
                   onClick={() =>
                     commitPreferences(analyticsEnabled, marketingEnabled)
                   }
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F5F2EB]/85 bg-[#F5F2EB] px-3.5 py-2 font-sans text-[0.8125rem] font-semibold text-[#141210] transition-colors duration-150 hover:bg-[#FAF8F4] cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] bg-[#C5A47E] px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#141210] transition-colors duration-200 hover:bg-[#B5926A] cursor-pointer"
                 >
                   Salvar preferências
                 </button>
@@ -280,14 +280,14 @@ export function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={() => commitPreferences(false, false)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F5F2EB]/18 bg-[#F5F2EB]/[0.05] px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-150 hover:border-[#C5A47E]/45 cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] border border-[#F5F2EB]/25 bg-transparent px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#F5F2EB]/70 hover:bg-[#F5F2EB]/[0.06] cursor-pointer"
                 >
                   Apenas essenciais
                 </button>
                 <button
                   type="button"
                   onClick={() => commitPreferences(true, true)}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F5F2EB]/85 bg-[#F5F2EB] px-3.5 py-2 font-sans text-[0.8125rem] font-semibold text-[#141210] transition-colors duration-150 hover:bg-[#FAF8F4] cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] bg-[#C5A47E] px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-[#141210] transition-colors duration-200 hover:bg-[#B5926A] cursor-pointer"
                 >
                   Aceitar todos
                 </button>

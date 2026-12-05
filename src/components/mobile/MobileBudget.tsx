@@ -95,27 +95,26 @@ export function MobileBudget() {
                   <motion.button
                     key={env}
                     type="button"
-                    whileTap={{ scale: 0.94 }}
+                    whileTap={{ scale: 0.97 }}
                     transition={SPRING_ELASTIC}
                     aria-pressed={isSelected}
                     onClick={() => toggleEnvironment(env)}
                     className={`jlh-chip jlh-chip--m ${isSelected ? "jlh-chip--on" : ""}`}
                   >
-                    <AnimatePresence initial={false}>
-                      {isSelected && (
-                        <motion.span
-                          key="m-check"
-                          initial={{ scale: 0, width: 0, opacity: 0 }}
-                          animate={{ scale: 1, width: "auto", opacity: 1 }}
-                          exit={{ scale: 0, width: 0, opacity: 0 }}
-                          transition={SPRING_ELASTIC}
-                          aria-hidden="true"
-                          className="inline-flex items-center justify-center overflow-hidden text-[#141210]"
-                        >
-                          <IconCheck className="h-3.5 w-3.5" />
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[1px] border transition-colors duration-200 ${
+                        isSelected
+                          ? "border-[#C5A47E] bg-[#C5A47E] text-[#141210]"
+                          : "border-[#F5F2EB]/30 bg-transparent text-transparent"
+                      }`}
+                    >
+                      <IconCheck
+                        className={`h-2.5 w-2.5 transition-opacity duration-200 ${
+                          isSelected ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                    </span>
                     <span>{env}</span>
                   </motion.button>
                 );
@@ -197,25 +196,20 @@ export function MobileBudget() {
                         layoutId="m-budget-stage-pill"
                         transition={STAGE_SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-[8px] bg-[#C5A47E]/14"
+                        className="absolute inset-0 rounded-[2px] bg-[#C5A47E]/[0.12]"
                       />
                     )}
                     <span className="relative z-10">{stage}</span>
-                    <AnimatePresence initial={false}>
-                      {isSelected && (
-                        <motion.span
-                          key="m-stage-check"
-                          initial={{ scale: 0, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0, opacity: 0 }}
-                          transition={SPRING_ELASTIC}
-                          aria-hidden="true"
-                          className="relative z-10 inline-flex shrink-0 text-[#C5A47E]"
-                        >
-                          <IconCheck className="h-4 w-4" />
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
+                    <span
+                      aria-hidden="true"
+                      className="relative z-10 inline-flex h-4 w-4 shrink-0 items-center justify-center text-[#C5A47E]"
+                    >
+                      <IconCheck
+                        className={`h-3.5 w-3.5 transition-opacity duration-200 ${
+                          isSelected ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                    </span>
                   </motion.button>
                 );
               })}
@@ -223,9 +217,8 @@ export function MobileBudget() {
           </div>
 
           <LuxuryButton
-            variant="champagne"
+            variant="primary"
             size="md"
-            pulseSweep
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
