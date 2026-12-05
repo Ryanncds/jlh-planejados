@@ -16,18 +16,11 @@ import { EASE_EXPO } from "@/lib/motion";
 
 const PARALLAX_SPRING = { stiffness: 120, damping: 24, mass: 0.8 };
 
-const DESKTOP_SHORTCUTS = [
+const SHORTCUTS = [
   { label: "Ambientes", href: "/#ambientes" },
   { label: "Processo", href: "/#processo" },
   { label: "Garantia", href: "/#garantia" },
   { label: "Orçamento", href: "/#orcamento" },
-] as const;
-
-const MOBILE_SHORTCUTS = [
-  { label: "Ambientes", href: "/#m-ambientes" },
-  { label: "Processo", href: "/#m-processo" },
-  { label: "Garantia", href: "/#m-garantia" },
-  { label: "Orçamento", href: "/#m-orcamento" },
 ] as const;
 
 export function NotFoundView() {
@@ -252,20 +245,8 @@ export function NotFoundView() {
             aria-label="Atalhos das seções"
             className="mt-10 border-t border-[#F5F2EB]/10 pt-6"
           >
-            <div className="hidden flex-wrap items-center gap-x-7 gap-y-3 lg:flex">
-              {DESKTOP_SHORTCUTS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="nav-link-arch text-sm text-[#F5F2EB]/60 transition-colors duration-200 hover:text-[#C5A47E] focus-visible:outline-2 focus-visible:outline-[#C5A47E] focus-visible:outline-offset-4"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:hidden">
-              {MOBILE_SHORTCUTS.map((item) => (
+            <div className="flex flex-wrap items-center gap-x-6 lg:gap-x-7 gap-y-3">
+              {SHORTCUTS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

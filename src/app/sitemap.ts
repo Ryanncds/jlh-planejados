@@ -32,5 +32,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: projectImages,
     },
     ...landingEntries,
+    {
+      url: `${SITE_URL}/privacidade`,
+      lastModified: "2026-12-05",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/cookies`,
+      lastModified: "2026-12-05",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

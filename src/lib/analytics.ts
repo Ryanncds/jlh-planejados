@@ -1,4 +1,5 @@
 export type WhatsAppLocation =
+  | "hero"
   | "hero_desktop"
   | "hero_mobile"
   | "header"
@@ -22,24 +23,29 @@ export type AnalyticsEventMap = {
     project_stage: string;
   };
   maps_click: {
-    location: "footer_desktop" | "footer_mobile";
+    location: "footer" | "footer_desktop" | "footer_mobile";
   };
   google_reviews_click: {
     location:
+      | "hero"
       | "hero_desktop"
       | "hero_mobile"
+      | "guarantee"
       | "guarantee_desktop"
       | "guarantee_mobile"
       | "reviews_section"
+      | "footer"
       | "footer_desktop"
       | "footer_mobile";
   };
   social_click: {
     network: SocialNetwork;
     location:
+      | "hero"
       | "header_mobile"
       | "hero_desktop"
       | "hero_mobile"
+      | "footer"
       | "footer_desktop"
       | "footer_mobile";
   };

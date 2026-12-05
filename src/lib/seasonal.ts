@@ -1,5 +1,7 @@
+export const ENABLE_HOLIDAY_DECOR = false;
+
 export const SEASONAL_THEME = {
-  christmas: true,
+  christmas: ENABLE_HOLIDAY_DECOR,
   holidayLabel: "Feliz Natal",
   greeting: "Boas festas",
   footerMessage:

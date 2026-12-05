@@ -20,7 +20,7 @@ function scrollToTarget(top: number): void {
 
 export function scrollToMobileSection(sectionId: string): void {
   const cleanId = sectionId.replace(/^#/, "");
-  if (!cleanId || cleanId === "m-hero") {
+  if (!cleanId || cleanId === "hero") {
     scrollToTarget(0);
     return;
   }
@@ -29,7 +29,7 @@ export function scrollToMobileSection(sectionId: string): void {
   if (!targetEl) return;
 
   const headerHeight = document
-    .querySelector<HTMLElement>("[data-mobile-header]")
+    .querySelector<HTMLElement>("[data-site-header]")
     ?.getBoundingClientRect().height;
 
   const offset =
@@ -46,5 +46,5 @@ export function scrollToMobileSection(sectionId: string): void {
 }
 
 export function scrollToMobileTop(): void {
-  scrollToMobileSection("m-hero");
+  scrollToMobileSection("hero");
 }

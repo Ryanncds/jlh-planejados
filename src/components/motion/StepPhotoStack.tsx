@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { EASE_EXPO } from "@/lib/motion";
+import { EASE_PHOTO, EASE_STATE } from "@/lib/motion";
 
 const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
@@ -22,8 +22,8 @@ interface StepPhotoStackProps {
 }
 
 /**
- * Pilha de fotos pré-montadas: a nova foto entra por cima (opacity + zoom-out óptico)
- * enquanto as anteriores permanecem opacas por baixo, eliminando o "piscar" entre etapas.
+ * Pilha de fotos pré-montadas: crossfade sobreposto suave (320ms) + acomodação óptica
+ * sem estado vazio ou piscar entre etapas.
  */
 export function StepPhotoStack({ steps, activeIndex, sizes }: StepPhotoStackProps) {
   const mounted = useSyncExternalStore(
@@ -54,13 +54,13 @@ export function StepPhotoStack({ steps, activeIndex, sizes }: StepPhotoStackProp
             initial={false}
             animate={{
               opacity: isShown ? 1 : 0,
-              scale: isActive || isShown ? 1 : 1.06,
+              scale: isActive || isShown ? 1 : 1.05,
             }}
             transition={
               isActive
                 ? {
-                    opacity: { duration: 0.7, ease: EASE_EXPO },
-                    scale: { duration: 1.2, ease: EASE_EXPO },
+                    opacity: { duration: 0.32, ease: EASE_STATE },
+                    scale: { duration: 0.85, ease: EASE_PHOTO },
                   }
                 : { duration: 0 }
             }

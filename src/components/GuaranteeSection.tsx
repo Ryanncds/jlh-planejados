@@ -8,7 +8,6 @@ import { LuxuryButton } from "@/components/LuxuryButton";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { useEditorialReveal } from "@/lib/useEditorialReveal";
-import { useViewportMode } from "@/lib/useViewportMode";
 
 const GuaranteeMedal3D = dynamic(
   () => import("@/components/GuaranteeMedal3D").then((m) => m.GuaranteeMedal3D),
@@ -16,7 +15,7 @@ const GuaranteeMedal3D = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full w-full items-center justify-center">
-        <div className="h-56 w-56 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_24px_60px_rgba(0,0,0,0.5)]" />
+        <div className="h-52 w-52 sm:h-56 sm:w-56 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_24px_60px_rgba(0,0,0,0.5)]" />
       </div>
     ),
   }
@@ -24,14 +23,13 @@ const GuaranteeMedal3D = dynamic(
 
 export function GuaranteeSection() {
   const { guarantees, contact, brand } = jlhContent;
-  const viewportMode = useViewportMode();
   const sectionRef = useRef<HTMLElement>(null);
   const medalStageRef = useRef<HTMLDivElement>(null);
   const [shouldMountMedal, setShouldMountMedal] = useState(false);
-  useEditorialReveal(sectionRef, "desktop");
+  useEditorialReveal(sectionRef);
 
   useEffect(() => {
-    if (viewportMode !== "desktop" || shouldMountMedal) return;
+    if (shouldMountMedal) return;
     const target = medalStageRef.current;
     if (!target) return;
 
@@ -52,29 +50,29 @@ export function GuaranteeSection() {
     observer.observe(target);
 
     return () => observer.disconnect();
-  }, [viewportMode, shouldMountMedal]);
+  }, [shouldMountMedal]);
 
   return (
     <section
       ref={sectionRef}
       id="garantia"
-      className="relative z-20 overflow-hidden surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 section-y"
+      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient text-[#F5F2EB] border-t border-[#C5A47E]/16 section-y"
     >
       <div className="container-arch relative z-10 grid grid-cols-12 items-center gap-y-6 lg:gap-x-12">
         {/* Palco da Medalha 3D Real em Three.js */}
         <div className="col-span-12 lg:col-span-5 flex flex-col items-center">
           <div
             ref={medalStageRef}
-            className="relative h-[290px] sm:h-[380px] lg:h-[460px] w-full max-w-[460px] flex items-center justify-center"
+            className="relative h-[280px] sm:h-[380px] lg:h-[460px] w-full max-w-[460px] flex items-center justify-center"
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(197,164,126,0.16)_0%,rgba(197,164,126,0.04)_48%,transparent_72%)]"
             />
-            {viewportMode === "desktop" && shouldMountMedal ? (
+            {shouldMountMedal ? (
               <GuaranteeMedal3D />
             ) : (
-              <div className="h-56 w-56 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_24px_60px_rgba(0,0,0,0.5)]" />
+              <div className="h-52 w-52 sm:h-56 sm:w-56 rounded-full border border-[#C5A47E]/30 bg-[#1C1916]/80 shadow-[0_24px_60px_rgba(0,0,0,0.5)]" />
             )}
           </div>
         </div>
@@ -130,7 +128,7 @@ export function GuaranteeSection() {
               rel="noopener noreferrer"
               onClick={() =>
                 trackEvent("google_reviews_click", {
-                  location: "guarantee_desktop",
+                  location: "guarantee",
                 })
               }
               className="group inline-flex min-h-[44px] items-center gap-2.5 type-label text-[#F5F2EB]/88 transition-colors duration-200 hover:text-white"

@@ -18,6 +18,10 @@ interface SnowParticle {
   crystal: boolean;
 }
 
+interface ChristmasAmbientProps {
+  className?: string;
+}
+
 const subscribeNoop = () => () => {};
 const getClientMounted = () => true;
 const getServerMounted = () => false;
@@ -101,7 +105,7 @@ function createParticles(
       driftSpeed: 0.36 + ((i * 11) % 5) * 0.12,
       phase: i * 1.17,
       angle: i * 0.72,
-      spin: ((i % 2 === 0 ? 1 : -1) * (0.004 + (i % 3) * 0.002)),
+      spin: (i % 2 === 0 ? 1 : -1) * (0.004 + (i % 3) * 0.002),
       alpha,
       crystal: isCrystal,
     });
@@ -110,7 +114,9 @@ function createParticles(
   return list;
 }
 
-export function ChristmasAmbient() {
+export function ChristmasAmbient({
+  className = "pointer-events-none absolute inset-0 z-[4] h-full w-full",
+}: ChristmasAmbientProps) {
   const mounted = useSyncExternalStore(
     subscribeNoop,
     getClientMounted,
@@ -125,9 +131,11 @@ export function ChristmasAmbient() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const target = canvas.parentElement ?? canvas;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = motionQuery.matches;
     let tabVisible = !document.hidden;
+    let isInView = true;
     let rafId = 0;
     let lastDrawMs = 0;
     let width = 0;
@@ -139,12 +147,98 @@ export function ChristmasAmbient() {
     let lastScrollY = window.scrollY;
     let scrollPush = 0;
 
-    const setup = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      if (width <= 0 || height <= 0) return;
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
 
-      const nextMobile = width < 1024;
+    const tick = (now: number) => {
+      rafId = 0;
+      if (reducedMotion || !tabVisible || !isInView || width <= 0 || height <= 0) {
+        return;
+      }
+
+      const minFrameGap = isMobile ? 28 : 0;
+      if (minFrameGap > 0 && now - lastDrawMs < minFrameGap) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      lastDrawMs = now;
+
+      ctx.clearRect(0, 0, width, height);
+      const t = now * 0.001;
+      const scrollShift = scrollPush;
+      scrollPush *= 0.84;
+
+      for (const p of particles) {
+        const depth = p.crystal ? 1.0 : 0.65;
+        p.y += p.vy - scrollShift * 0.08 * depth;
+        p.x += p.vxBias + Math.sin(t * p.driftSpeed + p.phase) * p.driftAmp;
+
+        if (p.y > height + 14) {
+          p.y = -14;
+          p.x = (p.x + width * 0.37) % width;
+        } else if (p.y < -14) {
+          p.y = height + 14;
+        }
+        if (p.x < -14) p.x = width + 14;
+        else if (p.x > width + 14) p.x = -14;
+
+        if (p.crystal) {
+          p.angle += p.spin;
+          const drawSize = p.r * 2.2;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.drawImage(
+            sprite,
+            -drawSize / 2,
+            -drawSize / 2,
+            drawSize,
+            drawSize
+          );
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.shadowColor = "rgba(92, 78, 62, 0.32)";
+          ctx.shadowBlur = 2;
+          ctx.fillStyle = `rgba(255, 253, 248, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const syncLoop = () => {
+      if (reducedMotion || !tabVisible || !isInView || width <= 0 || height <= 0) {
+        stopLoop();
+        if (reducedMotion && width > 0 && height > 0) {
+          ctx.clearRect(0, 0, width, height);
+        }
+      } else if (!rafId) {
+        lastDrawMs = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const setup = () => {
+      const rect = target.getBoundingClientRect();
+      width = Math.round(rect.width);
+      height = Math.round(rect.height);
+
+      if (width <= 0 || height <= 0) {
+        stopLoop();
+        return;
+      }
+
+      const nextMobile = window.innerWidth < 1024;
       const maxDpr = nextMobile ? 1.5 : 1.75;
       const nextDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
@@ -166,89 +260,8 @@ export function ChristmasAmbient() {
           p.y = p.y % height;
         }
       }
-    };
 
-    const stopLoop = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    const tick = (now: number) => {
-      rafId = 0;
-      if (reducedMotion || !tabVisible) return;
-
-      const minFrameGap = isMobile ? 28 : 0;
-      if (minFrameGap > 0 && now - lastDrawMs < minFrameGap) {
-        rafId = window.requestAnimationFrame(tick);
-        return;
-      }
-      lastDrawMs = now;
-
-      if (width > 0 && height > 0) {
-        ctx.clearRect(0, 0, width, height);
-        const t = now * 0.001;
-        const scrollShift = scrollPush;
-        scrollPush *= 0.84;
-
-        for (const p of particles) {
-          const depth = p.crystal ? 1.0 : 0.65;
-          p.y += p.vy - scrollShift * 0.08 * depth;
-          p.x +=
-            p.vxBias +
-            Math.sin(t * p.driftSpeed + p.phase) * p.driftAmp;
-
-          if (p.y > height + 14) {
-            p.y = -14;
-            p.x = (p.x + width * 0.37) % width;
-          } else if (p.y < -14) {
-            p.y = height + 14;
-          }
-          if (p.x < -14) p.x = width + 14;
-          else if (p.x > width + 14) p.x = -14;
-
-          if (p.crystal) {
-            p.angle += p.spin;
-            const drawSize = p.r * 2.2;
-            ctx.save();
-            ctx.globalAlpha = p.alpha;
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.angle);
-            ctx.drawImage(
-              sprite,
-              -drawSize / 2,
-              -drawSize / 2,
-              drawSize,
-              drawSize
-            );
-            ctx.restore();
-          } else {
-            ctx.save();
-            ctx.shadowColor = "rgba(92, 78, 62, 0.32)";
-            ctx.shadowBlur = 2;
-            ctx.fillStyle = `rgba(255, 253, 248, ${p.alpha})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const syncLoop = () => {
-      if (reducedMotion || !tabVisible) {
-        stopLoop();
-        if (reducedMotion && width > 0 && height > 0) {
-          ctx.clearRect(0, 0, width, height);
-        }
-      } else if (!rafId) {
-        lastDrawMs = 0;
-        rafId = window.requestAnimationFrame(tick);
-      }
+      syncLoop();
     };
 
     const handleScroll = () => {
@@ -269,10 +282,25 @@ export function ChristmasAmbient() {
     };
 
     setup();
-    syncLoop();
 
     const ro = new ResizeObserver(setup);
-    ro.observe(document.documentElement);
+    ro.observe(target);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isInView = entry.isIntersecting;
+        if (isInView && (width <= 0 || height <= 0)) {
+          setup();
+        } else {
+          syncLoop();
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(target);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
     motionQuery.addEventListener("change", handleMotion);
@@ -280,6 +308,7 @@ export function ChristmasAmbient() {
     return () => {
       stopLoop();
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibility);
       motionQuery.removeEventListener("change", handleMotion);
@@ -294,7 +323,7 @@ export function ChristmasAmbient() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[45] h-full w-full"
+      className={className}
     />
   );
 }

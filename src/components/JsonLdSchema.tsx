@@ -17,7 +17,7 @@ export function JsonLdSchema() {
   const projectImages = Array.from(
     new Set([
       OG_IMAGE_URL,
-      ...environments.items.slice(0, 3).map((item) => `${SITE_URL}${item.media.src}`),
+      ...environments.items.slice(0, 6).map((item) => `${SITE_URL}${item.media.src}`),
     ])
   );
 

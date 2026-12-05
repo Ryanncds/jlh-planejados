@@ -2,12 +2,7 @@
 
 import { createElement, type ElementType, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  EASE_EXPO,
-  PHOTO_CLIP_HIDDEN,
-  PHOTO_CLIP_SHOWN,
-  PHOTO_SCALE_FROM,
-} from "@/lib/motion";
+import { EASE_PHOTO, EASE_SOFT_CLOSE, PHOTO_SCALE_FROM } from "@/lib/motion";
 
 interface MaskTextProps {
   as?: ElementType;
@@ -15,20 +10,20 @@ interface MaskTextProps {
   children: ReactNode;
 }
 
-/** Bloco tipográfico que sobe de uma máscara overflow-hidden (animado via useEditorialReveal). */
+/** Bloco tipográfico com wrapper protegido contra corte horizontal (animado via useEditorialReveal). */
 export function MaskText({ as = "span", className, children }: MaskTextProps) {
   return createElement(
     as,
     { className },
-    <span className="jlh-mask-wrap">
-      <span data-mask-line="" className="block will-change-transform">
+    <span data-mask-wrap="" className="jlh-mask-wrap">
+      <span data-mask-line="" className="block pb-1 will-change-transform">
         {children}
       </span>
     </span>
   );
 }
 
-/** Revelação tipográfica por máscara para Mobile (IntersectionObserver nativo, zero bloqueio de section). */
+/** Revelação tipográfica por máscara para blocos client com Motion soft-close. */
 export function MobileMaskText({
   as = "span",
   className,
@@ -45,11 +40,11 @@ export function MobileMaskText({
     { className },
     <span className="jlh-mask-wrap">
       <motion.span
-        initial={{ y: "105%" }}
-        whileInView={{ y: "0%" }}
+        initial={{ y: 24, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.9, ease: EASE_EXPO }}
-        className="block will-change-transform"
+        transition={{ duration: 0.72, ease: EASE_SOFT_CLOSE }}
+        className="block pb-1 will-change-transform"
       >
         {children}
       </motion.span>
@@ -57,7 +52,7 @@ export function MobileMaskText({
   );
 }
 
-/** Filete hairline de 1px que se desenha da esquerda (desktop). Visível de imediato no mobile. */
+/** Filete hairline de 1px que se desenha da esquerda. */
 export function HairlineRule({ className = "bg-[#1C1916]/12" }: { className?: string }) {
   return (
     <span
@@ -75,8 +70,7 @@ interface PhotoRevealProps {
 }
 
 /**
- * Revelação fotográfica arquitetônica: clip-path inset + zoom-out óptico.
- * A foto nunca fica em opacity 0; só o recorte superior de 8% abre.
+ * Revelação fotográfica limpa: scale(1.06 -> 1.0) em 0.9s (power2.out) dentro de container overflow-hidden.
  */
 export function PhotoReveal({
   className = "jlh-full-gpu",
@@ -89,17 +83,17 @@ export function PhotoReveal({
     return <div className={className}>{children}</div>;
   }
 
-  const viewport = { once: true, amount: "some" as const };
-
   return (
-    <motion.div
-      className={className}
-      initial={{ clipPath: PHOTO_CLIP_HIDDEN, scale: PHOTO_SCALE_FROM }}
-      whileInView={{ clipPath: PHOTO_CLIP_SHOWN, scale: 1 }}
-      viewport={viewport}
-      transition={{ duration: 1.1, delay, ease: EASE_EXPO }}
-    >
-      {children}
-    </motion.div>
+    <div className={`overflow-hidden ${className}`}>
+      <motion.div
+        className="h-full w-full will-change-transform"
+        initial={{ scale: PHOTO_SCALE_FROM }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.9, delay, ease: EASE_PHOTO }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }

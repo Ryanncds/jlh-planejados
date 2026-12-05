@@ -31,18 +31,32 @@ const socials = [
 const cardClass =
   "group relative flex flex-col justify-between gap-6 pt-6 transition-colors duration-200 active:scale-[0.99]";
 
+function scrollToTop() {
+  if (document.documentElement.classList.contains("lenis")) {
+    window.dispatchEvent(
+      new CustomEvent("jlh:scroll-to", { detail: { top: 0 } })
+    );
+    return;
+  }
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
+
 export function ContactFooter() {
   const footerRef = useRef<HTMLElement>(null);
-  useEditorialReveal(footerRef, "desktop");
+  useEditorialReveal(footerRef);
 
   return (
     <footer
       ref={footerRef}
       id={contact.id}
-      className="relative z-20 overflow-hidden surface-dark-ambient border-t border-[#C5A47E]/16 text-[#F5F2EB]"
+      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient border-t border-[#C5A47E]/16 text-[#F5F2EB]"
     >
-
-      <div className="container-arch relative z-10 section-y pb-12 md:pb-12">
+      <div className="container-arch relative z-10 section-y pb-24 lg:pb-12">
         <div className="pb-10 md:pb-16 grid grid-cols-12 items-start gap-y-8 lg:gap-x-12">
           <div className="col-span-12 lg:col-span-5">
             <MaskText as="h2" className="type-h2 max-w-[16ch] text-[#F5F2EB]">
@@ -60,12 +74,12 @@ export function ContactFooter() {
 
         {/* Architectural Footer Cards */}
         <HairlineRule className="bg-white/12" />
-        <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5">
           <a
             href={contact.googleRating.url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("maps_click", { location: "footer_desktop" })}
+            onClick={() => trackEvent("maps_click", { location: "footer" })}
             className={cardClass}
           >
             <HairlineRule className="absolute inset-x-0 -top-px bg-[#F5F2EB]/10" />
@@ -104,7 +118,7 @@ export function ContactFooter() {
             rel="noopener noreferrer"
             aria-label="Nota 5,0 nas avaliações reais da JLH Planejados no Google — abrir avaliações"
             onClick={() =>
-              trackEvent("google_reviews_click", { location: "footer_desktop" })
+              trackEvent("google_reviews_click", { location: "footer" })
             }
             className={cardClass}
           >
@@ -112,7 +126,7 @@ export function ContactFooter() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-3">
                 <div
-                  className="inline-flex items-center rounded-full bg-white/[0.05] border border-[#C5A47E]/25 px-3 py-1.5 text-[#C5A47E]"
+                  className="inline-flex items-center rounded-[2px] bg-white/[0.05] border border-[#C5A47E]/25 px-3 py-1.5 text-[#C5A47E]"
                   aria-hidden="true"
                 >
                   <FiveStarsIcon />
@@ -189,7 +203,7 @@ export function ContactFooter() {
                   onClick={() =>
                     trackEvent("social_click", {
                       network: s.label,
-                      location: "footer_desktop",
+                      location: "footer",
                     })
                   }
                   className="group jlh-soc-pill"
@@ -208,15 +222,16 @@ export function ContactFooter() {
         <div className="mt-12 md:mt-14 border-t border-[#F5F2EB]/10 pt-10 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_auto] xl:grid-cols-[1fr_auto_1fr] items-center gap-6 xl:gap-8">
             <div className="inline-flex items-center gap-3.5 min-w-0">
-              <BrandLogo
-                alt={brand.logo.alt}
-                width={brand.logo.width}
-                height={brand.logo.height}
-                loading="lazy"
-                unoptimized
-                className="w-12 h-12"
-                imgClassName="drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
-              />
+              <span className="inline-flex shrink-0 rounded-[4px] bg-white p-1.5">
+                <BrandLogo
+                  alt={brand.logo.alt}
+                  width={brand.logo.width}
+                  height={brand.logo.height}
+                  loading="lazy"
+                  unoptimized
+                  className="w-10 h-10"
+                />
+              </span>
               <span aria-hidden="true" className="h-8 w-px shrink-0 bg-[#C5A47E]/35" />
               <div className="flex flex-col min-w-0">
                 <span className="font-display text-sm font-semibold tracking-[0.18em] text-[#F5F2EB] leading-none">
@@ -253,11 +268,7 @@ export function ContactFooter() {
 
             <button
               type="button"
-              onClick={() =>
-                window.dispatchEvent(
-                  new CustomEvent("jlh:scroll-to", { detail: { top: 0 } })
-                )
-              }
+              onClick={scrollToTop}
               className="group inline-flex h-10 w-fit items-center gap-2 rounded-[2px] bg-transparent border border-[#F5F2EB]/22 px-5 font-sans text-xs font-medium uppercase tracking-[0.1em] text-[#F5F2EB] hover:border-[#C5A47E] hover:bg-[#F5F2EB]/[0.05] hover:text-[#C5A47E] transition-colors duration-300 ease-out active:scale-[0.99] cursor-pointer lg:justify-self-end"
             >
               <span>Voltar ao topo</span>

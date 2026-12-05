@@ -11,10 +11,17 @@ import {
   readStoredConsent,
   saveConsentPreferences,
 } from "@/lib/consent";
-import { EASE_EXPO } from "@/lib/motion";
+import { EASE_SOFT_CLOSE } from "@/lib/motion";
 
-const BANNER_APPEAR_DELAY_MS = 1200;
-const PRELOADER_FALLBACK_MS = 4000;
+const BANNER_APPEAR_DELAY_MS = 900;
+const DISMISS_SESSION_KEY = "jlh_cookie_dismissed";
+
+function emitCookieBannerState(open: boolean) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent("jlh:cookie-banner", { detail: { open } })
+  );
+}
 
 export function CookieConsentBanner() {
   const pathname = usePathname();
@@ -22,7 +29,6 @@ export function CookieConsentBanner() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isCustomizing, setIsCustomizing] = useState(false);
-  const [hasSavedChoice, setHasSavedChoice] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [marketingEnabled, setMarketingEnabled] = useState(false);
 
@@ -36,6 +42,10 @@ export function CookieConsentBanner() {
   }, []);
 
   useEffect(() => {
+    emitCookieBannerState(isOpen);
+  }, [isOpen]);
+
+  useEffect(() => {
     const stored = readStoredConsent();
 
     if (stored) {
@@ -43,48 +53,33 @@ export function CookieConsentBanner() {
       return;
     }
 
-    const scheduleBannerOpen = () => {
-      if (readStoredConsent()) return;
-      clearOpenTimer();
-      openTimerRef.current = window.setTimeout(() => {
-        if (!readStoredConsent()) {
-          setHasSavedChoice(false);
-          setIsCustomizing(false);
-          setIsOpen(true);
-        }
-      }, BANNER_APPEAR_DELAY_MS);
-    };
-
-    if (pathname !== "/" || window.__jlhPreloaderDone) {
-      scheduleBannerOpen();
-      return () => clearOpenTimer();
+    if (pathname === "/privacidade" || pathname === "/cookies") {
+      return;
     }
 
-    const onPreloaderDone = () => {
-      scheduleBannerOpen();
-    };
+    try {
+      if (window.sessionStorage.getItem(DISMISS_SESSION_KEY) === "1") {
+        return;
+      }
+    } catch {
+      // Storage may be restricted
+    }
 
-    window.addEventListener("jlh:preloader-done", onPreloaderDone, {
-      once: true,
-    });
+    clearOpenTimer();
+    openTimerRef.current = window.setTimeout(() => {
+      if (!readStoredConsent()) {
+        setIsCustomizing(false);
+        setIsOpen(true);
+      }
+    }, BANNER_APPEAR_DELAY_MS);
 
-    const fallbackTimer = window.setTimeout(
-      scheduleBannerOpen,
-      PRELOADER_FALLBACK_MS
-    );
-
-    return () => {
-      window.removeEventListener("jlh:preloader-done", onPreloaderDone);
-      window.clearTimeout(fallbackTimer);
-      clearOpenTimer();
-    };
+    return () => clearOpenTimer();
   }, [pathname, clearOpenTimer]);
 
   useEffect(() => {
     const handleOpenSettings = () => {
       clearOpenTimer();
       const stored = readStoredConsent();
-      setHasSavedChoice(Boolean(stored));
       setAnalyticsEnabled(stored?.analytics ?? false);
       setMarketingEnabled(stored?.marketing ?? false);
       setIsCustomizing(true);
@@ -102,9 +97,20 @@ export function CookieConsentBanner() {
 
   const commitPreferences = (analytics: boolean, marketing: boolean) => {
     saveConsentPreferences({ analytics, marketing });
-    setHasSavedChoice(true);
     setAnalyticsEnabled(analytics);
     setMarketingEnabled(marketing);
+    setIsOpen(false);
+    setIsCustomizing(false);
+  };
+
+  const handleDismiss = () => {
+    if (!readStoredConsent()) {
+      try {
+        window.sessionStorage.setItem(DISMISS_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
     setIsOpen(false);
     setIsCustomizing(false);
   };
@@ -117,11 +123,11 @@ export function CookieConsentBanner() {
           role="dialog"
           aria-modal="false"
           aria-label="Preferências de privacidade e cookies"
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: 0.38, ease: EASE_EXPO }}
-          className="glass-dock fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] lg:top-24 lg:bottom-auto lg:left-auto lg:right-6 lg:w-[390px] lg:max-w-[calc(100vw-3rem)] z-[95] rounded-[12px] border border-[#C5A47E]/25 bg-[#181512]/94 p-4 sm:p-5 text-[#F5F2EB] shadow-[0_24px_60px_rgba(8,6,4,0.68),inset_0_1px_0_rgba(245,242,235,0.08)]"
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.32, ease: EASE_SOFT_CLOSE }}
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom,0px))] left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 rounded-[2px] border border-[#C5A47E]/28 bg-[#181512] p-4 sm:p-5 text-[#F5F2EB] shadow-[0_14px_34px_rgba(0,0,0,0.48)]"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -134,19 +140,14 @@ export function CookieConsentBanner() {
               </span>
             </div>
 
-            {hasSavedChoice && (
-              <button
-                type="button"
-                aria-label="Fechar preferências de cookies"
-                onClick={() => {
-                  setIsOpen(false);
-                  setIsCustomizing(false);
-                }}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#F5F2EB]/18 bg-transparent text-[#F5F2EB]/75 transition-colors duration-150 hover:border-[#C5A47E]/60 hover:text-white cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
+            <button
+              type="button"
+              aria-label="Minimizar aviso de cookies"
+              onClick={handleDismiss}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#F5F2EB]/18 bg-transparent text-[#F5F2EB]/75 transition-colors duration-150 hover:border-[#C5A47E]/60 hover:text-white cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
 
           <p className="mt-2 font-sans text-[0.8125rem] leading-[1.52] text-[#F5F2EB]/76">

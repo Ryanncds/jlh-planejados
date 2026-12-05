@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import { EditorialVideo } from "@/components/EditorialVideo";
 import { IconCheck } from "@/components/SiteIcons";
 import {
   HairlineRule,
@@ -11,15 +12,10 @@ import {
 } from "@/components/motion/EditorialMotion";
 import { ScrollDepthFrame } from "@/components/ScrollDepthFrame";
 import { jlhContent } from "@/data/jlh-content";
-import { EASE_EXPO, SPRING_LAYOUT } from "@/lib/motion";
+import { EASE_STATE } from "@/lib/motion";
 import { useEditorialReveal } from "@/lib/useEditorialReveal";
 
 const { essence } = jlhContent;
-
-const TAB_SPRING = SPRING_LAYOUT;
-const PANEL_HIDDEN = { clipPath: "inset(0% 0% 100% 0%)", y: 14 };
-const PANEL_SHOWN = { clipPath: "inset(0% 0% 0% 0%)", y: 0 };
-const PANEL_EXIT = { clipPath: "inset(100% 0% 0% 0%)", y: -10 };
 
 const FACTORY_HIGHLIGHTS = [
   {
@@ -45,16 +41,16 @@ const FACTORY_HIGHLIGHTS = [
 export function EssenceSection() {
   const [activePillar, setActivePillar] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  useEditorialReveal(sectionRef, "desktop");
+  useEditorialReveal(sectionRef);
 
   const currentPillar = essence.pillars[activePillar];
-  const [photoKitchen, photoDorm, photoLed, photoBath] = essence.mosaicMedia;
+  const [photoKitchen, , photoLed, photoBath] = essence.mosaicMedia;
 
   return (
     <section
       ref={sectionRef}
       id={essence.id}
-      className="relative z-20 surface-light-ambient text-ink pt-28 pb-20 lg:pt-32 lg:pb-24"
+      className="relative z-20 scroll-mt-24 surface-light-ambient text-ink pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-32 lg:pb-24"
     >
       <div className="container-arch">
         {/* Balanced 12-Col Editorial Copy + Compact Asymmetric 2x2 Bento Grid */}
@@ -95,81 +91,77 @@ export function EssenceSection() {
             </ol>
           </div>
 
-          <div className="col-span-12 lg:col-span-7 grid grid-cols-12 gap-4 lg:gap-5">
-            <div className="col-span-7 jlh-photo-grade relative h-[245px] xl:h-[265px] bg-surface">
+          <div className="col-span-12 lg:col-span-7 grid grid-cols-12 gap-3 sm:gap-4 lg:gap-5">
+            <div className="col-span-7 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
               <PhotoReveal>
-              <ScrollDepthFrame className="h-full w-full" shift={10}>
-                <Image
-                  src={photoKitchen.src}
-                  alt={photoKitchen.alt}
-                  fill
-                  loading="lazy"
-                  quality={92}
-                  sizes="(min-width: 1024px) 34vw, 58vw"
-                  style={{
-                    objectPosition: photoKitchen.objectPosition || "50% 50%",
-                  }}
-                  className="object-cover"
-                />
-              </ScrollDepthFrame>
+                <ScrollDepthFrame className="h-full w-full" shift={8}>
+                  <Image
+                    src={photoKitchen.src}
+                    alt={photoKitchen.alt}
+                    fill
+                    loading="lazy"
+                    quality={92}
+                    sizes="(min-width: 1024px) 34vw, 58vw"
+                    style={{
+                      objectPosition: photoKitchen.objectPosition || "50% 50%",
+                    }}
+                    className="object-cover"
+                  />
+                </ScrollDepthFrame>
               </PhotoReveal>
             </div>
 
-            <div className="col-span-5 jlh-photo-grade relative h-[245px] xl:h-[265px] bg-surface">
-              <PhotoReveal delay={0.08}>
-              <ScrollDepthFrame className="h-full w-full" shift={12}>
-                <Image
-                  src={photoDorm.src}
-                  alt={photoDorm.alt}
-                  fill
-                  loading="lazy"
-                  quality={92}
-                  sizes="(min-width: 1024px) 24vw, 42vw"
-                  style={{ objectPosition: photoDorm.objectPosition || "52% 50%" }}
-                  className="object-cover"
-                />
-              </ScrollDepthFrame>
-              </PhotoReveal>
+            {/* Slot 2 (vertical 5 cols): Vídeo editorial curado com lazy playback */}
+            <div className="col-span-5 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-[#141210]">
+              <EditorialVideo
+                src={essence.featuredVideo.src}
+                poster={essence.featuredVideo.poster}
+                ariaLabel={essence.featuredVideo.alt}
+                className="h-full w-full object-cover"
+              />
+              <span className="pointer-events-none absolute left-2.5 bottom-2.5 z-10 rounded-[2px] bg-[#141210]/78 border border-[#F5F2EB]/14 px-2 py-0.5 font-sans text-[0.68rem] font-medium tracking-[0.04em] text-[#F5F2EB]">
+                Obra entregue
+              </span>
             </div>
 
-            <div className="col-span-5 jlh-photo-grade relative h-[245px] xl:h-[265px] bg-surface">
+            <div className="col-span-5 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
               <PhotoReveal>
-              <ScrollDepthFrame className="h-full w-full" shift={12}>
-                <Image
-                  src={photoLed.src}
-                  alt={photoLed.alt}
-                  fill
-                  loading="lazy"
-                  quality={92}
-                  sizes="(min-width: 1024px) 24vw, 42vw"
-                  style={{ objectPosition: "50% 44%" }}
-                  className="object-cover"
-                />
-              </ScrollDepthFrame>
+                <ScrollDepthFrame className="h-full w-full" shift={8}>
+                  <Image
+                    src={photoLed.src}
+                    alt={photoLed.alt}
+                    fill
+                    loading="lazy"
+                    quality={92}
+                    sizes="(min-width: 1024px) 24vw, 42vw"
+                    style={{ objectPosition: "50% 44%" }}
+                    className="object-cover"
+                  />
+                </ScrollDepthFrame>
               </PhotoReveal>
             </div>
 
-            <div className="col-span-7 jlh-photo-grade relative h-[245px] xl:h-[265px] bg-surface">
-              <PhotoReveal delay={0.08}>
-              <ScrollDepthFrame className="h-full w-full" shift={10}>
-                <Image
-                  src={photoBath.src}
-                  alt={photoBath.alt}
-                  fill
-                  loading="lazy"
-                  quality={92}
-                  sizes="(min-width: 1024px) 34vw, 58vw"
-                  style={{ objectPosition: "62% 52%" }}
-                  className="object-cover"
-                />
-              </ScrollDepthFrame>
+            <div className="col-span-7 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
+              <PhotoReveal delay={0.06}>
+                <ScrollDepthFrame className="h-full w-full" shift={8}>
+                  <Image
+                    src={photoBath.src}
+                    alt={photoBath.alt}
+                    fill
+                    loading="lazy"
+                    quality={92}
+                    sizes="(min-width: 1024px) 34vw, 58vw"
+                    style={{ objectPosition: "62% 52%" }}
+                    className="object-cover"
+                  />
+                </ScrollDepthFrame>
               </PhotoReveal>
             </div>
           </div>
         </div>
 
-        <HairlineRule className="mt-14 bg-[#1C1916]/10" />
-        <div className="pt-12 grid grid-cols-12 gap-y-5 lg:gap-x-8 items-stretch">
+        <HairlineRule className="mt-12 lg:mt-14 bg-[#1C1916]/10" />
+        <div className="pt-10 lg:pt-12 grid grid-cols-12 gap-y-5 lg:gap-x-8 items-stretch">
           <div className="col-span-12 lg:col-span-5 flex flex-col">
             <h3 className="font-display font-semibold text-[1.125rem] tracking-[-0.02em] text-ink mb-3.5">
               Padrão construtivo JLH
@@ -204,9 +196,9 @@ export function EssenceSection() {
                     {isActive && (
                       <motion.span
                         layoutId="essence-active-tab"
-                        transition={TAB_SPRING}
+                        transition={{ duration: 0.24, ease: EASE_STATE }}
                         aria-hidden="true"
-                        className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-[#141210]"
+                        className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-[2px] bg-[#141210]"
                       />
                     )}
 
@@ -229,7 +221,7 @@ export function EssenceSection() {
 
                     <span
                       aria-hidden="true"
-                      className={`h-2 w-2 rounded-full shrink-0 transition-colors duration-200 ${
+                      className={`h-2 w-2 rounded-[2px] shrink-0 transition-colors duration-200 ${
                         isActive ? "bg-[#C5A47E]" : "bg-black/15"
                       }`}
                     />
@@ -239,18 +231,16 @@ export function EssenceSection() {
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-7 panel-arch-dark text-[#F5F2EB] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-            <AnimatePresence mode="wait">
+          {/* Painel direito com altura travada e crossfade sobreposto (<= 240ms, zero apagão) */}
+          <div className="col-span-12 lg:col-span-7 panel-arch-dark text-[#F5F2EB] p-6 sm:p-8 min-h-[300px] sm:min-h-[320px] grid relative overflow-hidden">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={currentPillar.title}
-                initial={PANEL_HIDDEN}
-                animate={PANEL_SHOWN}
-                exit={{
-                  ...PANEL_EXIT,
-                  transition: { duration: 0.26, ease: EASE_EXPO },
-                }}
-                transition={{ duration: 0.55, ease: EASE_EXPO }}
-                className="relative z-10 flex flex-col h-full justify-between gap-6"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.24, ease: EASE_STATE }}
+                className="col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-between gap-6"
               >
                 <div>
                   <span className="font-display font-semibold text-4xl sm:text-5xl leading-none tracking-[-0.04em] text-[#C5A47E]/30 tabular-nums">
@@ -273,7 +263,7 @@ export function EssenceSection() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C5A47E]/20 text-[#C5A47E]"
+                        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-[#C5A47E]/20 text-[#C5A47E]"
                       >
                         <IconCheck className="h-3 w-3" />
                       </span>

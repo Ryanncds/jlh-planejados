@@ -6,14 +6,11 @@ import { IconCheck } from "@/components/SiteIcons";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
-import { EASE_EXPO, SPRING_ELASTIC, SPRING_LAYOUT, WIPE_HIDDEN, WIPE_SHOWN } from "@/lib/motion";
+import { EASE_SOFT_CLOSE, EASE_STATE, TRANSITION_STATE } from "@/lib/motion";
 import { MAX_CUSTOM_ENV_LENGTH, sanitizeCustomEnvironment } from "@/lib/sanitize";
 
 const { environments, stages, ctaLabel } = jlhContent.contact.budgetBuilder;
 const { whatsappUrl } = jlhContent.contact;
-
-const STAGE_SPRING = SPRING_LAYOUT;
-const FIELD_SPRING = { type: "spring" as const, stiffness: 420, damping: 26 };
 
 export function BudgetBuilder() {
   const [selectedEnvs, setSelectedEnvs] = useState<string[]>([]);
@@ -61,7 +58,7 @@ export function BudgetBuilder() {
   return (
     <div
       id="orcamento"
-      className="panel-arch-dark relative overflow-hidden p-6 sm:p-8"
+      className="panel-arch-dark relative scroll-mt-24 overflow-hidden p-5 sm:p-8"
     >
       <div className="flex flex-col gap-6">
         <div>
@@ -85,11 +82,9 @@ export function BudgetBuilder() {
             {environments.map((env) => {
               const isSelected = selectedEnvs.includes(env);
               return (
-                <motion.button
+                <button
                   key={env}
                   type="button"
-                  whileTap={{ scale: 0.97 }}
-                  transition={SPRING_ELASTIC}
                   aria-pressed={isSelected}
                   onClick={() => toggleEnvironment(env)}
                   className={`jlh-chip ${isSelected ? "jlh-chip--on" : ""}`}
@@ -109,7 +104,7 @@ export function BudgetBuilder() {
                     />
                   </span>
                   <span>{env}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -118,18 +113,13 @@ export function BudgetBuilder() {
             {hasOthers && (
               <motion.div
                 key="custom-env-field"
-                initial={{ height: 0 }}
-                animate={{ height: "auto" }}
-                exit={{ height: 0 }}
-                transition={FIELD_SPRING}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={TRANSITION_STATE}
                 className="overflow-hidden"
               >
-                <motion.div
-                  className="pt-4"
-                  initial={{ y: -14 }}
-                  animate={{ y: 0 }}
-                  transition={FIELD_SPRING}
-                >
+                <div className="pt-4">
                   <label
                     htmlFor="budget-custom-env"
                     className="block type-label text-[#F4F5F3]/75 mb-2"
@@ -151,7 +141,7 @@ export function BudgetBuilder() {
                     placeholder="Ex: lavanderia, adega, escritório..."
                     className="input-arch"
                   />
-                </motion.div>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -165,32 +155,34 @@ export function BudgetBuilder() {
           <div
             role="radiogroup"
             aria-label="Fase do imóvel"
-            className="mt-4 flex flex-wrap gap-2.5"
+            className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5"
           >
             {stages.map((stage) => {
               const isSelected = selectedStage === stage;
               return (
-                <motion.button
+                <button
                   key={stage}
                   type="button"
                   role="radio"
                   aria-checked={isSelected}
-                  whileTap={{ scale: 0.95 }}
-                  transition={SPRING_ELASTIC}
                   onClick={() =>
                     setSelectedStage((prev) => (prev === stage ? null : stage))
                   }
-                  className={`jlh-stage ${isSelected ? "jlh-stage--on" : ""}`}
+                  className={`jlh-stage w-full justify-between ${
+                    isSelected ? "jlh-stage--on" : ""
+                  }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="budget-stage-pill"
-                      transition={STAGE_SPRING}
+                      transition={{ duration: 0.25, ease: EASE_STATE }}
                       aria-hidden="true"
                       className="absolute inset-0 rounded-[2px] bg-[#C5A47E]/[0.12]"
                     />
                   )}
-                  <span className="relative z-10">{stage}</span>
+                  <span className="relative z-10 text-left leading-snug">
+                    {stage}
+                  </span>
                   <span
                     aria-hidden="true"
                     className="relative z-10 inline-flex h-4 w-4 shrink-0 items-center justify-center text-[#C5A47E]"
@@ -201,21 +193,21 @@ export function BudgetBuilder() {
                       }`}
                     />
                   </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-5 flex flex-col gap-4">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             {hasSelection && (
               <motion.p
-                key={`${formattedEnvironments.join(",")}-${selectedStage ?? ""}`}
-                initial={{ clipPath: WIPE_HIDDEN, y: 8 }}
-                animate={{ clipPath: WIPE_SHOWN, y: 0 }}
-                exit={{ clipPath: "inset(100% 0% 0% 0%)", y: -6 }}
-                transition={{ duration: 0.45, ease: EASE_EXPO }}
+                key="budget-summary"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.28, ease: EASE_SOFT_CLOSE }}
                 className="type-label text-[#F4F5F3]/70 leading-relaxed"
               >
                 Resumo pronto para envio:{" "}

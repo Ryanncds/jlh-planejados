@@ -1,32 +1,35 @@
 export type Bezier = [number, number, number, number];
 
-export const EASE_EXPO: Bezier = [0.16, 1, 0.3, 1];
-export const EASE_EDITORIAL: Bezier = [0.22, 1, 0.36, 1];
+/** Curva Soft-Close da JLH (power3.out): início firme e desaceleração longa e silenciosa. */
+export const EASE_SOFT_CLOSE: Bezier = [0.22, 1, 0.36, 1];
+export const EASE_EDITORIAL: Bezier = EASE_SOFT_CLOSE;
+export const EASE_EXPO: Bezier = EASE_SOFT_CLOSE;
+
+/** Curva para trocas de estado (abas, acordeão, modal) — <= 350ms sem trancos. */
+export const EASE_STATE: Bezier = [0.45, 0, 0.55, 1];
+
+/** Curva para revelação de fotografia (power2.out). */
+export const EASE_PHOTO: Bezier = [0.25, 0.46, 0.45, 0.94];
+
+export const TRANSITION_STATE = {
+  duration: 0.25,
+  ease: EASE_STATE,
+} as const;
 
 export const SPRING_LIGHTBOX = {
-  type: "spring" as const,
-  stiffness: 280,
-  damping: 28,
+  duration: 0.45,
+  ease: EASE_SOFT_CLOSE,
 };
+
 export const SPRING_LAYOUT = {
-  type: "spring" as const,
-  stiffness: 380,
-  damping: 30,
-};
-export const SPRING_ELASTIC = {
-  type: "spring" as const,
-  stiffness: 520,
-  damping: 17,
-  mass: 0.7,
+  duration: 0.3,
+  ease: EASE_STATE,
 };
 
-export const MASK_HIDDEN = "105%";
-export const MASK_SHOWN = "0%";
+export const MASK_HIDDEN = "24px";
+export const MASK_SHOWN = "0px";
 
-export const PHOTO_CLIP_HIDDEN = "inset(8% 0% 0% 0% round 16px)";
-export const PHOTO_CLIP_SHOWN = "inset(0% 0% 0% 0% round 6px)";
-export const PHOTO_SCALE_FROM = 1.08;
+export const PHOTO_SCALE_FROM = 1.06;
 
-/** Wipe vertical sem opacity; a margem negativa evita cortar sombras de botões. */
 export const WIPE_HIDDEN = "inset(0% -10% 100% -10%)";
 export const WIPE_SHOWN = "inset(-60% -10% -60% -10%)";

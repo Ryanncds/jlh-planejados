@@ -195,6 +195,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           />
 
           <header className="jlh-ge-container">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- global-error is self-contained without router context */}
             <a
               href="/"
               className="jlh-ge-brand-link"
@@ -206,6 +207,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 color: "#F5F2EB",
               }}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- global-error avoids next/image runtime */}
               <img
                 src="/images/imagem_2026-12-04_001420710.png"
                 alt="JLH Planejados — Marcenaria de móveis sob medida"

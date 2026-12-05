@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { scrollToMobileSection } from "@/components/mobile/mobileScroll";
+import { EASE_STATE } from "@/lib/motion";
 import { SEASONAL_THEME } from "@/lib/seasonal";
-
-const TAB_SPRING = { type: "spring" as const, stiffness: 420, damping: 32 };
+import { useViewportMode } from "@/lib/useViewportMode";
 
 type NavSectionId =
-  | "m-ambientes"
+  | "ambientes"
   | "materiais"
-  | "m-garantia"
-  | "m-orcamento";
+  | "garantia"
+  | "orcamento";
 
 interface BottomNavItem {
   id: NavSectionId;
@@ -20,40 +20,43 @@ interface BottomNavItem {
 }
 
 const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
-  { id: "m-ambientes", label: "Projetos" },
+  { id: "ambientes", label: "Projetos" },
   { id: "materiais", label: "Materiais" },
-  { id: "m-garantia", label: "Garantia" },
-  { id: "m-orcamento", label: "Orçamento", isCta: true },
+  { id: "garantia", label: "Garantia" },
+  { id: "orcamento", label: "Orçamento", isCta: true },
 ];
 
 const TRACKED_SECTION_IDS = [
-  "m-sobre",
-  "m-ambientes",
-  "m-processo",
-  "m-garantia",
+  "sobre",
+  "ambientes",
+  "processo",
+  "garantia",
   "materiais",
   "avaliacoes",
   "duvidas",
-  "m-orcamento",
-  "m-contato",
+  "orcamento",
+  "contato",
 ] as const;
 
 export function MobileBottomBar() {
+  const viewportMode = useViewportMode();
   const [inScrollZone, setInScrollZone] = useState(false);
   const [scrollLocked, setScrollLocked] = useState(false);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<NavSectionId | null>(null);
   const manualTargetRef = useRef<{ id: NavSectionId; until: number } | null>(
     null
   );
 
   useEffect(() => {
+    if (viewportMode !== "mobile") return;
     let rafId = 0;
 
     const evaluatePosition = () => {
       rafId = 0;
-      const heroEl = document.getElementById("m-hero");
-      const budgetEl = document.getElementById("m-orcamento");
-      const contatoEl = document.getElementById("m-contato");
+      const heroEl = document.getElementById("hero");
+      const budgetEl = document.getElementById("orcamento");
+      const contatoEl = document.getElementById("contato");
 
       const passedHero = heroEl
         ? heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.25
@@ -89,13 +92,13 @@ export function MobileBottomBar() {
       }
 
       const mappedActive: NavSectionId | null =
-        currentId === "m-contato"
-          ? "m-orcamento"
-          : currentId === "m-processo"
-            ? "m-ambientes"
+        currentId === "contato"
+          ? "orcamento"
+          : currentId === "processo"
+            ? "ambientes"
             : currentId === "avaliacoes" ||
                 currentId === "duvidas" ||
-                currentId === "m-sobre" ||
+                currentId === "sobre" ||
                 currentId === null
               ? null
               : currentId;
@@ -129,9 +132,14 @@ export function MobileBottomBar() {
       }
       setScrollLocked(activeLocks.size > 0);
     };
+    const onCookieBanner = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      setCookieBannerOpen(Boolean(detail?.open));
+    };
 
     window.addEventListener("jlh:scroll-lock", onLock);
     window.addEventListener("jlh:scroll-unlock", onUnlock);
+    window.addEventListener("jlh:cookie-banner", onCookieBanner);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -139,8 +147,9 @@ export function MobileBottomBar() {
       window.removeEventListener("resize", scheduleCheck);
       window.removeEventListener("jlh:scroll-lock", onLock);
       window.removeEventListener("jlh:scroll-unlock", onUnlock);
+      window.removeEventListener("jlh:cookie-banner", onCookieBanner);
     };
-  }, []);
+  }, [viewportMode]);
 
   const handleNavigate = useCallback((id: NavSectionId) => {
     manualTargetRef.current = { id, until: performance.now() + 750 };
@@ -148,7 +157,9 @@ export function MobileBottomBar() {
     scrollToMobileSection(id);
   }, []);
 
-  const visible = inScrollZone && !scrollLocked;
+  if (viewportMode !== "mobile") return null;
+
+  const visible = inScrollZone && !scrollLocked && !cookieBannerOpen;
 
   return (
     <AnimatePresence>
@@ -156,14 +167,14 @@ export function MobileBottomBar() {
         <motion.nav
           key="mobile-bottom-bar"
           aria-label="Atalhos rápidos"
-          initial={{ y: 90, opacity: 0 }}
+          initial={{ y: 72, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 90, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] z-[55] pointer-events-none will-change-transform"
+          exit={{ y: 72, opacity: 0 }}
+          transition={{ duration: 0.28, ease: EASE_STATE }}
+          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] z-[45] pointer-events-none will-change-transform lg:hidden"
         >
           <div
-            className={`pointer-events-auto mx-auto max-w-[410px] rounded-[4px] dock-arch !bg-[#141210]/94 border-[#F5F2EB]/14 pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
+            className={`pointer-events-auto mx-auto max-w-[410px] rounded-[2px] dock-arch !bg-[#141210]/94 border-[#F5F2EB]/14 pl-1.5 pr-1.5 py-1 flex items-center justify-between gap-1 ${
               SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
             }`}
           >
@@ -180,7 +191,7 @@ export function MobileBottomBar() {
                       event.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`pointer-events-auto inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C5A47E] px-4 font-sans text-[0.75rem] font-medium text-[#141210] transition-[opacity,transform] duration-200 active:opacity-90 active:scale-[0.98] ${
+                    className={`pointer-events-auto inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[2px] bg-[#C5A47E] px-4 font-sans text-[0.75rem] font-medium text-[#141210] transition-[opacity,transform] duration-200 active:opacity-90 ${
                       isActive ? "ring-1 ring-[#F5F2EB]/45" : ""
                     }`}
                   >
@@ -198,7 +209,7 @@ export function MobileBottomBar() {
                     event.preventDefault();
                     handleNavigate(item.id);
                   }}
-                  className={`pointer-events-auto relative inline-flex min-h-[48px] items-center justify-center rounded-[2px] px-3 font-sans text-[0.75rem] font-medium transition-colors duration-200 active:scale-[0.98] ${
+                  className={`pointer-events-auto relative inline-flex min-h-[48px] items-center justify-center rounded-[2px] px-3 font-sans text-[0.75rem] font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-[#F5F2EB]"
                       : "text-[#F5F2EB]/72 active:text-white"
@@ -207,7 +218,7 @@ export function MobileBottomBar() {
                   {isActive && (
                     <motion.span
                       layoutId="m-bottom-active"
-                      transition={TAB_SPRING}
+                      transition={{ duration: 0.25, ease: EASE_STATE }}
                       aria-hidden="true"
                       className="absolute inset-0 rounded-[2px] bg-[#F5F2EB]/[0.08] border border-[#F5F2EB]/12"
                     />

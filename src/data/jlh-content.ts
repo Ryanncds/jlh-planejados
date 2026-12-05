@@ -10,6 +10,24 @@ export interface MediaAsset {
   orientation?: "landscape" | "portrait";
 }
 
+export type ProjectMediaSlide =
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      caption: string;
+      objectPosition?: string;
+      orientation: "landscape" | "portrait";
+    }
+  | {
+      type: "video";
+      src: string;
+      poster: string;
+      alt: string;
+      caption: string;
+      orientation: "landscape" | "portrait";
+    };
+
 export interface HeroSlide {
   id: string;
   label: string;
@@ -77,6 +95,7 @@ export interface EnvironmentItem {
   description: string;
   specs: string[];
   media: MediaAsset;
+  gallery: ProjectMediaSlide[];
 }
 
 export interface ProcessStep {
@@ -216,6 +235,12 @@ export const jlhContent = {
       objectPosition: "45% 42%",
       orientation: "landscape",
     } satisfies MediaAsset,
+    featuredVideo: {
+      src: "/videos/projetos/area-gourmet-churrasqueira-led.mp4",
+      poster: "/videos/projetos/area-gourmet-churrasqueira-led-poster.webp",
+      alt: "Panorâmica em vídeo de área gourmet sob medida com churrasqueira revestida, prateleiras flutuantes e iluminação linear executada pela JLH Planejados",
+      caption: "Área gourmet instalada — marcenaria fosca, granito escuro e iluminação linear",
+    },
     mosaicMedia: [
       {
         src: "/images/projetos/cozinha-provencal-v2.webp",
@@ -296,10 +321,10 @@ export const jlhContent = {
         category: "cozinhas",
         title: "Áreas gourmet e cozinhas com ilha",
         description:
-          "Ilhas em pedra, painéis ripados amadeirados, forros integrados e armários superiores pensados para integrar cozinha e área de convivência.",
+          "Ilhas em pedra, painéis ripados amadeirados, churrasqueira integrada e armários sob medida pensados para unir cozinha e área de convivência.",
         specs: [
-          "Integração de ripado amadeirado e bancadas em pedra",
-          "Aproveitamento de pé-direito com armários superiores",
+          "Integração de ripado amadeirado, iluminação LED e bancadas em pedra",
+          "Aproveitamento de pé-direito com armários superiores e apoio gourmet",
         ],
         media: {
           src: "/images/projetos/area-gourmet-ilha-v2.webp",
@@ -307,6 +332,328 @@ export const jlhContent = {
           objectPosition: "43% 42%",
           orientation: "landscape",
         },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/area-gourmet-ilha-v2.webp",
+            alt: "Área gourmet e cozinha planejada com ilha central em mármore, ripado em madeira e armários cinza executados pela JLH Planejados",
+            caption: "Ilha central em pedra integrada a ripado amadeirado e forro alinhado",
+            objectPosition: "43% 42%",
+            orientation: "landscape",
+          },
+          {
+            type: "video",
+            src: "/videos/projetos/area-gourmet-churrasqueira-led.mp4",
+            poster: "/videos/projetos/area-gourmet-churrasqueira-led-poster.webp",
+            alt: "Panorâmica em vídeo de área gourmet sob medida com churrasqueira revestida, prateleiras flutuantes e iluminação linear executada pela JLH Planejados",
+            caption: "Área gourmet instalada — marcenaria fosca, granito escuro e iluminação linear",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/area-gourmet-terracota-churrasqueira-01.webp",
+            alt: "Área gourmet sob medida em acabamento terracota com marcenaria integrada à churrasqueira executada pela JLH Planejados",
+            caption: "Marcenaria em tom terracota integrada ao nicho da churrasqueira",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/lavanderia-gourmet-verde-salvia-01.webp",
+            alt: "Lavanderia e apoio gourmet sob medida em acabamento verde-sálvia executado pela JLH Planejados",
+            caption: "Apoio gourmet e lavanderia com frentes em acabamento verde-sálvia",
+            objectPosition: "50% 50%",
+            orientation: "landscape",
+          },
+        ],
+      },
+      {
+        slug: "cozinha-ilha-ripada",
+        shortLabel: "Ilha Ripada",
+        category: "cozinhas",
+        title: "Cozinha com ilha ripada amadeirada",
+        description:
+          "Ilha e península em revestimento ripado amadeirado combinadas com perfis metálicos pretos, armários superiores e modulação funcional.",
+        specs: [
+          "Base da ilha e península com painel ripado amadeirado contínuo",
+          "Perfis e puxadores em acabamento preto fosco alinhados às portas",
+        ],
+        media: {
+          src: "/images/projetos/cozinha-ilha-ripada-amadeirada-01.webp",
+          alt: "Cozinha planejada com ilha ripada amadeirada executada sob medida pela JLH Planejados",
+          objectPosition: "50% 56%",
+          orientation: "portrait",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-ilha-ripada-amadeirada-01.webp",
+            alt: "Cozinha planejada com ilha ripada amadeirada executada sob medida pela JLH Planejados",
+            caption: "Ilha central com revestimento ripado amadeirado e bancada integrada",
+            objectPosition: "50% 56%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-peninsula-amadeirada-01.webp",
+            alt: "Cozinha planejada com península amadeirada executada pela JLH Planejados",
+            caption: "Península amadeirada dimensionada para circulação e refeições rápidas",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-amadeirada-perfil-preto-01.webp",
+            alt: "Cozinha amadeirada sob medida com perfis e puxadores pretos executados pela JLH Planejados",
+            caption: "Frentes amadeiradas com perfis e puxadores em acabamento preto",
+            objectPosition: "50% 50%",
+            orientation: "landscape",
+          },
+        ],
+      },
+      {
+        slug: "closet-roupeiro-led",
+        shortLabel: "Closet LED",
+        category: "dormitorios",
+        title: "Closet e roupeiro com LED perimetral",
+        description:
+          "Roupeiros piso-teto e closets abertos com iluminação LED perimetral embutida, nichos técnicos e divisões internas sob medida.",
+        specs: [
+          "Iluminação LED perimetral integrada aos nichos e prateleiras",
+          "Modulação interna com cabideiros, gaveteiros e nicho técnico",
+        ],
+        media: {
+          src: "/images/projetos/closet-roupeiro-led-perimetral-01.webp",
+          alt: "Closet e roupeiro sob medida com iluminação LED perimetral executados pela JLH Planejados",
+          objectPosition: "50% 50%",
+          orientation: "portrait",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/closet-roupeiro-led-perimetral-01.webp",
+            alt: "Closet e roupeiro sob medida com iluminação LED perimetral executados pela JLH Planejados",
+            caption: "Roupeiro sob medida com iluminação LED perimetral embutida",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/closet-v2.webp",
+            alt: "Closet piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda e nicho embutido para ar-condicionado executado pela JLH Planejados",
+            caption: "Portas piso-teto com puxadores cava verticais e nicho técnico superior",
+            objectPosition: "50% 44%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/dormitorio-closet-v2.jpg",
+            alt: "Closet aberto sob medida branco com cabideiros, prateleiras e gaveteiros em ambiente com piso amadeirado",
+            caption: "Closet aberto branco com cabideiros duplos, prateleiras e gaveteiros",
+            objectPosition: "48% 50%",
+            orientation: "portrait",
+          },
+        ],
+      },
+      {
+        slug: "cozinha-ilha-granito-fendi",
+        shortLabel: "Cozinha Fendi",
+        category: "cozinhas",
+        title: "Cozinha integrada fendi com ilha em granito",
+        description:
+          "Composição integrada em acabamento fendi e amadeirado carvalho com ilha em granito preto, torre de nichos e torre quente embutida.",
+        specs: [
+          "Ilha em granito preto com marcenaria fendi e tons amadeirados",
+          "Torre quente e torre de nichos dimensionadas para eletros embutidos",
+        ],
+        media: {
+          src: "/images/projetos/cozinha-ilha-granito-preto-fendi-01.webp",
+          alt: "Cozinha planejada em acabamento fendi com ilha em granito preto executada pela JLH Planejados",
+          objectPosition: "50% 52%",
+          orientation: "landscape",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-ilha-granito-preto-fendi-01.webp",
+            alt: "Cozinha planejada em acabamento fendi com ilha em granito preto executada pela JLH Planejados",
+            caption: "Ilha em granito preto combinada com armários inferiores e aéreos fendi",
+            objectPosition: "50% 52%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-integrada-carvalho-ilha-01.webp",
+            alt: "Cozinha integrada sob medida em acabamento carvalho com ilha central executada pela JLH Planejados",
+            caption: "Vista da integração em acabamento carvalho com ilha de preparo",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-integrada-carvalho-ilha-02.webp",
+            alt: "Detalhe da cozinha integrada em acabamento carvalho e ilha sob medida executada pela JLH Planejados",
+            caption: "Enquadramento complementar dos armários em carvalho e circulação da ilha",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-fendi-torre-nichos-01.webp",
+            alt: "Cozinha em acabamento fendi com torre vertical e nichos abertos executada pela JLH Planejados",
+            caption: "Torre lateral em acabamento fendi com nichos organizadores integrados",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-torre-quente-fendi-01.webp",
+            alt: "Cozinha sob medida com torre quente em acabamento fendi executada pela JLH Planejados",
+            caption: "Torre quente embutida em fendi com alinhamento de frentes e folgas",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+        ],
+      },
+      {
+        slug: "living-estantes-arcos",
+        shortLabel: "Living & Arcos",
+        category: "social",
+        title: "Living, estantes e arcos",
+        description:
+          "Estantes contínuas com arcos usinados, painéis ripados piso-teto, sancas e armários inferiores projetados sob medida para a área social.",
+        specs: [
+          "Usinagem sob medida em arcos, sancas e molduras superiores",
+          "Painéis ripados piso-teto com nichos amadeirados e iluminação",
+        ],
+        media: {
+          src: "/images/projetos/living-painel-v2.jpg",
+          alt: "Estante e painel sob medida com arcos usinados, sanca e armários inferiores em cinza-oliva",
+          objectPosition: "58% 50%",
+          orientation: "landscape",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/living-painel-v2.jpg",
+            alt: "Estante e painel sob medida com arcos usinados, sanca e armários inferiores em cinza-oliva",
+            caption: "Estante sob medida com arcos usinados e armários inferiores em cinza-oliva",
+            objectPosition: "58% 50%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/home-theater-ripado.webp",
+            alt: "Painel ripado do piso ao teto sob medida com iluminação integrada executado pela JLH Planejados",
+            caption: "Painel ripado do piso ao teto com iluminação indireta integrada",
+            objectPosition: "50% 46%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/detalhe-ripado-nicho-amadeirado-01.webp",
+            alt: "Detalhe de painel ripado e nicho amadeirado sob medida executado pela JLH Planejados",
+            caption: "Detalhe de encaixe entre ripado vertical e nicho amadeirado",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+        ],
+      },
+      {
+        slug: "living-painel-tv-fendi",
+        shortLabel: "Painel Fendi",
+        category: "social",
+        title: "Painel de TV fendi e freijó",
+        description:
+          "Painel de TV sob medida combinando frentes em acabamento fendi fosco com detalhes ripados e nichos em tom amadeirado freijó.",
+        specs: [
+          "Composição bicolor em fendi fosco e amadeirado freijó",
+          "Passagem oculta de cabeamento e nichos alinhados ao rack",
+        ],
+        media: {
+          src: "/images/projetos/living-painel-tv-fendi-freijo-01.webp",
+          alt: "Painel de TV sob medida em acabamento fendi e amadeirado freijó executado pela JLH Planejados",
+          objectPosition: "50% 48%",
+          orientation: "portrait",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/living-painel-tv-fendi-freijo-01.webp",
+            alt: "Painel de TV sob medida em acabamento fendi e amadeirado freijó executado pela JLH Planejados",
+            caption: "Painel de TV em acabamento fendi composto com textura amadeirada freijó",
+            objectPosition: "50% 48%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/detalhe-ripado-nicho-amadeirado-01.webp",
+            alt: "Detalhe de painel ripado e nicho amadeirado sob medida executado pela JLH Planejados",
+            caption: "Acabamento de ripado vertical e nicho amadeirado em detalhe",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+        ],
+      },
+      {
+        slug: "cozinha-gourmet-azul-petroleo",
+        shortLabel: "Azul-Petróleo",
+        category: "cozinhas",
+        title: "Cozinha em azul-petróleo com mesa integrada",
+        description:
+          "Cozinha planejada em acabamento azul-petróleo combinado com amadeirado, mesa integrada, bancada em granito, puxadores cava e torre quente.",
+        specs: [
+          "Frentes em azul-petróleo fosco com puxadores tipo cava usinados",
+          "Mesa integrada e torre quente com composição amadeirada",
+        ],
+        media: {
+          src: "/images/projetos/cozinha-azul-petroleo-mesa-integrada-01.webp",
+          alt: "Cozinha planejada em acabamento azul-petróleo com mesa integrada executada pela JLH Planejados",
+          objectPosition: "50% 48%",
+          orientation: "portrait",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-azul-petroleo-mesa-integrada-01.webp",
+            alt: "Cozinha planejada em acabamento azul-petróleo com mesa integrada executada pela JLH Planejados",
+            caption: "Cozinha em azul-petróleo com mesa acoplada para refeições diárias",
+            objectPosition: "50% 48%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-azul-petroleo-mesa-integrada-02.webp",
+            alt: "Vista complementar da cozinha em azul-petróleo com mesa integrada executada pela JLH Planejados",
+            caption: "Perspectiva da mesa integrada e modulação contínua dos armários",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-azul-petroleo-granito-01.webp",
+            alt: "Cozinha em azul-petróleo com bancada em granito executada sob medida pela JLH Planejados",
+            caption: "Bancada em granito apoiada sobre gabinetes em azul-petróleo",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/detalhe-gabinete-azul-petroleo-cava-01.webp",
+            alt: "Detalhe de gabinete inferior em azul-petróleo com puxador cava executado pela JLH Planejados",
+            caption: "Detalhe do puxador cava e alinhamento das frentes em azul-petróleo",
+            objectPosition: "50% 50%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/detalhe-torre-quente-azul-amadeirado-01.webp",
+            alt: "Detalhe de torre quente em azul-petróleo e amadeirado executada pela JLH Planejados",
+            caption: "Torre quente combinando acabamento azul-petróleo e módulos amadeirados",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+        ],
       },
       {
         slug: "cozinha-contemporanea",
@@ -314,161 +661,87 @@ export const jlhContent = {
         category: "cozinhas",
         title: "Cozinha contemporânea com LED",
         description:
-          "Armários superiores claros com iluminação LED quente embutida, torre para refrigerador, forno embutido e gavetões foscos com puxador cava contínuo.",
+          "Armários claros com LED quente embutido, composições em L em acabamento grafite, torre quente para eletrodomésticos e gavetões com puxador cava.",
         specs: [
-          "Iluminação LED indireta integrada sob os aéreos",
-          "Gavetões reforçados com perfil cava e encaixe sob medida dos eletros",
+          "Iluminação LED indireta integrada sob os armários aéreos",
+          "Modulação em L com torre quente, nicho de refrigerador e perfil cava",
         ],
         media: {
           src: "/images/projetos/cozinhatop-v2.webp",
           alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões grafite com puxador cava executados pela JLH Planejados",
-          objectPosition: "52% 50%",
+          objectPosition: "52% 48%",
           orientation: "portrait",
         },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/cozinhatop-v2.webp",
+            alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões grafite com puxador cava executados pela JLH Planejados",
+            caption: "Armários superiores com LED embutido e gavetões grafite com puxador cava",
+            objectPosition: "52% 48%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-grafite-v2.webp",
+            alt: "Cozinha planejada em L com armários cinza, puxadores cava escuros, torre quente e nicho para refrigerador",
+            caption: "Cozinha em L grafite com torre quente e nicho de refrigerador",
+            objectPosition: "64% 48%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-v2.webp",
+            alt: "Cozinha bicolor planejada em L com moldura grafite, nicho para refrigerador e forno embutido executada pela JLH Planejados",
+            caption: "Composição bicolor em L com moldura grafite e forno embutido",
+            objectPosition: "50% 50%",
+            orientation: "landscape",
+          },
+        ],
       },
       {
         slug: "dormitorio-grafite",
-        shortLabel: "Dormitório Grafite",
+        shortLabel: "Dormitório",
         category: "dormitorios",
-        title: "Dormitório completo em grafite",
+        title: "Dormitórios planejados e estantes",
         description:
-          "Roupeiro do piso ao teto com portas de correr, nichos laterais, aéreos superiores, cama e criado integrados no mesmo acabamento fosco.",
+          "Roupeiros piso-teto em grafite fosco, bancos sob janela com estante iluminada por LED, cabeceiras planejadas e criados integrados.",
         specs: [
-          "Portas de correr alinhadas com sistema de amortecimento",
-          "Armários aéreos, nichos abertos e gaveteiro sob medida",
+          "Roupeiros com portas de correr e bancos sob medida com estante LED",
+          "Cabeceiras iluminadas e nichos suspensos no mesmo padrão do quarto",
         ],
         media: {
           src: "/images/projetos/foto9-v2.webp",
           alt: "Dormitório completo sob medida em MDF grafite fosco com roupeiro de portas de correr, armários aéreos e cama integrada executados pela JLH Planejados",
-          objectPosition: "52% 56%",
+          objectPosition: "52% 54%",
           orientation: "portrait",
         },
-      },
-      {
-        slug: "cozinhas-planejadas",
-        shortLabel: "Cozinha em L",
-        category: "cozinhas",
-        title: "Cozinhas planejadas em L",
-        description:
-          "Torres quentes para micro-ondas e forno embutido, puxadores tipo cava escuros e modulação desenhada para o uso diário.",
-        specs: [
-          "Torre quente dimensionada para eletrodomésticos embutidos",
-          "Gaveteiros e frentes com perfil cava contínuo",
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/foto9-v2.webp",
+            alt: "Dormitório completo sob medida em MDF grafite fosco com roupeiro de portas de correr, armários aéreos e cama integrada executados pela JLH Planejados",
+            caption: "Dormitório completo em grafite fosco com roupeiro e aéreos integrados",
+            objectPosition: "52% 54%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/dormitorio-banco-janela-estante-led-01.webp",
+            alt: "Dormitório sob medida com banco sob janela e estante com iluminação LED executados pela JLH Planejados",
+            caption: "Banco sob janela integrado à estante lateral com LED embutido",
+            objectPosition: "50% 50%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/foto10-v2.webp",
+            alt: "Cabeceira planejada com iluminação LED embutida, prateleira geométrica suspensa e criado-mudo bicolor executados pela JLH Planejados",
+            caption: "Cabeceira amadeirada com LED quente, prateleira suspensa e criado bicolor",
+            objectPosition: "50% 48%",
+            orientation: "portrait",
+          },
         ],
-        media: {
-          src: "/images/projetos/cozinha-grafite-v2.webp",
-          alt: "Cozinha planejada em L com armários cinza, puxadores cava escuros, torre quente e nicho para refrigerador",
-          objectPosition: "64% 48%",
-          orientation: "landscape",
-        },
-      },
-      {
-        slug: "living-estantes-arcos",
-        shortLabel: "Living",
-        category: "social",
-        title: "Living, estantes e arcos",
-        description:
-          "Estantes contínuas, arcos usinados, sancas integradas e armários inferiores projetados sob medida para a área social.",
-        specs: [
-          "Usinagem sob medida em arcos e molduras superiores",
-          "Continuidade visual entre salas e acessos",
-        ],
-        media: {
-          src: "/images/projetos/living-painel-v2.jpg",
-          alt: "Estante e painel sob medida com arcos usinados, sanca e armários inferiores em cinza-oliva",
-          objectPosition: "64% 50%",
-          orientation: "landscape",
-        },
-      },
-      {
-        slug: "banheiro-provencal",
-        shortLabel: "Banheiro Provençal",
-        category: "banheiros",
-        title: "Banheiros e gabinetes provençais",
-        description:
-          "Gabinetes sob medida com portas almofadadas, gavetões estruturados e ferragens resistentes à umidade para banheiros e lavabos.",
-        specs: [
-          "Frentes usinadas em perfil provençal com puxadores escuros",
-          "Modulação adaptada aos pontos hidráulicos existentes",
-        ],
-        media: {
-          src: "/images/projetos/foto12-v2.webp",
-          alt: "Gabinete provençal branco sob medida com portas almofadadas, três gavetas e puxadores pretos executado pela JLH Planejados",
-          objectPosition: "62% 52%",
-          orientation: "landscape",
-        },
-      },
-      {
-        slug: "cozinha-bicolor-l",
-        shortLabel: "Cozinha Bicolor",
-        category: "cozinhas",
-        title: "Cozinha bicolor em L",
-        description:
-          "Composição em L com moldura grafite, portas claras, nicho sob medida para geladeira e forno embutido sob bancada escura.",
-        specs: [
-          "Aproveitamento de canto em L com torre de refrigerador",
-          "Frentes bicolores com gaveteiro e forno embutido",
-        ],
-        media: {
-          src: "/images/projetos/cozinha-v2.webp",
-          alt: "Cozinha bicolor planejada em L com moldura grafite, nicho para refrigerador e forno embutido executada pela JLH Planejados",
-          objectPosition: "50% 50%",
-          orientation: "landscape",
-        },
-      },
-      {
-        slug: "roupeiro-nicho-ar",
-        shortLabel: "Closet Nicho",
-        category: "dormitorios",
-        title: "Closet com nicho técnico integrado",
-        description:
-          "Roupeiro piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda de apoio e nicho recortado sob medida para ar-condicionado.",
-        specs: [
-          "Portas do piso ao teto com puxadores cava usinados",
-          "Nicho superior integrado para ar-condicionado sem interferir na estética",
-        ],
-        media: {
-          src: "/images/projetos/closet-v2.webp",
-          alt: "Closet piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda e nicho embutido para ar-condicionado executado pela JLH Planejados",
-          objectPosition: "50% 44%",
-          orientation: "portrait",
-        },
-      },
-      {
-        slug: "dormitorios-closets",
-        shortLabel: "Closet",
-        category: "dormitorios",
-        title: "Dormitórios e closets",
-        description:
-          "Roupeiros, cabeceiras, sapateiras e módulos internos desenhados de acordo com o dia a dia e as medidas do quarto.",
-        specs: [
-          "Divisão interna dimensionada por categoria de uso",
-          "Sistemas de abrir, correr ou closet aberto",
-        ],
-        media: {
-          src: "/images/projetos/dormitorio-closet-v2.jpg",
-          alt: "Closet aberto sob medida branco com cabideiros, prateleiras e gaveteiros em ambiente com piso amadeirado",
-          objectPosition: "48% 50%",
-          orientation: "portrait",
-        },
-      },
-      {
-        slug: "dormitorio-cabeceira-led",
-        shortLabel: "Cabeceira LED",
-        category: "dormitorios",
-        title: "Cabeceira iluminada e nichos",
-        description:
-          "Cabeceira em amadeirado claro com fita de LED quente embutida, nicho geométrico suspenso e criado-mudo com rodízios.",
-        specs: [
-          "Iluminação LED indireta integrada à marcenaria da cabeceira",
-          "Prateleira suspensa e gaveteiro auxiliar sob medida",
-        ],
-        media: {
-          src: "/images/projetos/foto10-v2.webp",
-          alt: "Cabeceira planejada com iluminação LED embutida, prateleira geométrica suspensa e criado-mudo bicolor executados pela JLH Planejados",
-          objectPosition: "50% 48%",
-          orientation: "portrait",
-        },
       },
       {
         slug: "quarto-infantil-mezanino",
@@ -476,17 +749,71 @@ export const jlhContent = {
         category: "dormitorios",
         title: "Mezanino e dormitório infantil",
         description:
-          "Estruturas sob medida em madeira natural e laca com escada funcional, guarda-corpo com rede e área lúdica integrada.",
+          "Estruturas sob medida em madeira natural e grafite com escada funcional, guarda-corpo com rede, bancada de estudos e área lúdica integrada.",
         specs: [
           "Escada estruturada e mezanino dimensionado ao pé-direito",
-          "Acabamento seguro com guarda-corpo e nichos inferiores",
+          "Painel de TV, bancada de estudos e gaveteiros com rodízios",
         ],
         media: {
           src: "/images/projetos/quarto-infantil-mezanino-v2.webp",
           alt: "Mezanino infantil sob medida em madeira e grafite com escada, rede de proteção e escorregador executados pela JLH Planejados",
-          objectPosition: "42% 38%",
+          objectPosition: "45% 42%",
           orientation: "portrait",
         },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/quarto-infantil-mezanino-v2.webp",
+            alt: "Mezanino infantil sob medida em madeira e grafite com escada, rede de proteção e escorregador executados pela JLH Planejados",
+            caption: "Mezanino infantil em madeira natural e grafite com escada e guarda-corpo",
+            objectPosition: "45% 42%",
+            orientation: "portrait",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/quarto3-v2.webp",
+            alt: "Estudo 3D executivo de dormitório sob medida com painel de TV, gaveteiros com rodízios, prateleiras iluminadas, bancada de estudos e roupeiro",
+            caption: "Projeto executivo 3D com bancada de estudos, painel de TV e roupeiro",
+            objectPosition: "50% 50%",
+            orientation: "landscape",
+          },
+        ],
+      },
+      {
+        slug: "banheiro-provencal",
+        shortLabel: "Provençal",
+        category: "banheiros",
+        title: "Banheiros e marcenaria provençal",
+        description:
+          "Gabinetes de banheiro e cristaleiras em estilo provençal com portas almofadadas, frentes usinadas e ferragens adequadas ao uso diário.",
+        specs: [
+          "Frentes usinadas em perfil provençal com puxadores escuros",
+          "Modulação adaptada aos pontos hidráulicos e vãos existentes",
+        ],
+        media: {
+          src: "/images/projetos/foto12-v2.webp",
+          alt: "Gabinete provençal branco sob medida com portas almofadadas, três gavetas e puxadores pretos executado pela JLH Planejados",
+          objectPosition: "60% 52%",
+          orientation: "landscape",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/foto12-v2.webp",
+            alt: "Gabinete provençal branco sob medida com portas almofadadas, três gavetas e puxadores pretos executado pela JLH Planejados",
+            caption: "Gabinete provençal branco com portas almofadadas e três gavetas",
+            objectPosition: "60% 52%",
+            orientation: "landscape",
+          },
+          {
+            type: "image",
+            src: "/images/projetos/cozinha-provencal-v2.webp",
+            alt: "Armários planejados provençais com cristaleiras e acabamento sob medida executados pela JLH Planejados",
+            caption: "Cristaleiras e armários em estilo provençal executados sob medida",
+            objectPosition: "45% 42%",
+            orientation: "landscape",
+          },
+        ],
       },
       {
         slug: "comercial-quiosques",
@@ -505,6 +832,16 @@ export const jlhContent = {
           objectPosition: "48% 52%",
           orientation: "landscape",
         },
+        gallery: [
+          {
+            type: "image",
+            src: "/images/projetos/quiosque-comercial.webp",
+            alt: "Quiosque comercial em aeroporto com marcenaria amadeirada, balcão iluminado e mesas executadas pela JLH Planejados",
+            caption: "Quiosque comercial em padrão amadeirado com balcão de atendimento iluminado",
+            objectPosition: "48% 52%",
+            orientation: "landscape",
+          },
+        ],
       },
     ] satisfies EnvironmentItem[],
   },
