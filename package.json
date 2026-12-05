@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:agentic": "node scripts/verify-agentic.mjs"
+    "test:agentic": "node scripts/verify-agentic.mjs",
+    "seo:boost": "node scripts/seo-boost.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
