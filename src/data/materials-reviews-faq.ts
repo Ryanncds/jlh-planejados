@@ -28,7 +28,10 @@ export interface CuratedPalette {
 export interface BrandShowcaseItem {
   name: string;
   category: string;
-  wordmarkClass: string;
+  logoSrc: string;
+  logoWidth: number;
+  logoHeight: number;
+  scaleClass?: string;
 }
 
 export interface HardwareSystem {
@@ -266,53 +269,83 @@ export const HARDWARE_SYSTEMS: HardwareSystem[] = [
 export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
   {
     name: "Madeiranit",
-    category: "Distribuição especializada",
-    wordmarkClass: "tracking-[-0.03em] font-semibold",
+    category: "Distribuidor de insumos",
+    logoSrc: "/images/marcas/madeiranit.svg",
+    logoWidth: 259,
+    logoHeight: 40,
+    scaleClass: "max-h-[22px]",
   },
   {
     name: "Duratex",
     category: "Chapas MDF",
-    wordmarkClass: "tracking-[-0.02em] font-semibold",
+    logoSrc: "/images/marcas/duratex.svg",
+    logoWidth: 120,
+    logoHeight: 24,
+    scaleClass: "max-h-[20px]",
   },
   {
     name: "Guararapes",
     category: "Painéis MDF",
-    wordmarkClass: "tracking-[0.03em] font-medium",
+    logoSrc: "/images/marcas/guararapes.png",
+    logoWidth: 181,
+    logoHeight: 50,
+    scaleClass: "max-h-[26px]",
   },
   {
-    name: "ARAUCO",
-    category: "Madeirados",
-    wordmarkClass: "tracking-[0.14em] text-[0.95rem] font-semibold",
+    name: "Arauco",
+    category: "Painéis & madeirados",
+    logoSrc: "/images/marcas/arauco.png",
+    logoWidth: 479,
+    logoHeight: 78,
+    scaleClass: "max-h-[19px]",
   },
   {
-    name: "BERNECK",
+    name: "Berneck",
     category: "Painéis & MDF",
-    wordmarkClass: "tracking-[0.1em] text-[0.95rem] font-semibold",
+    logoSrc: "/images/marcas/berneck.png",
+    logoWidth: 177,
+    logoHeight: 32,
+    scaleClass: "max-h-[22px]",
   },
   {
-    name: "blum",
+    name: "Blum",
     category: "Ferragens de precisão",
-    wordmarkClass: "tracking-[-0.04em] text-[1.2rem] font-bold lowercase",
+    logoSrc: "/images/marcas/blum.svg",
+    logoWidth: 100,
+    logoHeight: 50,
+    scaleClass: "max-h-[28px]",
   },
   {
-    name: "HÄFELE",
+    name: "Häfele",
     category: "Amortecimento",
-    wordmarkClass: "tracking-[0.16em] text-[0.95rem] font-semibold",
+    logoSrc: "/images/marcas/hafele.svg",
+    logoWidth: 893,
+    logoHeight: 153,
+    scaleClass: "max-h-[18px]",
   },
   {
     name: "FGVTN",
     category: "Corrediças & dobradiças",
-    wordmarkClass: "tracking-[0.12em] text-[0.98rem] font-bold",
+    logoSrc: "/images/marcas/fgvtn.png",
+    logoWidth: 117,
+    logoHeight: 71,
+    scaleClass: "max-h-[26px]",
   },
   {
     name: "Rometal",
     category: "Portas deslizantes",
-    wordmarkClass: "tracking-[-0.015em] font-semibold",
+    logoSrc: "/images/marcas/rometal.svg",
+    logoWidth: 136,
+    logoHeight: 32,
+    scaleClass: "max-h-[22px]",
   },
   {
     name: "Hettich",
     category: "Articulação & trilhos",
-    wordmarkClass: "tracking-[-0.02em] font-semibold",
+    logoSrc: "/images/marcas/hettich.svg",
+    logoWidth: 145,
+    logoHeight: 91,
+    scaleClass: "max-h-[28px]",
   },
 ];
 
@@ -321,7 +354,7 @@ export const PROVENANCE_BRANDS = {
   hardware: ["Blum", "Häfele", "FGVTN", "Rometal", "Hettich"],
   distributor: "Madeiranit",
   legalNotice:
-    "Utilizamos chapas de MDF 15mm e 18mm, fitas de borda e ferragens originais adquiridas via distribuição especializada (como Madeiranit). Os nomes de fabricantes citados têm caráter informativo sobre a procedência dos insumos empregados (LPI, art. 132).",
+    "Utilizamos chapas de MDF 15mm e 18mm, fitas de borda e ferragens originais em nossos projetos. As marcas e logotipos acima pertencem a seus respectivos titulares e são exibidos em caráter estritamente informativo sobre a procedência dos insumos aplicados (LPI, art. 132).",
 } as const;
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
@@ -364,7 +397,7 @@ export const HOME_FAQS: FaqItem[] = [
     id: "materiais-ferragens",
     question: "Quais marcas de MDF e ferragens são utilizadas nos móveis?",
     answer:
-      "Trabalhamos com chapas de MDF 15mm e 18mm, fitas de borda em ABS/PVC e ferragens com amortecimento de fabricantes reconhecidos — como Duratex, Guararapes, Arauco, Berneck, Eucatex, Rehau, Blum, Häfele, FGVTN, Rometal e Hettich — adquiridos via distribuição especializada como a Madeiranit.",
+      "Trabalhamos com chapas de MDF 15mm e 18mm, fitas de borda em ABS/PVC e ferragens com amortecimento de fabricantes reconhecidos — Duratex, Guararapes, Arauco, Berneck, Eucatex, Rehau, Blum, Häfele, FGVTN, Rometal e Hettich — adquiridos junto a distribuidores especializados.",
   },
   {
     id: "garantia-pos-venda",

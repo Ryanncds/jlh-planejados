@@ -205,33 +205,56 @@ export function MaterialsStudioSection() {
                 Referência visual de acabamento · {stagePhotoLabel}
               </p>
 
-              {/* Duas Placas Táteis Lado a Lado Sem Corte de Texto */}
+              {/* Duas Placas Táteis Clicáveis Lado a Lado Sem Corte de Texto */}
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-                {[
-                  { role: "Principal", swatch: primarySwatch },
-                  { role: "Contraste", swatch: contrastSwatch },
-                ].map((entry) => (
-                  <div
-                    key={entry.role}
-                    className="overflow-hidden rounded-[6px] border border-[#1C1916]/14 bg-[#FAF8F4]"
-                  >
-                    <SwatchFinishBar
-                      swatch={entry.swatch}
-                      className="h-11 sm:h-14 w-full border-b"
-                    />
-                    <div className="p-3 sm:p-3.5 flex flex-col gap-0.5">
-                      <span className="font-sans text-[0.72rem] font-medium text-[#7D5E3A]">
-                        {entry.role}
-                      </span>
-                      <span className="font-display text-[0.95rem] sm:text-[1.05rem] font-semibold tracking-[-0.02em] text-ink leading-tight">
-                        {entry.swatch.name}
-                      </span>
-                      <span className="font-sans text-[0.75rem] text-muted leading-snug">
-                        {entry.swatch.brands}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                {(
+                  [
+                    {
+                      slot: "primary" as const,
+                      role: "Principal",
+                      swatch: primarySwatch,
+                    },
+                    {
+                      slot: "contrast" as const,
+                      role: "Contraste",
+                      swatch: contrastSwatch,
+                    },
+                  ] as const
+                ).map((entry) => {
+                  const isSlotActive = isCustomizing && customSlot === entry.slot;
+                  return (
+                    <button
+                      key={entry.role}
+                      type="button"
+                      onClick={() => {
+                        setIsCustomizing(true);
+                        setCustomSlot(entry.slot);
+                        setActivePaletteId("");
+                      }}
+                      className={`overflow-hidden rounded-[6px] border text-left transition-colors duration-150 cursor-pointer ${
+                        isSlotActive
+                          ? "border-[#1C1916] bg-[#FFFFFF] shadow-[0_0_0_1px_#1C1916]"
+                          : "border-[#1C1916]/14 bg-[#FAF8F4] hover:border-[#1C1916]/35"
+                      }`}
+                    >
+                      <SwatchFinishBar
+                        swatch={entry.swatch}
+                        className="h-11 sm:h-14 w-full border-b"
+                      />
+                      <div className="p-3 sm:p-3.5 flex flex-col gap-0.5">
+                        <span className="font-sans text-[0.72rem] font-medium text-[#7D5E3A]">
+                          {entry.role}
+                        </span>
+                        <span className="font-display text-[0.95rem] sm:text-[1.05rem] font-semibold tracking-[-0.02em] text-ink leading-tight">
+                          {entry.swatch.name}
+                        </span>
+                        <span className="font-sans text-[0.75rem] text-muted leading-snug">
+                          {entry.swatch.brands}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -279,7 +302,7 @@ export function MaterialsStudioSection() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => handleSelectPalette(palette.id)}
-                        className={`shrink-0 snap-start w-[210px] lg:w-full min-h-[52px] rounded-[6px] border px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
+                        className={`shrink-0 snap-start min-w-[232px] w-auto lg:w-full min-h-[52px] rounded-[6px] border px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer ${
                           isSelected
                             ? "border-[#1C1916] bg-[#FFFFFF] shadow-[0_0_0_1px_#1C1916]"
                             : "border-[#1C1916]/14 bg-[#FAF8F4] hover:border-[#1C1916]/35"
@@ -299,7 +322,7 @@ export function MaterialsStudioSection() {
                               style={{ backgroundColor: cSwatch?.baseHex }}
                             />
                           </span>
-                          <span className="truncate font-sans text-[0.875rem] font-medium text-ink">
+                          <span className="whitespace-nowrap font-sans text-[0.875rem] font-medium text-ink">
                             {palette.name}
                           </span>
                         </span>
@@ -509,15 +532,14 @@ export function MaterialsStudioSection() {
           </div>
         )}
 
-        {/* Vitrine Tipográfica Editorial de Marcas Fornecedoras (LPI Art. 132) */}
+        {/* Vitrine de Logos Reais das Marcas Utilizadas (LPI Art. 132) */}
         <div className="border-t border-[#1C1916]/12 pt-8 flex flex-col gap-5">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <h3 className="font-display text-[1.08rem] sm:text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">
               Marcas presentes nos nossos móveis
             </h3>
             <span className="font-sans text-[0.8125rem] text-muted">
-              Chapas, fitas e ferragens via distribuição especializada (como{" "}
-              {PROVENANCE_BRANDS.distributor}).
+              Chapas de MDF, fitas de borda e ferragens de marcas reconhecidas.
             </span>
           </div>
 
@@ -525,14 +547,19 @@ export function MaterialsStudioSection() {
             {BRAND_SHOWCASE_ITEMS.map((brand) => (
               <div
                 key={brand.name}
-                className="rounded-[6px] border border-[#1C1916]/12 bg-[#FAF8F4] px-3.5 py-3 flex flex-col justify-between gap-1"
+                className="group rounded-[6px] border border-[#1C1916]/12 bg-[#FAF8F4] px-4 py-3.5 flex flex-col justify-between gap-2.5 transition-colors duration-200 hover:border-[#1C1916]/28 hover:bg-[#FFFFFF]"
               >
-                <span
-                  translate="no"
-                  className={`font-display text-[1.05rem] text-ink leading-tight ${brand.wordmarkClass}`}
-                >
-                  {brand.name}
-                </span>
+                <div className="h-9 flex items-center">
+                  <Image
+                    src={brand.logoSrc}
+                    alt={brand.name}
+                    width={brand.logoWidth}
+                    height={brand.logoHeight}
+                    unoptimized
+                    loading="lazy"
+                    className={`w-auto max-w-[132px] object-contain object-left grayscale contrast-110 opacity-80 transition-all duration-200 group-hover:grayscale-0 group-hover:opacity-100 ${brand.scaleClass ?? "max-h-6"}`}
+                  />
+                </div>
                 <span className="font-sans text-[0.72rem] text-muted">
                   {brand.category}
                 </span>

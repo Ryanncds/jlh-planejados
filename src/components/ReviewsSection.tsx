@@ -18,18 +18,94 @@ import {
 import { jlhContent } from "@/data/jlh-content";
 import { GOOGLE_REVIEWS } from "@/data/materials-reviews-faq";
 import { trackEvent } from "@/lib/analytics";
-import { EASE_EXPO, SPRING_LAYOUT } from "@/lib/motion";
+import { EASE_EXPO } from "@/lib/motion";
+import type { GoogleReviewItem } from "@/data/materials-reviews-faq";
 
 const TOTAL = GOOGLE_REVIEWS.length;
+const LONGEST_REVIEW = GOOGLE_REVIEWS.reduce(
+  (longest, current) =>
+    current.text.length > longest.text.length ? current : longest,
+  GOOGLE_REVIEWS[0]
+);
+
+const CARD_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir * 36, scale: 0.985 }),
+  center: { opacity: 1, x: 0, scale: 1 },
+  exit: (dir: number) => ({ opacity: 0, x: dir * -44, scale: 0.975 }),
+};
+
+const REDUCED_CARD_VARIANTS = {
+  enter: () => ({ opacity: 0 }),
+  center: { opacity: 1 },
+  exit: () => ({ opacity: 0 }),
+};
+
+function DraggableReviewCard({
+  review,
+  direction,
+  reducedMotion,
+  onDragEnd,
+}: {
+  review: GoogleReviewItem;
+  direction: 1 | -1;
+  reducedMotion: boolean;
+  onDragEnd: (
+    event: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => void;
+}) {
+  const dragX = useMotionValue(0);
+  const dragRotate = useTransform(dragX, [-160, 0, 160], [-4, 0, 4]);
+
+  return (
+    <motion.article
+      custom={direction}
+      variants={reducedMotion ? REDUCED_CARD_VARIANTS : CARD_VARIANTS}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={
+        reducedMotion ? { duration: 0.15 } : { duration: 0.34, ease: EASE_EXPO }
+      }
+      style={
+        reducedMotion
+          ? undefined
+          : { x: dragX, rotate: dragRotate, touchAction: "pan-y" }
+      }
+      drag={reducedMotion ? false : "x"}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.42}
+      dragSnapToOrigin
+      onDragEnd={onDragEnd}
+      whileDrag={reducedMotion ? undefined : { cursor: "grabbing" }}
+      className="absolute inset-0 will-change-transform rounded-[8px] border border-[#C5A47E]/25 bg-[#1B1815] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_22px_50px_-18px_rgba(0,0,0,0.65)] cursor-grab select-none"
+    >
+      <div className="flex flex-col gap-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <FiveStarsIcon className="h-3.5 w-[82px] text-[#C5A47E]" />
+          <span className="font-sans text-[0.78rem] text-[#F5F2EB]/58">
+            {review.dateLabel}
+          </span>
+        </div>
+
+        <blockquote className="font-sans text-[0.98rem] sm:text-[1.06rem] leading-[1.64] text-[#F5F2EB]/90">
+          “{review.text}”
+        </blockquote>
+      </div>
+
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F5F2EB]/10 pt-3.5 font-sans text-[0.84rem]">
+        <span className="font-semibold text-[#F5F2EB]">{review.author}</span>
+        <span className="text-[#C5A47E]">Avaliação verificada no Google</span>
+      </footer>
+    </motion.article>
+  );
+}
 
 export function ReviewsSection() {
   const { googleRating } = jlhContent.contact;
   const reducedMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-
-  const dragX = useMotionValue(0);
-  const dragRotate = useTransform(dragX, [-160, 0, 160], [-5, 0, 5]);
 
   const goNext = useCallback(() => {
     setDirection(1);
@@ -59,8 +135,6 @@ export function ReviewsSection() {
   };
 
   const activeReview = GOOGLE_REVIEWS[activeIndex];
-  const peekReview1 = GOOGLE_REVIEWS[(activeIndex + 1) % TOTAL];
-  const peekReview2 = GOOGLE_REVIEWS[(activeIndex + 2) % TOTAL];
 
   return (
     <section
@@ -110,82 +184,55 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {/* Coluna Direita: Baralho Interativo Arrastável com 4 Relatos Reais */}
+        {/* Coluna Direita: Baralho Interativo Arrastável com Altura Travada (Zero Layout Shift) */}
         <div className="col-span-12 lg:col-span-7 flex flex-col gap-4">
-          <div className="relative min-h-[300px] sm:min-h-[268px] pt-2 pb-6">
+          <div className="relative grid pt-2 pb-6 isolate">
             {/* Cartão de Fundo 2 */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-4 top-2 bottom-6 translate-y-4 scale-[0.93] rounded-[8px] border border-[#F5F2EB]/10 bg-[#181512] opacity-35"
-            >
-              <span className="sr-only">{peekReview2.text}</span>
-            </div>
+            />
 
             {/* Cartão de Fundo 1 */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-2 top-2 bottom-6 translate-y-2 scale-[0.965] rounded-[8px] border border-[#C5A47E]/16 bg-[#1A1714] opacity-60"
+            />
+
+            {/* Sizer Invisível Dimensionado pelo Maior Relato Real */}
+            <article
+              aria-hidden="true"
+              className="col-start-1 row-start-1 invisible pointer-events-none select-none min-h-[264px] sm:min-h-[244px] rounded-[8px] border border-transparent p-6 sm:p-8 flex flex-col justify-between gap-6"
             >
-              <span className="sr-only">{peekReview1.text}</span>
-            </div>
-
-            {/* Cartão Principal Interativo */}
-            <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-              <motion.article
-                key={activeReview.author}
-                custom={direction}
-                style={
-                  reducedMotion
-                    ? undefined
-                    : { x: dragX, rotate: dragRotate, touchAction: "pan-y" }
-                }
-                drag={reducedMotion ? false : "x"}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.42}
-                dragSnapToOrigin
-                onDragEnd={handleDragEnd}
-                initial={
-                  reducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: direction * 48, scale: 0.97 }
-                }
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={
-                  reducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: direction * -64, scale: 0.95 }
-                }
-                transition={
-                  reducedMotion
-                    ? { duration: 0.15 }
-                    : { duration: 0.36, ease: EASE_EXPO }
-                }
-                whileDrag={reducedMotion ? undefined : { cursor: "grabbing" }}
-                className="relative z-10 min-h-[264px] sm:min-h-[244px] rounded-[8px] border border-[#C5A47E]/25 bg-[#1B1815] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_22px_50px_-18px_rgba(0,0,0,0.65)] cursor-grab select-none"
-              >
-                <div className="flex flex-col gap-3.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <FiveStarsIcon className="h-3.5 w-[82px] text-[#C5A47E]" />
-                    <span className="font-sans text-[0.78rem] text-[#F5F2EB]/58">
-                      {activeReview.dateLabel}
-                    </span>
-                  </div>
-
-                  <blockquote className="font-sans text-[0.98rem] sm:text-[1.06rem] leading-[1.64] text-[#F5F2EB]/90">
-                    “{activeReview.text}”
-                  </blockquote>
+              <div className="flex flex-col gap-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <FiveStarsIcon className="h-3.5 w-[82px] text-[#C5A47E]" />
+                  <span className="font-sans text-[0.78rem]">
+                    {LONGEST_REVIEW.dateLabel}
+                  </span>
                 </div>
+                <blockquote className="font-sans text-[0.98rem] sm:text-[1.06rem] leading-[1.64]">
+                  “{LONGEST_REVIEW.text}”
+                </blockquote>
+              </div>
+              <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-transparent pt-3.5 font-sans text-[0.84rem]">
+                <span className="font-semibold">{LONGEST_REVIEW.author}</span>
+                <span>Avaliação verificada no Google</span>
+              </footer>
+            </article>
 
-                <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F5F2EB]/10 pt-3.5 font-sans text-[0.84rem]">
-                  <span className="font-semibold text-[#F5F2EB]">
-                    {activeReview.author}
-                  </span>
-                  <span className="text-[#C5A47E]">
-                    Avaliação verificada no Google
-                  </span>
-                </footer>
-              </motion.article>
-            </AnimatePresence>
+            {/* Palco Principal Isolado */}
+            <div className="col-start-1 row-start-1 relative z-10 overflow-visible">
+              <AnimatePresence mode="sync" initial={false} custom={direction}>
+                <DraggableReviewCard
+                  key={activeReview.author}
+                  review={activeReview}
+                  direction={direction}
+                  reducedMotion={reducedMotion}
+                  onDragEnd={handleDragEnd}
+                />
+              </AnimatePresence>
+            </div>
           </div>
 
           {/* Barra de Controle Tátil e Acessível */}
@@ -225,17 +272,15 @@ export function ReviewsSection() {
                       aria-selected={isActive}
                       aria-label={`Avaliação ${idx + 1}: ${review.author}`}
                       onClick={() => handleSelectIndex(idx)}
-                      className="relative h-8 px-1 flex items-center cursor-pointer"
+                      className="group relative h-8 px-1 flex items-center cursor-pointer"
                     >
-                      <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-[#F5F2EB]/16">
-                        {isActive && (
-                          <motion.span
-                            layoutId="review-progress-dot"
-                            transition={SPRING_LAYOUT}
-                            className="absolute inset-0 rounded-full bg-[#C5A47E]"
-                          />
-                        )}
-                      </span>
+                      <span
+                        className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
+                          isActive
+                            ? "w-7 bg-[#C5A47E]"
+                            : "w-3 bg-[#F5F2EB]/22 group-hover:bg-[#F5F2EB]/40"
+                        }`}
+                      />
                     </button>
                   );
                 })}
