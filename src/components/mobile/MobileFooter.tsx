@@ -190,7 +190,7 @@ export function MobileFooter() {
                 {brand.shortName}
               </span>
               <span className="mt-1.5 font-sans text-[0.76rem] leading-snug text-[#C5A47E]/90">
-                Marcenaria sob medida · Fabricação própria
+                Marcenaria JLH · Fabricação própria
               </span>
             </div>
           </div>
@@ -223,7 +223,7 @@ export function MobileFooter() {
             © 2026 {brand.name}. Todos os direitos reservados.
           </p>
           <p className="font-sans text-[11px] text-[#F5F2EB]/45">
-            Campo Limpo Paulista · {brand.region}.
+            {brand.region}.
           </p>
           <nav
             aria-label="Links legais"
