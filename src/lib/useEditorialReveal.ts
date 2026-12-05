@@ -7,9 +7,8 @@ const useIsoLayoutEffect =
 
 /**
  * Coreografia Soft-Close JLH para títulos, subtítulos e filetes:
- * - [data-mask-line]: sobe suavemente (24px -> 0) com power3.out dentro de [data-mask-wrap]
- *   ancorado no wrapper não deslocado, garantindo estado final 100% visível.
- * - [data-rule]: filete 1px que se desenha da esquerda para a direita.
+ * - Ativa GSAP/ScrollTrigger apenas em desktop (>= 1024px) e quando prefers-reduced-motion é false.
+ * - Em mobile/touch (< 1024px), todos os textos permanecem 100% visíveis imediatamente (zero atraso/falha em scroll rápido).
  */
 export function useEditorialReveal(
   scope: RefObject<HTMLElement | null>,
@@ -20,11 +19,15 @@ export function useEditorialReveal(
     const root = scope.current;
     if (!root) return;
 
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let disposed = false;
     let setupRunId = 0;
     let teardownReveal: (() => void) | null = null;
+
+    const shouldActivate = () =>
+      desktopQuery.matches && !reduceQuery.matches;
 
     const stopReveal = () => {
       setupRunId += 1;
@@ -43,8 +46,8 @@ export function useEditorialReveal(
     };
 
     const startReveal = async () => {
-      if (teardownReveal || reduceQuery.matches) {
-        if (reduceQuery.matches) resetVisible();
+      if (teardownReveal || !shouldActivate()) {
+        if (!shouldActivate()) resetVisible();
         return;
       }
 
@@ -54,7 +57,7 @@ export function useEditorialReveal(
         import("gsap/ScrollTrigger"),
       ]);
 
-      if (disposed || runId !== setupRunId || reduceQuery.matches) return;
+      if (disposed || runId !== setupRunId || !shouldActivate()) return;
 
       gsap.registerPlugin(ScrollTrigger);
 
@@ -135,20 +138,22 @@ export function useEditorialReveal(
     };
 
     const syncReveal = () => {
-      if (reduceQuery.matches) {
+      if (shouldActivate()) {
+        void startReveal();
+      } else {
         stopReveal();
         resetVisible();
-      } else {
-        void startReveal();
       }
     };
 
     syncReveal();
+    desktopQuery.addEventListener("change", syncReveal);
     reduceQuery.addEventListener("change", syncReveal);
 
     return () => {
       disposed = true;
       stopReveal();
+      desktopQuery.removeEventListener("change", syncReveal);
       reduceQuery.removeEventListener("change", syncReveal);
     };
   }, [scope, _legacyPlatform]);

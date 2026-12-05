@@ -3,6 +3,7 @@
 import { createElement, type ElementType, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE_PHOTO, EASE_SOFT_CLOSE, PHOTO_SCALE_FROM } from "@/lib/motion";
+import { useViewportMode } from "@/lib/useViewportMode";
 
 interface MaskTextProps {
   as?: ElementType;
@@ -10,7 +11,7 @@ interface MaskTextProps {
   children: ReactNode;
 }
 
-/** Bloco tipográfico com wrapper protegido contra corte horizontal (animado via useEditorialReveal). */
+/** Bloco tipográfico com wrapper protegido contra corte horizontal (animado via useEditorialReveal no desktop). */
 export function MaskText({ as = "span", className, children }: MaskTextProps) {
   return createElement(
     as,
@@ -40,10 +41,10 @@ export function MobileMaskText({
     { className },
     <span className="jlh-mask-wrap">
       <motion.span
-        initial={{ y: 24, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.72, ease: EASE_SOFT_CLOSE }}
+        transition={{ duration: 0.65, ease: EASE_SOFT_CLOSE }}
         className="block pb-1 will-change-transform"
       >
         {children}
@@ -70,7 +71,8 @@ interface PhotoRevealProps {
 }
 
 /**
- * Revelação fotográfica limpa: scale(1.06 -> 1.0) em 0.9s (power2.out) dentro de container overflow-hidden.
+ * Revelação fotográfica limpa: scale(1.06 -> 1.0) em 0.9s (power2.out) no desktop;
+ * no mobile renderiza imediato para fluidez nos carrosséis horizontais.
  */
 export function PhotoReveal({
   className = "jlh-full-gpu",
@@ -78,8 +80,9 @@ export function PhotoReveal({
   children,
 }: PhotoRevealProps) {
   const reduced = useReducedMotion();
+  const viewportMode = useViewportMode();
 
-  if (reduced) {
+  if (reduced || viewportMode !== "desktop") {
     return <div className={className}>{children}</div>;
   }
 

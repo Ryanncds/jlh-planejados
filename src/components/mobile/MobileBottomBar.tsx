@@ -59,8 +59,8 @@ export function MobileBottomBar() {
       const contatoEl = document.getElementById("contato");
 
       const passedHero = heroEl
-        ? heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.25
-        : window.scrollY > window.innerHeight * 0.75;
+        ? heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.35
+        : window.scrollY > window.innerHeight * 0.68;
 
       const beforeBudget = budgetEl
         ? budgetEl.getBoundingClientRect().top > window.innerHeight * 0.88

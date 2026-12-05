@@ -8,6 +8,7 @@ import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcon
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { EASE_SOFT_CLOSE } from "@/lib/motion";
+import { useViewportMode } from "@/lib/useViewportMode";
 
 const SLIDE_DURATION_MS = 5200;
 
@@ -15,12 +16,18 @@ export function HeroSection() {
   const {
     titleLines,
     description,
+    mobileDescription,
     primaryCta,
     secondaryCta,
     slides,
+    mobileHeroSlides,
     credential,
   } = jlhContent.hero;
   const { whatsappUrl, socials } = jlhContent.contact;
+
+  const viewportMode = useViewportMode();
+  const isMobile = viewportMode === "mobile";
+  const activeSlides = isMobile ? mobileHeroSlides : slides;
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -37,10 +44,10 @@ export function HeroSection() {
       setHasInteracted(true);
       setActiveSlide((prev) => {
         const next = typeof updater === "function" ? updater(prev) : updater;
-        return (next + slides.length) % slides.length;
+        return (next + activeSlides.length) % activeSlides.length;
       });
     },
-    [slides.length]
+    [activeSlides.length]
   );
 
   useEffect(() => {
@@ -141,7 +148,13 @@ export function HeroSection() {
     }
   };
 
-  const currentSlide = slides[activeSlide] ?? slides[0];
+  const currentSlide =
+    activeSlides[activeSlide % activeSlides.length] ?? activeSlides[0];
+  const slidePos =
+    "mobileObjectPosition" in currentSlide &&
+    typeof currentSlide.mobileObjectPosition === "string"
+      ? currentSlide.mobileObjectPosition
+      : currentSlide.objectPosition;
 
   return (
     <section
@@ -149,12 +162,12 @@ export function HeroSection() {
       id="hero"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative z-10 flex min-h-[100svh] lg:h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#141210] text-[#F5F2EB] touch-pan-y"
+      className="hero-mobile-shell relative z-10 flex min-h-[100svh] lg:h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#141210] text-[#F5F2EB] touch-pan-y"
     >
-      {/* Palco fotográfico full-bleed com abertura instantânea (zero preloader) */}
+      {/* Palco fotográfico: 62% superior no mobile (fusão orgânica p/ espresso), full-bleed no desktop */}
       <div
         ref={bgParallaxRef}
-        className="absolute inset-0 overflow-hidden will-change-transform"
+        className="absolute inset-x-0 top-0 h-[62%] lg:h-full overflow-hidden will-change-transform"
       >
         <AnimatePresence initial={false} mode="sync">
           <motion.div
@@ -162,7 +175,7 @@ export function HeroSection() {
             initial={hasInteracted ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: EASE_SOFT_CLOSE }}
+            transition={{ duration: 0.85, ease: EASE_SOFT_CLOSE }}
             className="absolute inset-0"
           >
             <div
@@ -179,31 +192,45 @@ export function HeroSection() {
                 quality={92}
                 fetchPriority="high"
                 sizes="100vw"
-                style={{ objectPosition: currentSlide.objectPosition }}
-                className="object-cover brightness-[0.98] contrast-[1.03] saturate-[1.05]"
+                style={{ objectPosition: slidePos }}
+                className="object-cover brightness-[0.99] contrast-[1.03] saturate-[1.05]"
               />
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Fusão multi-stop orgânica da fotografia para #141210 no mobile */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden pointer-events-none absolute inset-x-0 -bottom-px h-[42%] z-[3]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, rgba(20,18,16,0) 0%, rgba(20,18,16,0.22) 28%, rgba(20,18,16,0.68) 62%, rgba(20,18,16,0.94) 86%, #141210 100%)",
+          }}
+        />
       </div>
 
-      {/* Scrims localizados preservando a luminosidade da marcenaria */}
+      {/* Scrims localizados */}
       <div
         aria-hidden="true"
-        className="hero-atmosphere pointer-events-none absolute inset-0 z-[2]"
+        className="hidden lg:block hero-atmosphere pointer-events-none absolute inset-0 z-[2]"
+      />
+      <div
+        aria-hidden="true"
+        className="lg:hidden hero-mobile-atmosphere pointer-events-none absolute inset-0 z-[2]"
       />
       <div
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-[3]"
       />
 
-      {/* Única barra lateral de canais sociais (direita no mobile, esquerda no desktop) */}
+      {/* Única barra lateral de canais sociais */}
       <aside
         ref={railRef}
         aria-label="Canais oficiais da JLH Planejados"
-        className="absolute right-3.5 top-[22%] lg:right-auto lg:left-6 xl:left-8 lg:top-1/2 lg:-translate-y-1/2 z-20 flex flex-col items-center gap-2.5 lg:gap-3.5"
+        className="absolute right-3.5 top-[22%] lg:right-auto lg:left-6 xl:left-8 lg:top-1/2 lg:-translate-y-1/2 z-20 flex flex-col items-center gap-2 lg:gap-3.5"
       >
-        <span aria-hidden="true" className="h-6 lg:h-12 w-px bg-[#C5A47E]/45" />
+        <span aria-hidden="true" className="h-5 lg:h-12 w-px bg-[#C5A47E]/45" />
 
         <a
           href={socials.instagram.url}
@@ -216,7 +243,7 @@ export function HeroSection() {
             })
           }
           aria-label="Instagram da JLH Planejados"
-          className="jlh-soc-d"
+          className="jlh-soc-m lg:jlh-soc-d"
         >
           <IconInstagram />
         </a>
@@ -232,7 +259,7 @@ export function HeroSection() {
             })
           }
           aria-label="Facebook da JLH Planejados"
-          className="jlh-soc-d"
+          className="jlh-soc-m lg:jlh-soc-d"
         >
           <IconFacebook />
         </a>
@@ -243,22 +270,22 @@ export function HeroSection() {
           rel="noopener noreferrer"
           onClick={() => trackEvent("whatsapp_click", { location: "hero" })}
           aria-label="WhatsApp da JLH Planejados"
-          className="jlh-soc-d"
+          className="jlh-soc-m lg:jlh-soc-d"
         >
           <IconWhatsApp />
         </a>
 
-        <span aria-hidden="true" className="h-6 lg:h-12 w-px bg-[#C5A47E]/45" />
+        <span aria-hidden="true" className="h-5 lg:h-12 w-px bg-[#C5A47E]/45" />
       </aside>
 
       {/* Conteúdo principal único (Hero) */}
       <div
         ref={contentRef}
-        className="relative z-10 w-full max-w-[1440px] mx-auto px-[var(--container-margin)] lg:pl-20 xl:pl-24 pt-28 pb-10 sm:pb-12 will-change-transform"
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-[var(--container-margin)] lg:pl-20 xl:pl-24 pt-[clamp(260px,42svh,380px)] lg:pt-32 pb-12 will-change-transform"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
-          <div className="flex flex-col gap-4 sm:gap-5 max-w-[600px]">
-            <h1 className="type-display text-[#F5F2EB] max-w-[15ch]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-10">
+          <div className="flex flex-col gap-3.5 lg:gap-5 max-w-[600px]">
+            <h1 className="font-display font-semibold text-[clamp(1.92rem,7.8vw,2.45rem)] lg:text-[clamp(2.4rem,5.1vw,4.45rem)] leading-[1.02] lg:leading-[0.98] tracking-[-0.038em] lg:tracking-[-0.045em] text-[#F5F2EB] max-w-[15ch] text-balance">
               {titleLines.map((line, idx) => {
                 const isAccent = idx === titleLines.length - 1;
                 return (
@@ -275,11 +302,15 @@ export function HeroSection() {
               })}
             </h1>
 
-            <p className="font-sans text-[0.95rem] sm:text-[1.02rem] leading-[1.6] text-[#F5F2EB]/86 max-w-[44ch]">
+            <p className="lg:hidden font-sans text-[0.9rem] leading-[1.48] text-[#F5F2EB]/76 max-w-[35ch]">
+              {mobileDescription}
+            </p>
+            <p className="hidden lg:block font-sans text-[1.02rem] leading-[1.6] text-[#F5F2EB]/86 max-w-[44ch]">
               {description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+            {/* CTAs em uma única linha limpa tanto no mobile quanto no desktop */}
+            <div className="flex items-center gap-2.5 sm:gap-4 pt-0.5">
               <LuxuryButton
                 variant="primary"
                 size="md"
@@ -299,8 +330,10 @@ export function HeroSection() {
                 size="md"
                 icon="arrow-down-right"
                 href={secondaryCta.href}
+                className="shrink-0"
               >
-                {secondaryCta.label}
+                <span className="sm:hidden">Projetos</span>
+                <span className="hidden sm:inline">{secondaryCta.label}</span>
               </LuxuryButton>
             </div>
 
@@ -320,15 +353,20 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* Seletor interativo de miniaturas (único no DOM) */}
+          {/* Dock de miniaturas (único no DOM) */}
           <div
             role="tablist"
             aria-label="Selecionar foto em destaque"
-            className="dock-arch shrink-0 rounded-[4px] p-2 sm:p-2.5 grid grid-cols-4 lg:flex items-center gap-2 sm:gap-2.5 w-full max-w-[420px] lg:w-auto lg:max-w-none"
+            className="dock-arch shrink-0 rounded-[4px] p-1.5 sm:p-2.5 grid grid-cols-4 lg:flex items-center gap-1.5 sm:gap-2.5 w-full max-w-[420px] lg:w-auto lg:max-w-none"
           >
-            {slides.map((slide, idx) => {
-              const isActive = idx === activeSlide;
-              const isPast = idx < activeSlide;
+            {activeSlides.map((slide, idx) => {
+              const isActive = idx === activeSlide % activeSlides.length;
+              const isPast = idx < activeSlide % activeSlides.length;
+              const thumbPos =
+                "thumbObjectPosition" in slide &&
+                typeof slide.thumbObjectPosition === "string"
+                  ? slide.thumbObjectPosition
+                  : slide.objectPosition;
               return (
                 <button
                   key={slide.id}
@@ -347,7 +385,7 @@ export function HeroSection() {
                     fill
                     loading="lazy"
                     sizes="120px"
-                    style={{ objectPosition: slide.objectPosition }}
+                    style={{ objectPosition: thumbPos }}
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 

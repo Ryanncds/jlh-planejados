@@ -24,10 +24,10 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       id={proc.id}
-      className="relative z-20 scroll-mt-24 surface-light-ambient text-ink"
+      className="relative z-20 scroll-mt-24 surface-light-ambient text-ink py-14 pb-20 lg:py-0"
     >
       <HairlineRule className="bg-[#141210]/10" />
-      <div className="container-arch section-y grid-arch gap-y-8 lg:gap-y-10 items-start">
+      <div className="container-arch lg:section-y grid-arch gap-y-7 lg:gap-y-10 items-start">
         <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
           <MaskText as="h2" className="type-h2 max-w-[14ch] text-ink">
             {proc.title}
@@ -53,7 +53,7 @@ export function ProcessSection() {
               />
             </div>
 
-            <div className="mt-4 lg:mt-5 flex items-baseline justify-between gap-4">
+            <div className="mt-4 lg:mt-5 hidden lg:flex items-baseline justify-between gap-4">
               <div className="overflow-hidden pb-1">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span

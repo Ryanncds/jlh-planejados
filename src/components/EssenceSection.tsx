@@ -50,11 +50,17 @@ export function EssenceSection() {
     <section
       ref={sectionRef}
       id={essence.id}
-      className="relative z-20 scroll-mt-24 surface-light-ambient text-ink pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-32 lg:pb-24"
+      className="relative z-20 -mt-6 lg:mt-0 rounded-t-[28px] lg:rounded-none shadow-[0_-20px_50px_rgba(10,8,6,0.48)] lg:shadow-none border-t border-white/60 lg:border-t-0 scroll-mt-24 surface-light-ambient text-ink pt-5 pb-16 sm:pt-8 sm:pb-20 lg:pt-32 lg:pb-24"
     >
       <div className="container-arch">
-        {/* Balanced 12-Col Editorial Copy + Compact Asymmetric 2x2 Bento Grid */}
-        <div className="grid grid-cols-12 items-start gap-y-8 lg:gap-x-12">
+        {/* Filete arquitetônico tátil no topo da lâmina mobile */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden w-10 h-[3px] rounded-full bg-[#C5A47E]/55 mx-auto mb-5"
+        />
+
+        {/* Balanced 12-Col Editorial Copy + Asymmetric 2x2 Bento Grid */}
+        <div className="grid grid-cols-12 items-start gap-y-7 lg:gap-x-12">
           <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-6">
             <div>
               <MaskText as="h2" className="type-h2 text-ink">
@@ -63,13 +69,13 @@ export function EssenceSection() {
 
               <MaskText
                 as="p"
-                className="mt-3.5 font-sans text-[0.98rem] md:text-[1.0625rem] leading-[1.6] text-muted max-w-[44ch]"
+                className="mt-3.5 font-sans text-[0.96rem] md:text-[1.0625rem] leading-[1.6] text-muted max-w-[44ch]"
               >
                 {essence.summary}
               </MaskText>
             </div>
 
-            <ol className="m-0 list-none p-0">
+            <ol className="order-3 lg:order-none m-0 list-none p-0 hidden lg:block">
               {FACTORY_HIGHLIGHTS.map((item) => (
                 <li key={item.number}>
                   <HairlineRule className="bg-[#1C1916]/12" />
@@ -91,8 +97,8 @@ export function EssenceSection() {
             </ol>
           </div>
 
-          <div className="col-span-12 lg:col-span-7 grid grid-cols-12 gap-3 sm:gap-4 lg:gap-5">
-            <div className="col-span-7 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
+          <div className="col-span-12 lg:col-span-7 grid grid-cols-12 gap-2.5 sm:gap-4 lg:gap-5">
+            <div className="col-span-7 jlh-photo-grade relative h-[155px] sm:h-[225px] xl:h-[265px] bg-surface">
               <PhotoReveal>
                 <ScrollDepthFrame className="h-full w-full" shift={8}>
                   <Image
@@ -111,20 +117,20 @@ export function EssenceSection() {
               </PhotoReveal>
             </div>
 
-            {/* Slot 2 (vertical 5 cols): Vídeo editorial curado com lazy playback */}
-            <div className="col-span-5 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-[#141210]">
+            {/* Slot 2: Vídeo editorial curado com lazy playback */}
+            <div className="col-span-5 jlh-photo-grade relative h-[155px] sm:h-[225px] xl:h-[265px] bg-[#141210]">
               <EditorialVideo
                 src={essence.featuredVideo.src}
                 poster={essence.featuredVideo.poster}
                 ariaLabel={essence.featuredVideo.alt}
                 className="h-full w-full object-cover"
               />
-              <span className="pointer-events-none absolute left-2.5 bottom-2.5 z-10 rounded-[2px] bg-[#141210]/78 border border-[#F5F2EB]/14 px-2 py-0.5 font-sans text-[0.68rem] font-medium tracking-[0.04em] text-[#F5F2EB]">
+              <span className="pointer-events-none absolute left-2 bottom-2 z-10 rounded-[2px] bg-[#141210]/78 border border-[#F5F2EB]/14 px-2 py-0.5 font-sans text-[0.65rem] font-medium tracking-[0.04em] text-[#F5F2EB]">
                 Obra entregue
               </span>
             </div>
 
-            <div className="col-span-5 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
+            <div className="col-span-5 jlh-photo-grade relative h-[155px] sm:h-[225px] xl:h-[265px] bg-surface">
               <PhotoReveal>
                 <ScrollDepthFrame className="h-full w-full" shift={8}>
                   <Image
@@ -141,7 +147,7 @@ export function EssenceSection() {
               </PhotoReveal>
             </div>
 
-            <div className="col-span-7 jlh-photo-grade relative h-[185px] sm:h-[235px] xl:h-[265px] bg-surface">
+            <div className="col-span-7 jlh-photo-grade relative h-[155px] sm:h-[225px] xl:h-[265px] bg-surface">
               <PhotoReveal delay={0.06}>
                 <ScrollDepthFrame className="h-full w-full" shift={8}>
                   <Image
@@ -158,10 +164,29 @@ export function EssenceSection() {
               </PhotoReveal>
             </div>
           </div>
+
+          {/* 3 pilares em mobile abaixo do mosaico 2x2 */}
+          <ol className="col-span-12 lg:hidden m-0 list-none p-0 border-t border-[#141210]/12 divide-y divide-[#141210]/10">
+            {FACTORY_HIGHLIGHTS.map((item) => (
+              <li key={item.number} className="py-3.5 flex items-start gap-3">
+                <span className="jlh-idx pt-0.5">
+                  {item.number}
+                </span>
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-display font-semibold text-[0.98rem] tracking-[-0.015em] text-ink leading-snug">
+                    {item.title}
+                  </span>
+                  <span className="font-sans text-[0.84rem] leading-[1.48] text-muted">
+                    {item.description}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <HairlineRule className="mt-12 lg:mt-14 bg-[#1C1916]/10" />
-        <div className="pt-10 lg:pt-12 grid grid-cols-12 gap-y-5 lg:gap-x-8 items-stretch">
+        <HairlineRule className="mt-10 lg:mt-14 bg-[#1C1916]/10" />
+        <div className="pt-9 lg:pt-12 grid grid-cols-12 gap-y-5 lg:gap-x-8 items-stretch">
           <div className="col-span-12 lg:col-span-5 flex flex-col">
             <h3 className="font-display font-semibold text-[1.125rem] tracking-[-0.02em] text-ink mb-3.5">
               Padrão construtivo JLH

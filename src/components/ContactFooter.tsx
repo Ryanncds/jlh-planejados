@@ -222,16 +222,15 @@ export function ContactFooter() {
         <div className="mt-12 md:mt-14 border-t border-[#F5F2EB]/10 pt-10 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_auto] xl:grid-cols-[1fr_auto_1fr] items-center gap-6 xl:gap-8">
             <div className="inline-flex items-center gap-3.5 min-w-0">
-              <span className="inline-flex shrink-0 rounded-[4px] bg-white p-1.5">
-                <BrandLogo
-                  alt={brand.logo.alt}
-                  width={brand.logo.width}
-                  height={brand.logo.height}
-                  loading="lazy"
-                  unoptimized
-                  className="w-10 h-10"
-                />
-              </span>
+              <BrandLogo
+                alt={brand.logo.alt}
+                width={brand.logo.width}
+                height={brand.logo.height}
+                loading="lazy"
+                unoptimized
+                className="w-12 h-12"
+                imgClassName="drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+              />
               <span aria-hidden="true" className="h-8 w-px shrink-0 bg-[#C5A47E]/35" />
               <div className="flex flex-col min-w-0">
                 <span className="font-display text-sm font-semibold tracking-[0.18em] text-[#F5F2EB] leading-none">
