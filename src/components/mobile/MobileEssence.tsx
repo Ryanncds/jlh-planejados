@@ -32,7 +32,7 @@ export function MobileEssence() {
 
   const bentoPhotos = [
     { ...photoKitchen, objectPosition: photoKitchen.objectPosition || "45% 42%" },
-    { ...photoDorm, objectPosition: "50% 42%" },
+    { ...photoDorm, objectPosition: photoDorm.objectPosition || "52% 50%" },
     { ...photoLed, objectPosition: "50% 44%" },
     { ...photoBath, objectPosition: "62% 52%" },
   ];

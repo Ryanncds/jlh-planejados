@@ -21,26 +21,32 @@ type FilterId = "todos" | EnvironmentCategory;
 
 const BENTO_COL_SPAN: Record<string, string> = {
   "areas-gourmet-ilhas": "md:col-span-8",
+  "cozinha-contemporanea": "md:col-span-4",
   "dormitorio-grafite": "md:col-span-4",
-  "dormitorios-closets": "md:col-span-4",
   "cozinhas-planejadas": "md:col-span-8",
   "living-estantes-arcos": "md:col-span-7",
   "banheiro-provencal": "md:col-span-5",
+  "cozinha-bicolor-l": "md:col-span-8",
+  "roupeiro-nicho-ar": "md:col-span-4",
+  "dormitorios-closets": "md:col-span-4",
   "dormitorio-cabeceira-led": "md:col-span-4",
   "quarto-infantil-mezanino": "md:col-span-4",
-  "comercial-quiosques": "md:col-span-4",
+  "comercial-quiosques": "md:col-span-12",
 };
 
 const BENTO_MEDIA_HEIGHT: Record<string, string> = {
-  "areas-gourmet-ilhas": "aspect-[16/10] md:aspect-auto md:h-[420px]",
-  "dormitorio-grafite": "aspect-[3/4] md:aspect-auto md:h-[420px]",
-  "dormitorios-closets": "aspect-[3/4] md:aspect-auto md:h-[410px]",
+  "areas-gourmet-ilhas": "aspect-[16/10] md:aspect-auto md:h-[440px]",
+  "cozinha-contemporanea": "aspect-[3/4] md:aspect-auto md:h-[440px]",
+  "dormitorio-grafite": "aspect-[3/4] md:aspect-auto md:h-[410px]",
   "cozinhas-planejadas": "aspect-[16/10] md:aspect-auto md:h-[410px]",
-  "living-estantes-arcos": "aspect-[16/10] md:aspect-auto md:h-[380px]",
-  "banheiro-provencal": "aspect-[4/3] md:aspect-auto md:h-[380px]",
+  "living-estantes-arcos": "aspect-[16/10] md:aspect-auto md:h-[390px]",
+  "banheiro-provencal": "aspect-[4/3] md:aspect-auto md:h-[390px]",
+  "cozinha-bicolor-l": "aspect-[4/3] md:aspect-auto md:h-[410px]",
+  "roupeiro-nicho-ar": "aspect-[3/4] md:aspect-auto md:h-[410px]",
+  "dormitorios-closets": "aspect-[3/4] md:aspect-auto md:h-[410px]",
   "dormitorio-cabeceira-led": "aspect-[3/4] md:aspect-auto md:h-[410px]",
   "quarto-infantil-mezanino": "aspect-[3/4] md:aspect-auto md:h-[410px]",
-  "comercial-quiosques": "aspect-[4/3] md:aspect-auto md:h-[410px]",
+  "comercial-quiosques": "aspect-[16/9] md:aspect-auto md:h-[380px]",
 };
 
 const FILTER_SPRING = SPRING_LAYOUT;

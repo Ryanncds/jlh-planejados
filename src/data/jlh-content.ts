@@ -25,6 +25,15 @@ export interface MobileHeroSlide extends HeroSlide {
 
 export const mobileHeroSlides: MobileHeroSlide[] = [
   {
+    id: "mobile-cozinha-contemporanea",
+    label: "Cozinha Contemporânea",
+    src: "/images/projetos/cozinhatop-v2.webp",
+    alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões grafite com puxador cava executados pela JLH Planejados",
+    objectPosition: "52% 46%",
+    mobileObjectPosition: "52% 46%",
+    thumbObjectPosition: "52% 46%",
+  },
+  {
     id: "mobile-area-gourmet",
     label: "Área Gourmet",
     src: "/images/projetos/area-gourmet-ilha-v2.webp",
@@ -50,15 +59,6 @@ export const mobileHeroSlides: MobileHeroSlide[] = [
     objectPosition: "48% 42%",
     mobileObjectPosition: "48% 42%",
     thumbObjectPosition: "50% 40%",
-  },
-  {
-    id: "mobile-banheiro-provencal",
-    label: "Banheiro Provençal",
-    src: "/images/projetos/foto12-v2.webp",
-    alt: "Gabinete provençal branco sob medida com portas almofadadas, três gavetas e puxadores pretos executado pela JLH Planejados",
-    objectPosition: "62% 52%",
-    mobileObjectPosition: "62% 52%",
-    thumbObjectPosition: "62% 52%",
   },
 ];
 
@@ -224,9 +224,9 @@ export const jlhContent = {
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/foto9-v2.webp",
-        alt: "Dormitório completo sob medida em MDF grafite fosco com roupeiro de portas de correr, armários aéreos e cama integrada executados pela JLH Planejados",
-        objectPosition: "50% 54%",
+        src: "/images/projetos/cozinhatop-v2.webp",
+        alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões grafite com puxador cava executados pela JLH Planejados",
+        objectPosition: "52% 50%",
         orientation: "portrait",
       },
       {
@@ -309,6 +309,24 @@ export const jlhContent = {
         },
       },
       {
+        slug: "cozinha-contemporanea",
+        shortLabel: "Cozinha LED",
+        category: "cozinhas",
+        title: "Cozinha contemporânea com LED",
+        description:
+          "Armários superiores claros com iluminação LED quente embutida, torre para refrigerador, forno embutido e gavetões foscos com puxador cava contínuo.",
+        specs: [
+          "Iluminação LED indireta integrada sob os aéreos",
+          "Gavetões reforçados com perfil cava e encaixe sob medida dos eletros",
+        ],
+        media: {
+          src: "/images/projetos/cozinhatop-v2.webp",
+          alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões grafite com puxador cava executados pela JLH Planejados",
+          objectPosition: "52% 50%",
+          orientation: "portrait",
+        },
+      },
+      {
         slug: "dormitorio-grafite",
         shortLabel: "Dormitório Grafite",
         category: "dormitorios",
@@ -323,24 +341,6 @@ export const jlhContent = {
           src: "/images/projetos/foto9-v2.webp",
           alt: "Dormitório completo sob medida em MDF grafite fosco com roupeiro de portas de correr, armários aéreos e cama integrada executados pela JLH Planejados",
           objectPosition: "52% 56%",
-          orientation: "portrait",
-        },
-      },
-      {
-        slug: "dormitorios-closets",
-        shortLabel: "Closet",
-        category: "dormitorios",
-        title: "Dormitórios e closets",
-        description:
-          "Roupeiros, cabeceiras, sapateiras e módulos internos desenhados de acordo com o dia a dia e as medidas do quarto.",
-        specs: [
-          "Divisão interna dimensionada por categoria de uso",
-          "Sistemas de abrir, correr ou closet aberto",
-        ],
-        media: {
-          src: "/images/projetos/dormitorio-closet-v2.jpg",
-          alt: "Closet aberto sob medida branco com cabideiros, prateleiras e gaveteiros em ambiente com piso amadeirado",
-          objectPosition: "48% 50%",
           orientation: "portrait",
         },
       },
@@ -396,6 +396,60 @@ export const jlhContent = {
           alt: "Gabinete provençal branco sob medida com portas almofadadas, três gavetas e puxadores pretos executado pela JLH Planejados",
           objectPosition: "62% 52%",
           orientation: "landscape",
+        },
+      },
+      {
+        slug: "cozinha-bicolor-l",
+        shortLabel: "Cozinha Bicolor",
+        category: "cozinhas",
+        title: "Cozinha bicolor em L",
+        description:
+          "Composição em L com moldura grafite, portas claras, nicho sob medida para geladeira e forno embutido sob bancada escura.",
+        specs: [
+          "Aproveitamento de canto em L com torre de refrigerador",
+          "Frentes bicolores com gaveteiro e forno embutido",
+        ],
+        media: {
+          src: "/images/projetos/cozinha-v2.webp",
+          alt: "Cozinha bicolor planejada em L com moldura grafite, nicho para refrigerador e forno embutido executada pela JLH Planejados",
+          objectPosition: "50% 50%",
+          orientation: "landscape",
+        },
+      },
+      {
+        slug: "roupeiro-nicho-ar",
+        shortLabel: "Closet Nicho",
+        category: "dormitorios",
+        title: "Closet com nicho técnico integrado",
+        description:
+          "Roupeiro piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda de apoio e nicho recortado sob medida para ar-condicionado.",
+        specs: [
+          "Portas do piso ao teto com puxadores cava usinados",
+          "Nicho superior integrado para ar-condicionado sem interferir na estética",
+        ],
+        media: {
+          src: "/images/projetos/closet-v2.webp",
+          alt: "Closet piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda e nicho embutido para ar-condicionado executado pela JLH Planejados",
+          objectPosition: "50% 44%",
+          orientation: "portrait",
+        },
+      },
+      {
+        slug: "dormitorios-closets",
+        shortLabel: "Closet",
+        category: "dormitorios",
+        title: "Dormitórios e closets",
+        description:
+          "Roupeiros, cabeceiras, sapateiras e módulos internos desenhados de acordo com o dia a dia e as medidas do quarto.",
+        specs: [
+          "Divisão interna dimensionada por categoria de uso",
+          "Sistemas de abrir, correr ou closet aberto",
+        ],
+        media: {
+          src: "/images/projetos/dormitorio-closet-v2.jpg",
+          alt: "Closet aberto sob medida branco com cabideiros, prateleiras e gaveteiros em ambiente com piso amadeirado",
+          objectPosition: "48% 50%",
+          orientation: "portrait",
         },
       },
       {
@@ -482,8 +536,8 @@ export const jlhContent = {
         description:
           "Estudo 3D, detalhamento de modulação interna, vistas técnicas, definição de acabamentos e proposta orçamentária clara.",
         media: {
-          src: "/images/projetos/projeto-executivo-3d.webp",
-          alt: "Estudo 3D executivo de dormitório sob medida com cama, bancada de estudos e prateleiras iluminadas",
+          src: "/images/projetos/quarto3-v2.webp",
+          alt: "Estudo 3D executivo de dormitório sob medida com painel de TV, gaveteiros com rodízios, prateleiras iluminadas, bancada de estudos e roupeiro",
           objectPosition: "50% 50%",
           orientation: "landscape",
         },

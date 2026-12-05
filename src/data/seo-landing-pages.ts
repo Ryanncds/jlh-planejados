@@ -5,6 +5,7 @@ export interface SeoGalleryMedia {
   alt: string;
   caption: string;
   orientation: "landscape" | "portrait";
+  objectPosition?: string;
 }
 
 export interface SeoLandingPageData {
@@ -79,15 +80,16 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/area-gourmet-ilha-v2.webp",
-        alt: "Cozinha integrada e área gourmet com ilha central e armários amadeirados executados pela JLH Planejados",
-        caption: "Cozinha integrada com ilha e amadeirado",
-        orientation: "landscape",
+        src: "/images/projetos/cozinhatop-v2.webp",
+        alt: "Cozinha contemporânea sob medida com armários superiores claros, iluminação LED quente embutida, cooktop, forno e gavetões cava executados pela JLH Planejados",
+        caption: "Cozinha contemporânea com iluminação LED e gavetões cava",
+        orientation: "portrait",
+        objectPosition: "52% 50%",
       },
       {
-        src: "/images/projetos/cozinha-provencal-v2.webp",
-        alt: "Armários planejados provençais claros com cristaleira iluminada executados pela JLH Planejados",
-        caption: "Armários provençais claros com cristaleira",
+        src: "/images/projetos/cozinha-v2.webp",
+        alt: "Cozinha bicolor em L com moldura grafite, nicho para geladeira e forno embutido executada pela JLH Planejados",
+        caption: "Cozinha bicolor em L com torre de geladeira e forno embutido",
         orientation: "landscape",
       },
     ],
@@ -267,10 +269,11 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "portrait",
       },
       {
-        src: "/images/projetos/foto10-v2.webp",
-        alt: "Cabeceira planejada iluminada com nichos e criado-mudo sob medida executados pela JLH Planejados",
-        caption: "Cabeceira iluminada com nichos",
+        src: "/images/projetos/closet-v2.webp",
+        alt: "Closet piso-teto em acabamento neutro fosco com puxadores cava verticais, cômoda e nicho embutido para ar-condicionado executado pela JLH Planejados",
+        caption: "Roupeiro piso-teto com puxadores cava e nicho para ar-condicionado",
         orientation: "portrait",
+        objectPosition: "50% 44%",
       },
       {
         src: "/images/projetos/quarto-infantil-mezanino-v2.webp",
@@ -455,10 +458,11 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/cozinha-grafite-v2.webp",
-        alt: "Cozinha planejada em grafite com torre quente executada pela JLH Planejados",
-        caption: "Cozinha planejada em grafite",
-        orientation: "landscape",
+        src: "/images/projetos/cozinhatop-v2.webp",
+        alt: "Cozinha contemporânea sob medida com iluminação LED e gavetões foscos com cava executada pela JLH Planejados",
+        caption: "Cozinha contemporânea com LED executada pela JLH",
+        orientation: "portrait",
+        objectPosition: "52% 50%",
       },
       {
         src: "/images/projetos/living-painel-v2.jpg",
@@ -550,16 +554,17 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/foto12-v2.webp",
-        alt: "Gabinete provençal branco sob medida executado pela JLH Planejados",
-        caption: "Acabamento fino de marcenaria sob medida",
+        src: "/images/projetos/producao2-v2.webp",
+        alt: "Pré-montagem de gaveteiros e módulos em MDF com corrediças na oficina própria da JLH Planejados em Campo Limpo Paulista",
+        caption: "Pré-montagem de gaveteiros e módulos na oficina",
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/quiosque-comercial.webp",
-        alt: "Quiosque comercial em marcenaria executada pela JLH Planejados",
-        caption: "Projetos residenciais e comerciais sob medida",
-        orientation: "landscape",
+        src: "/images/projetos/cozinhatop-v2.webp",
+        alt: "Cozinha contemporânea sob medida com iluminação LED e acabamento fino executada pela JLH Planejados",
+        caption: "Cozinha contemporânea com acabamento fino sob medida",
+        orientation: "portrait",
+        objectPosition: "52% 50%",
       },
     ],
     reviewIndices: [2, 0],

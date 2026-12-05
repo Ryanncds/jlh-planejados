@@ -203,6 +203,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   priority
                   quality={92}
                   sizes="(min-width: 1024px) 50vw, 100vw"
+                  style={{ objectPosition: heroMedia.objectPosition || "50% 50%" }}
                   className="object-cover"
                 />
               </div>
@@ -277,6 +278,9 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                         loading="lazy"
                         quality={92}
                         sizes="(min-width: 768px) 33vw, 82vw"
+                        style={{
+                          objectPosition: media.objectPosition || "50% 50%",
+                        }}
                         className="object-cover"
                       />
                     </div>
@@ -297,7 +301,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                 <p className="font-sans text-[0.9rem] leading-[1.58] text-muted">
                   Trabalhamos com chapas 15mm/18mm ({PROVENANCE_BRANDS.boards.join(", ")})
                   e ferragens ({PROVENANCE_BRANDS.hardware.join(", ")}) adquiridas
-                  via distribuição especializada como {PROVENANCE_BRANDS.distributor}.
+                  junto a distribuidores especializados.
                 </p>
                 <Link
                   href="/#materiais"

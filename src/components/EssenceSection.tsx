@@ -125,7 +125,7 @@ export function EssenceSection() {
                   loading="lazy"
                   quality={92}
                   sizes="(min-width: 1024px) 24vw, 42vw"
-                  style={{ objectPosition: "50% 42%" }}
+                  style={{ objectPosition: photoDorm.objectPosition || "52% 50%" }}
                   className="object-cover"
                 />
               </ScrollDepthFrame>
