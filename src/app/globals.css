@@ -1169,18 +1169,6 @@ a {
   .jlh-xmas-dock-rim {
     border-color: rgba(197, 164, 126, 0.28);
   }
-
-  .jlh-xmas-top-foil {
-    height: 2px;
-    background-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(217, 190, 148, 0.45) 22%,
-      rgba(245, 242, 235, 0.72) 50%,
-      rgba(217, 190, 148, 0.45) 78%,
-      transparent 100%
-    );
-  }
 }
 
 @keyframes hero-kenburns {

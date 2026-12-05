@@ -16,15 +16,7 @@ export default function Home() {
     <>
       <SiteIconSprite />
       <BrandPreloader />
-      {SEASONAL_THEME.christmas && (
-        <>
-          <div
-            aria-hidden="true"
-            className="jlh-xmas-top-foil pointer-events-none fixed inset-x-0 top-0 z-[60]"
-          />
-          <ChristmasAmbient />
-        </>
-      )}
+      {SEASONAL_THEME.christmas && <ChristmasAmbient />}
 
       {/* Modelo Desktop Dedicado */}
       <div className="hidden lg:flex lg:flex-col min-h-[100svh] flex-1 bg-obsidian">
