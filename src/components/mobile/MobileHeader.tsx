@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { useReducedMotion } from "motion/react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { scrollToMobileTop } from "@/components/mobile/mobileScroll";
 import { jlhContent } from "@/data/jlh-content";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 export function MobileHeader() {
   const [showIsland, setShowIsland] = useState(false);
@@ -53,7 +54,7 @@ export function MobileHeader() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[calc(env(safe-area-inset-top,0px)+8rem)] bg-gradient-to-b from-[#141210]/90 via-[#141210]/45 to-transparent"
         />
 
-        <div className="relative z-10 flex justify-center pt-[calc(env(safe-area-inset-top,0px)+14px)] px-3">
+        <div className="relative z-10 flex justify-center pt-[calc(env(safe-area-inset-top,0px)+18px)] px-3">
           <a
             href="#m-hero"
             onClick={(event) => {
@@ -63,14 +64,14 @@ export function MobileHeader() {
             aria-label={`${jlhContent.brand.name} — Início`}
             className="pointer-events-auto inline-flex items-center gap-2.5 min-[390px]:gap-3 max-w-full"
           >
-            <Image
-              src={jlhContent.brand.logo.src}
+            <BrandLogo
               alt={jlhContent.brand.logo.alt}
               width={jlhContent.brand.logo.width}
               height={jlhContent.brand.logo.height}
               unoptimized
               loading="eager"
-              className="w-11 h-11 aspect-square object-contain shrink-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+              className="w-11 h-11"
+              imgClassName="drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
             />
 
             <span
@@ -102,6 +103,8 @@ export function MobileHeader() {
           tabIndex={showIsland ? 0 : -1}
           aria-label="Voltar ao topo — JLH Planejados"
           className={`w-fit mx-auto inline-flex items-center gap-2.5 rounded-full px-4 py-2 bg-[#141210]/84 backdrop-blur-2xl border border-[#F5F2EB]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_12px_32px_rgba(0,0,0,0.45)] cursor-pointer transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+            SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
+          } ${
             reducedMotion ? "duration-0" : "duration-300"
           } ${
             showIsland
@@ -109,14 +112,15 @@ export function MobileHeader() {
               : "pointer-events-none opacity-0 -translate-y-4"
           }`}
         >
-          <Image
-            src={jlhContent.brand.logo.src}
+          <BrandLogo
             alt=""
+            hatVariant="compact"
             width={jlhContent.brand.logo.width}
             height={jlhContent.brand.logo.height}
             loading="lazy"
             unoptimized
-            className="w-8 h-8 aspect-square object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+            className="w-8 h-8"
+            imgClassName="drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
           />
 
           <span className="font-display text-[11.5px] font-semibold tracking-[0.2em] text-[#F5F2EB] leading-none whitespace-nowrap">

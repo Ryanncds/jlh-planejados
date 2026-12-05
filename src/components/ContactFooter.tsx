@@ -11,11 +11,13 @@ import {
   IconMapPin,
   IconMessage,
 } from "@/components/SiteIcons";
+import { BrandLogo } from "@/components/BrandLogo";
 import { BudgetBuilder } from "@/components/BudgetBuilder";
 import { HairlineRule, MaskText } from "@/components/motion/EditorialMotion";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 import { useEditorialReveal } from "@/lib/useEditorialReveal";
 
 const { contact, brand, navigation } = jlhContent;
@@ -205,14 +207,14 @@ export function ContactFooter() {
         <div className="mt-12 md:mt-14 border-t border-[#F5F2EB]/10 pt-10 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_auto] xl:grid-cols-[1fr_auto_1fr] items-center gap-6 xl:gap-8">
             <div className="inline-flex items-center gap-3.5 min-w-0">
-              <Image
-                src={brand.logo.src}
+              <BrandLogo
                 alt={brand.logo.alt}
                 width={brand.logo.width}
                 height={brand.logo.height}
                 loading="lazy"
                 unoptimized
-                className="w-12 h-12 aspect-square object-contain shrink-0 drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+                className="w-12 h-12"
+                imgClassName="drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
               />
               <span aria-hidden="true" className="h-8 w-px shrink-0 bg-[#C5A47E]/35" />
               <div className="flex flex-col min-w-0">
@@ -264,6 +266,26 @@ export function ContactFooter() {
             </button>
           </div>
         </div>
+
+        {SEASONAL_THEME.christmas && (
+          <div className="jlh-xmas-strip mb-6 w-fit rounded-full px-4 py-2">
+            <Image
+              src="/images/christmas-sprig.svg"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={16}
+              unoptimized
+              className="h-4 w-9 shrink-0 opacity-90"
+            />
+            <p className="font-sans text-xs text-[#F5F2EB]/78">
+              <span className="font-medium text-[#C5A47E]">
+                {SEASONAL_THEME.greeting}
+              </span>{" "}
+              — {SEASONAL_THEME.footerMessage}
+            </p>
+          </div>
+        )}
 
         {/* Faixa Legal / Copyright Final */}
         <div className="border-t border-[#F5F2EB]/8 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F5F2EB]/50">

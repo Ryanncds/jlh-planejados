@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ChristmasAmbient } from "@/components/ChristmasAmbient";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcons";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { EASE_EXPO, WIPE_HIDDEN, WIPE_SHOWN } from "@/lib/motion";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 const SLIDE_DURATION_MS = 5200;
 const HERO_EASE = EASE_EXPO;
@@ -165,6 +167,15 @@ export function HeroDesktop() {
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-[3]"
       />
+      {SEASONAL_THEME.christmas && (
+        <>
+          <div
+            aria-hidden="true"
+            className="jlh-xmas-hero-glow pointer-events-none absolute inset-0 z-[3]"
+          />
+          <ChristmasAmbient mode="desktop" />
+        </>
+      )}
 
       {/* Lateral esquerda minimalista com ícones reais clicáveis e filete champagne */}
       <aside
@@ -297,20 +308,35 @@ export function HeroDesktop() {
               </LuxuryButton>
             </motion.div>
 
-            <a
-              href={credential.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("google_reviews_click", { location: "hero_desktop" })
-              }
-              className="inline-flex w-fit min-h-[36px] items-center gap-2 type-label text-[#F5F2EB]/82 transition-colors duration-200 hover:text-white"
-            >
-              <span className="text-[#C5A47E]" aria-hidden="true">
-                ★
-              </span>
-              <span>5,0 · Avaliações reais no Google</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+              <a
+                href={credential.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("google_reviews_click", { location: "hero_desktop" })
+                }
+                className="inline-flex w-fit min-h-[36px] items-center gap-2 type-label text-[#F5F2EB]/82 transition-colors duration-200 hover:text-white"
+              >
+                <span className="text-[#C5A47E]" aria-hidden="true">
+                  ★
+                </span>
+                <span>5,0 · Avaliações reais no Google</span>
+              </a>
+
+              {SEASONAL_THEME.christmas && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-px bg-[#C5A47E]/30"
+                  />
+                  <span className="inline-flex items-center gap-1.5 type-label text-[#C5A47E]/90">
+                    <span aria-hidden="true">✦</span>
+                    <span>{SEASONAL_THEME.greeting}</span>
+                  </span>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Seletor visual interativo com miniaturas reais no canto inferior direito */}

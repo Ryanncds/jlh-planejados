@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CookiePreferencesTrigger } from "@/components/CookiePreferencesTrigger";
 import { jlhContent } from "@/data/jlh-content";
 import { SITE_URL } from "@/lib/site-config";
@@ -43,14 +43,13 @@ export default function PrivacidadePage() {
           href="/"
           className="inline-flex items-center gap-3.5 rounded-sm transition-opacity duration-200 hover:opacity-90"
         >
-          <Image
-            src={brand.logo.src}
+          <BrandLogo
             alt={brand.logo.alt}
             width={44}
             height={44}
             priority
             unoptimized
-            className="h-11 w-11 aspect-square object-contain"
+            className="h-11 w-11"
           />
           <span aria-hidden="true" className="h-7 w-px bg-[#C5A47E]/35" />
           <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#F5F2EB] sm:text-[13px]">

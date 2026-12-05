@@ -1119,6 +1119,59 @@ a {
     width: 100%;
     will-change: transform;
   }
+
+  .jlh-logo-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .jlh-santa-hat {
+    position: absolute;
+    top: -21%;
+    left: 14%;
+    width: 84%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.34));
+  }
+
+  .jlh-santa-hat--compact {
+    top: -19%;
+    left: 15%;
+    width: 82%;
+  }
+
+  .jlh-xmas-hero-glow {
+    background-image:
+      radial-gradient(
+        ellipse 68% 42% at 78% 12%,
+        rgba(232, 213, 183, 0.11) 0%,
+        transparent 66%
+      ),
+      radial-gradient(
+        ellipse 52% 38% at 18% 8%,
+        rgba(200, 30, 36, 0.055) 0%,
+        transparent 65%
+      );
+  }
+
+  .jlh-xmas-dock-rim {
+    border-color: rgba(197, 164, 126, 0.24);
+  }
+
+  .jlh-xmas-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid rgba(197, 164, 126, 0.2);
+    background-color: rgba(197, 164, 126, 0.045);
+  }
 }
 
 @keyframes hero-kenburns {

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { BrandLogo } from "@/components/BrandLogo";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -83,6 +84,8 @@ export function Header() {
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 z-0 rounded-full bg-[#141210]/82 backdrop-blur-2xl border border-[#F5F2EB]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_36px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+              SEASONAL_THEME.christmas ? "jlh-xmas-dock-rim" : ""
+            } ${
               scrolled ? "opacity-100 scale-100" : "opacity-0 scale-[0.985]"
             }`}
           />
@@ -92,16 +95,16 @@ export function Header() {
             aria-label={`${jlhContent.brand.name} — Início`}
             className="relative z-10 group inline-flex items-center gap-3 md:gap-3.5 shrink-0"
           >
-            <Image
-              src={jlhContent.brand.logo.src}
+            <BrandLogo
               alt={jlhContent.brand.logo.alt}
               width={64}
               height={64}
               loading="eager"
               unoptimized
-              className={`h-11 w-11 md:h-[52px] md:w-[52px] aspect-square object-contain origin-left drop-shadow-[0_3px_12px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`h-11 w-11 md:h-[52px] md:w-[52px] origin-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled ? "scale-[0.84]" : "scale-100"
               }`}
+              imgClassName="drop-shadow-[0_3px_12px_rgba(0,0,0,0.5)]"
             />
 
             <span aria-hidden="true" className="h-6 md:h-8 w-px bg-[#C5A47E]/35" />

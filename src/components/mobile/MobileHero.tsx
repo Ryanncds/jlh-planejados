@@ -9,12 +9,14 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import { ChristmasAmbient } from "@/components/ChristmasAmbient";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import { IconFacebook, IconInstagram, IconWhatsApp } from "@/components/SiteIcons";
 import { scrollToMobileSection } from "@/components/mobile/mobileScroll";
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { EASE_EXPO, WIPE_HIDDEN, WIPE_SHOWN } from "@/lib/motion";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 const SLIDE_DURATION_MS = 5200;
 const MOBILE_EASE = EASE_EXPO;
@@ -164,6 +166,15 @@ export function MobileHero() {
             aria-hidden="true"
             className="hero-grain pointer-events-none absolute inset-0 z-[4]"
           />
+          {SEASONAL_THEME.christmas && (
+            <>
+              <div
+                aria-hidden="true"
+                className="jlh-xmas-hero-glow pointer-events-none absolute inset-0 z-[4]"
+              />
+              <ChristmasAmbient mode="mobile" />
+            </>
+          )}
         </div>
 
         {/* Coluna vertical minimalista de redes sociais sobre faixa limpa da foto */}

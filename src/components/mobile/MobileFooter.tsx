@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   FiveStarsIcon,
   IconArrowUp,
@@ -15,6 +16,7 @@ import { scrollToMobileSection, scrollToMobileTop } from "@/components/mobile/mo
 import { jlhContent } from "@/data/jlh-content";
 import { trackEvent } from "@/lib/analytics";
 import { openCookieSettings } from "@/lib/consent";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 const { contact, brand } = jlhContent;
 
@@ -174,15 +176,15 @@ export function MobileFooter() {
         {/* Bloco de Assinatura da Marca em Destaque */}
         <div className="mt-6 rounded-2xl bg-[#1A1714]/75 border border-[#F5F2EB]/8 p-5 flex flex-col gap-4">
           <div className="flex items-center gap-3.5">
-            <Image
-              src={brand.logo.src}
+            <BrandLogo
               alt={brand.logo.alt}
               width={96}
               height={96}
               loading="lazy"
               quality={100}
               sizes="48px"
-              className="h-12 w-12 aspect-square object-contain shrink-0 drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+              className="h-12 w-12"
+              imgClassName="drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
             />
             <div className="flex flex-col min-w-0">
               <span className="font-display text-[0.95rem] font-semibold tracking-[0.14em] leading-none text-[#F5F2EB]">
@@ -206,6 +208,26 @@ export function MobileFooter() {
             />
           </motion.button>
         </div>
+
+        {SEASONAL_THEME.christmas && (
+          <div className="jlh-xmas-strip mt-5 rounded-xl px-4 py-3">
+            <Image
+              src="/images/christmas-sprig.svg"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={16}
+              unoptimized
+              className="h-4 w-9 shrink-0 opacity-90"
+            />
+            <p className="font-sans text-xs leading-relaxed text-[#F5F2EB]/78">
+              <span className="font-medium text-[#C5A47E]">
+                {SEASONAL_THEME.greeting}
+              </span>{" "}
+              — {SEASONAL_THEME.footerMessage}
+            </p>
+          </div>
+        )}
 
         {/* Faixa Legal e Direitos Autorais Completa */}
         <div className="mt-6 border-t border-[#F5F2EB]/10 pt-5 flex flex-col gap-2">

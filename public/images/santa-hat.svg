@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="jlhHatVelvet" x1="22" y1="8" x2="96" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E22229"/>
+      <stop offset="52%" stop-color="#C21820"/>
+      <stop offset="100%" stop-color="#8C1016"/>
+    </linearGradient>
+    <linearGradient id="jlhHatSpecular" x1="28" y1="12" x2="66" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF787D" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E22229" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jlhHatCuff" x1="12" y1="42" x2="84" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="60%" stop-color="#F5F2EB"/>
+      <stop offset="100%" stop-color="#EAE4D8"/>
+    </linearGradient>
+    <radialGradient id="jlhHatPom" cx="0.35" cy="0.3" r="0.72">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="65%" stop-color="#F2EDE2"/>
+      <stop offset="100%" stop-color="#DFD7C8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle contact shadow hugging the circular emblem rim -->
+  <path
+    d="M12 58.5C28 45.5 64 45 84 59.5C64 52 30 51.5 12 58.5Z"
+    fill="#141210"
+    fill-opacity="0.26"
+  />
+
+  <!-- Velvet crimson crown curving cleanly into the top-right quadrant -->
+  <path
+    d="M16 49C18 28 33 12 55 10C77 8 96 20 105 46C106.5 50.5 106 54.5 103.5 57C98.5 54 91.5 50 83 51.5C66 42 36 41.5 16 49Z"
+    fill="url(#jlhHatVelvet)"
+  />
+
+  <!-- Soft specular sheen along the upper-left curve -->
+  <path
+    d="M22 44C25 27 38 15 56 13C66 12 75 15 82 21C69 17 51 19 38 29C30 35 25 40 22 44Z"
+    fill="url(#jlhHatSpecular)"
+  />
+
+  <!-- Subtle fabric fold shadow near the rightward tip -->
+  <path
+    d="M73 32C84 35 93 43 99 54.5C94 52.5 89 51 83.5 51.5C78 44 75 37 73 32Z"
+    fill="#5D080D"
+    fill-opacity="0.32"
+  />
+
+  <!-- Warm-linen arched cuff hugging the top disc arc -->
+  <path
+    d="M10 55.5C9.2 51.2 11.4 47.4 15.6 46C36 39 62 39.2 81.8 47.6C85.6 49.2 87.2 53 85.4 56.6C84 59.2 80.6 59.8 77.6 58.2C59.8 49.4 35.4 49.2 17 57.6C13.8 59 10.6 58.2 10 55.5Z"
+    fill="url(#jlhHatCuff)"
+  />
+
+  <!-- Champagne-gold architectural hairline trim along cuff seam -->
+  <path
+    d="M16.5 46.6C36.2 40 61.5 40.2 80.8 48.2"
+    stroke="#C5A47E"
+    stroke-opacity="0.55"
+    stroke-width="1.05"
+    stroke-linecap="round"
+  />
+
+  <!-- Soft warm-linen pom-pom nestled in empty top-right space -->
+  <circle cx="105" cy="61.5" r="10.2" fill="url(#jlhHatPom)" />
+  <circle
+    cx="105"
+    cy="61.5"
+    r="9.7"
+    stroke="#C5A47E"
+    stroke-opacity="0.24"
+    stroke-width="0.9"
+  />
+</svg>

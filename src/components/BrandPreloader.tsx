@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SawBladeIcon } from "@/components/SawBladeIcon";
 import { jlhContent } from "@/data/jlh-content";
+import { SEASONAL_THEME } from "@/lib/seasonal";
 
 declare global {
   interface Window {
@@ -148,14 +149,13 @@ export function BrandPreloader() {
           transition={{ duration: BRAND_REVEAL_DURATION_S, ease: REVEAL_EASE }}
           className="relative z-10 flex flex-col items-center will-change-transform"
         >
-          <Image
-            src={jlhContent.brand.logo.src}
+          <BrandLogo
             alt={jlhContent.brand.logo.alt}
             width={56}
             height={56}
             loading="eager"
             unoptimized
-            className="h-14 w-14 aspect-square object-contain"
+            className="h-14 w-14"
           />
           <span className="mt-3.5 font-display text-xs font-semibold tracking-[0.26em] text-[#F5F2EB]">
             {jlhContent.brand.shortName}
@@ -198,6 +198,22 @@ export function BrandPreloader() {
         >
           {jlhContent.brand.region}
         </motion.span>
+
+        {SEASONAL_THEME.christmas && (
+          <motion.span
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: TRACK_REVEAL_DELAY_S,
+              duration: TRACK_REVEAL_DURATION_S,
+              ease: REVEAL_EASE,
+            }}
+            className="relative z-10 mt-2 inline-flex items-center gap-1.5 font-sans text-[11px] tracking-[0.14em] text-[#C5A47E]/85"
+          >
+            <span aria-hidden="true">✦</span>
+            <span>{SEASONAL_THEME.greeting}</span>
+          </motion.span>
+        )}
 
         <motion.span
           initial={{ opacity: 0 }}
