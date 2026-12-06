@@ -57,14 +57,43 @@ export function ContactFooter() {
       className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient border-t border-[#C5A47E]/16 text-[#F5F2EB]"
     >
       <div className="container-arch relative z-10 section-y pb-24 lg:pb-12">
-        <div className="pb-10 md:pb-16 grid grid-cols-12 items-start gap-y-8 lg:gap-x-12">
-          <div className="col-span-12 lg:col-span-5">
-            <MaskText as="h2" className="type-h2 max-w-[16ch] text-[#F5F2EB]">
-              {contact.title}
-            </MaskText>
-            <MaskText as="p" className="type-lead mt-4 text-[#F5F2EB]/75 max-w-[42ch]">
-              {contact.description}
-            </MaskText>
+        <div className="pb-10 md:pb-12 grid grid-cols-12 items-stretch gap-y-8 lg:gap-x-12">
+          <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-8">
+            <div>
+              <MaskText as="h2" className="type-h2 max-w-[16ch] text-[#F5F2EB]">
+                {contact.title}
+              </MaskText>
+              <MaskText as="p" className="type-lead mt-4 text-[#F5F2EB]/75 max-w-[42ch]">
+                {contact.description}
+              </MaskText>
+            </div>
+
+            <dl className="border-t border-[#F5F2EB]/12 pt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+              <div>
+                <dt className="type-label text-[#C5A47E]/85">Fabricação própria</dt>
+                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82">
+                  Campo Limpo Paulista · SP
+                </dd>
+              </div>
+              <div>
+                <dt className="type-label text-[#C5A47E]/85">Garantia</dt>
+                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82">
+                  5+ anos e pós-venda direto
+                </dd>
+              </div>
+              <div>
+                <dt className="type-label text-[#C5A47E]/85">Avaliação Google</dt>
+                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82 tabular-nums">
+                  {contact.googleRating.score} ★ · 66 avaliações reais
+                </dd>
+              </div>
+              <div>
+                <dt className="type-label text-[#C5A47E]/85">Atendimento</dt>
+                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82 tabular-nums">
+                  Seg a sex · 08:00 às 18:00
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <div className="col-span-12 lg:col-span-7">
@@ -73,8 +102,7 @@ export function ContactFooter() {
         </div>
 
         {/* Architectural Footer Cards */}
-        <HairlineRule className="bg-white/12" />
-        <div className="pt-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5">
+        <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5">
           <a
             href={contact.googleRating.url}
             target="_blank"

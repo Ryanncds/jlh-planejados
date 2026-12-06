@@ -72,7 +72,7 @@ export function AmbientesSection() {
     <section
       ref={sectionRef}
       id={environments.id}
-      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient text-[#F5F2EB] py-14 pb-20 lg:section-y"
+      className="relative z-20 scroll-mt-24 overflow-hidden surface-dark-ambient text-[#F5F2EB] py-14 pb-20 lg:py-[var(--spacing-section-y)]"
     >
       <div className="container-arch relative z-10">
         <header className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-6 pb-5 md:pb-7">
