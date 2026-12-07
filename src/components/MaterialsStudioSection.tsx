@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LuxuryButton } from "@/components/LuxuryButton";
@@ -16,6 +16,19 @@ import {
 } from "@/data/materials-reviews-faq";
 import { trackEvent } from "@/lib/analytics";
 import { EASE_EXPO, SPRING_LAYOUT } from "@/lib/motion";
+
+const emptySubscribe = () => () => {};
+const CURATED_STAGE_PHOTO_SET = new Set(CURATED_PALETTES.map((p) => p.photo));
+const ALL_STAGE_PHOTOS = Array.from(
+  new Map<string, { src: string; label: string }>([
+    ...CURATED_PALETTES.map(
+      (p) => [p.photo, { src: p.photo, label: p.photoLabel }] as const
+    ),
+    ...MATERIAL_SWATCHES.map(
+      (s) => [s.photo, { src: s.photo, label: s.photoLabel }] as const
+    ),
+  ]).values()
+);
 
 type StudioMode = "colors" | "hardware";
 type CustomSlot = "primary" | "contrast";
@@ -43,6 +56,11 @@ function SwatchFinishBar({
 }
 
 export function MaterialsStudioSection() {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const reducedMotion = useReducedMotion() ?? false;
   const [mode, setMode] = useState<StudioMode>("colors");
   const [activePaletteId, setActivePaletteId] = useState<string>(
@@ -176,30 +194,46 @@ export function MaterialsStudioSection() {
             {/* Palco Fotográfico + 2 Placas Táteis (Topo no mobile, Esquerda no desktop) */}
             <div className="col-span-12 lg:col-span-7 flex flex-col gap-3.5">
               <div className="jlh-photo-grade relative aspect-[16/10] sm:aspect-[16/11] w-full bg-[#1C1916]">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={stagePhoto}
-                    initial={
-                      reducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 1.02 }
-                    }
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35, ease: EASE_EXPO }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={stagePhoto}
-                      alt={`Referência visual de acabamento em MDF — ${stagePhotoLabel}`}
-                      fill
-                      loading="lazy"
-                      quality={92}
-                      sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+                {mounted ? (
+                  ALL_STAGE_PHOTOS.map((photo) => {
+                    const isActive = photo.src === stagePhoto;
+                    return (
+                      <Image
+                        key={photo.src}
+                        src={photo.src}
+                        alt={
+                          isActive
+                            ? `Referência visual de acabamento em MDF — ${stagePhotoLabel}`
+                            : ""
+                        }
+                        aria-hidden={!isActive}
+                        fill
+                        loading={
+                          CURATED_STAGE_PHOTO_SET.has(photo.src) || isActive
+                            ? "eager"
+                            : "lazy"
+                        }
+                        quality={92}
+                        sizes="(min-width: 1024px) 58vw, 100vw"
+                        className={`object-cover !transition-none ${
+                          isActive
+                            ? "opacity-100 z-10"
+                            : "opacity-0 pointer-events-none z-0"
+                        }`}
+                      />
+                    );
+                  })
+                ) : (
+                  <Image
+                    src={stagePhoto}
+                    alt={`Referência visual de acabamento em MDF — ${stagePhotoLabel}`}
+                    fill
+                    loading="lazy"
+                    quality={92}
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="object-cover !transition-none"
+                  />
+                )}
               </div>
               <p className="font-sans text-[0.76rem] text-muted">
                 Referência visual de acabamento · {stagePhotoLabel}
@@ -557,7 +591,7 @@ export function MaterialsStudioSection() {
                     height={brand.logoHeight}
                     unoptimized
                     loading="lazy"
-                    className={`w-auto max-w-[132px] object-contain object-left grayscale contrast-110 opacity-80 transition-all duration-200 group-hover:grayscale-0 group-hover:opacity-100 ${brand.scaleClass ?? "max-h-6"}`}
+                    className={`w-auto max-w-[132px] object-contain object-left grayscale contrast-125 brightness-90 opacity-85 transition-all duration-200 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:opacity-100 ${brand.scaleClass ?? "max-h-6"}`}
                   />
                 </div>
                 <span className="font-sans text-[0.72rem] text-muted">

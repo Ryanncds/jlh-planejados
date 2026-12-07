@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const landingEntries: MetadataRoute.Sitemap = SEO_LANDING_PAGES.map(
     (page) => ({
       url: `${SITE_URL}/${page.slug}`,
-      lastModified: "2026-12-05",
+      lastModified: "2026-12-06",
       changeFrequency: "monthly",
       priority: 0.9,
       images: page.gallery.map((media) => `${SITE_URL}${media.src}`),
@@ -26,23 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: "2026-12-05",
+      lastModified: "2026-12-06",
       changeFrequency: "monthly",
       priority: 1.0,
       images: projectImages,
     },
     ...landingEntries,
-    {
-      url: `${SITE_URL}/privacidade`,
-      lastModified: "2026-12-05",
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/cookies`,
-      lastModified: "2026-12-05",
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
   ];
 }

@@ -215,8 +215,8 @@ export function AmbientesSection() {
 
                   <div className="px-0.5 md:px-1 flex items-baseline justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <div className="flex items-baseline gap-2.5">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <div className="flex items-baseline gap-2.5 min-w-0">
                           <span className="jlh-idx">
                             {String(realIndex + 1).padStart(2, "0")}
                           </span>
@@ -226,7 +226,7 @@ export function AmbientesSection() {
                         </div>
 
                         {galleryCount > 1 && (
-                          <span className="type-label text-[0.75rem] text-[#C5A47E]/82 shrink-0">
+                          <span className="type-label text-[0.75rem] text-[#C5A47E]/82 whitespace-nowrap shrink-0">
                             {String(galleryCount).padStart(2, "0")} mídias
                             {hasVideo ? " · Vídeo" : ""}
                           </span>

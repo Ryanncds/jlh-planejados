@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { buildOrganizationJsonLd } from "@/components/JsonLdSchema";
 import { LuxuryButton } from "@/components/LuxuryButton";
 import {
   FiveStarsIcon,
@@ -41,6 +42,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildOrganizationJsonLd(),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

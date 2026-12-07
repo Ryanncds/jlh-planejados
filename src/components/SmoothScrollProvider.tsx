@@ -39,6 +39,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       // Never lock <html> on iOS Safari; lock only <body>
       document.documentElement.style.overflow = "";
       document.body.style.overflow = locked ? "hidden" : "";
+      document.body.dataset.scrollLocked = locked ? "true" : "false";
+      document.body.classList.toggle("overflow-hidden", locked);
 
       if (lenisInstance) {
         if (locked) lenisInstance.stop();
@@ -187,6 +189,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       coarsePointerQuery.removeEventListener("change", syncMode);
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
+      delete document.body.dataset.scrollLocked;
+      document.body.classList.remove("overflow-hidden");
     };
   }, []);
 

@@ -223,6 +223,10 @@ export function HeroSection() {
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-[3]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-32 lg:h-36 bg-gradient-to-b from-[#0E0D0C]/80 via-[#0E0D0C]/42 to-transparent"
+      />
 
       {/* Única barra lateral de canais sociais */}
       <aside

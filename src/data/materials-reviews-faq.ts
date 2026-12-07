@@ -243,7 +243,7 @@ export const HARDWARE_SYSTEMS: HardwareSystem[] = [
   {
     id: "invisivel-slow",
     title: "Corrediças invisíveis com amortecimento",
-    brands: "Blum · Häfele · FGVTN",
+    brands: "Blum · Häfele · FGV",
     description:
       "Trilho oculto sob a gaveta, extração total e fechamento suave sem batidas — acabamento limpo por dentro e por fora.",
     finish: "Aço escovado / trilho oculto",
@@ -251,7 +251,7 @@ export const HARDWARE_SYSTEMS: HardwareSystem[] = [
   {
     id: "telescopica-reforcada",
     title: "Telescópicas reforçadas + dobradiças slow motion",
-    brands: "FGVTN · Häfele · Hettich",
+    brands: "FGV · Häfele · Hettich",
     description:
       "Extração total de alta carga para gavetões de cozinha e dobradiças com sistema click e amortecedor integrado.",
     finish: "Aço zincado / níquel fosco",
@@ -311,9 +311,9 @@ export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
     name: "Blum",
     category: "Ferragens de precisão",
     logoSrc: "/images/marcas/blum.svg",
-    logoWidth: 100,
-    logoHeight: 50,
-    scaleClass: "max-h-[28px]",
+    logoWidth: 143,
+    logoHeight: 39,
+    scaleClass: "max-h-[22px]",
   },
   {
     name: "Häfele",
@@ -324,12 +324,12 @@ export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
     scaleClass: "max-h-[18px]",
   },
   {
-    name: "FGVTN",
+    name: "FGV",
     category: "Corrediças & dobradiças",
     logoSrc: "/images/marcas/fgvtn.png",
-    logoWidth: 117,
-    logoHeight: 71,
-    scaleClass: "max-h-[26px]",
+    logoWidth: 86,
+    logoHeight: 45,
+    scaleClass: "max-h-[24px]",
   },
   {
     name: "Rometal",
@@ -351,7 +351,7 @@ export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
 
 export const PROVENANCE_BRANDS = {
   boards: ["Duratex", "Guararapes", "Arauco", "Berneck", "Eucatex", "Rehau"],
-  hardware: ["Blum", "Häfele", "FGVTN", "Rometal", "Hettich"],
+  hardware: ["Blum", "Häfele", "FGV", "Rometal", "Hettich"],
   distributor: "Madeiranit",
   legalNotice:
     "Utilizamos chapas de MDF 15mm e 18mm, fitas de borda e ferragens originais em nossos projetos. As marcas e logotipos acima pertencem a seus respectivos titulares e são exibidos em caráter estritamente informativo sobre a procedência dos insumos aplicados (LPI, art. 132).",
@@ -373,11 +373,6 @@ export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
     dateLabel: "1 ano atrás",
     text: "Excelente profissional, comprometido, respeita os prazos, preço justo. O desafio desse trabalho foi instalar uma lava-louça em um armário que já existia, e o Júlio conseguiu executar o trabalho com excelência — nem parece que a lava-louça foi encaixada em um antigo paneleiro.",
   },
-  {
-    author: "Leila Godoy",
-    dateLabel: "6 anos atrás",
-    text: "Profissional competente, pontual e muito detalhista, material de ótima qualidade. Recomendo o trabalho da empresa, além do preço justo. Amei a minha cozinha.",
-  },
 ];
 
 export const HOME_FAQS: FaqItem[] = [
@@ -397,7 +392,7 @@ export const HOME_FAQS: FaqItem[] = [
     id: "materiais-ferragens",
     question: "Quais marcas de MDF e ferragens são utilizadas nos móveis?",
     answer:
-      "Trabalhamos com chapas de MDF 15mm e 18mm, fitas de borda em ABS/PVC e ferragens com amortecimento de fabricantes reconhecidos — Duratex, Guararapes, Arauco, Berneck, Eucatex, Rehau, Blum, Häfele, FGVTN, Rometal e Hettich — adquiridos junto a distribuidores especializados.",
+      "Trabalhamos com chapas de MDF 15mm e 18mm, fitas de borda em ABS/PVC e ferragens com amortecimento de fabricantes reconhecidos — Duratex, Guararapes, Arauco, Berneck, Eucatex, Rehau, Blum, Häfele, FGV, Rometal e Hettich — adquiridos junto a distribuidores especializados.",
   },
   {
     id: "garantia-pos-venda",
