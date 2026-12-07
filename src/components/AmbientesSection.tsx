@@ -170,9 +170,9 @@ export function AmbientesSection() {
                     aria-label={`Abrir galeria do projeto: ${item.title}`}
                     className={`jlh-photo-grade jlh-photo-btn-d focus-visible:outline-2 focus-visible:outline-[#C5A47E] ${mediaHeightClass}`}
                   >
-                    <PhotoReveal>
+                    <PhotoReveal as="span">
                       {isLandscape ? (
-                        <ScrollDepthFrame className="h-full w-full" shift={6}>
+                        <ScrollDepthFrame as="span" className="h-full w-full" shift={6}>
                           <Image
                             src={item.media.src}
                             alt={item.media.alt}

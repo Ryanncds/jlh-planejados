@@ -3,10 +3,15 @@ import {
   HOME_FAQS,
   PROVENANCE_BRANDS,
 } from "@/data/materials-reviews-faq";
-import { SEO_LANDING_PAGES } from "@/data/seo-landing-pages";
+import { SEO_LANDING_PAGES, getSeoLandingPage } from "@/data/seo-landing-pages";
 import { SITE_URL } from "@/lib/site-config";
 
-export const VALID_MARKDOWN_ROUTES = new Set(["/", "/privacidade", "/cookies"]);
+export const VALID_MARKDOWN_ROUTES = new Set([
+  "/",
+  "/privacidade",
+  "/cookies",
+  ...SEO_LANDING_PAGES.map((page) => `/${page.slug}`),
+]);
 
 const CITIES_SERVED = [
   "Campo Limpo Paulista",
@@ -82,6 +87,8 @@ export function buildHomeMarkdown(): string {
     "",
     `## Materiais, ferragens e garantia`,
     "",
+    `- **História:** Atuação desde ${brand.foundedYear} com fabricação própria em Campo Limpo Paulista.`,
+    `- **Prazo médio de fabricação e entrega:** ${brand.deliveryTimeSummary}`,
     `- **Chapas e fitas:** ${PROVENANCE_BRANDS.boards.join(", ")} (MDF 15mm e 18mm via distribuição especializada como ${PROVENANCE_BRANDS.distributor}).`,
     `- **Ferragens:** ${PROVENANCE_BRANDS.hardware.join(", ")} (corrediças ocultas, telescópicas e dobradiças slow motion).`,
     `- **${guarantees.warrantyLabel}:** ${guarantees.warrantySummary}`,
@@ -181,10 +188,8 @@ export function buildCookiesMarkdown(): string {
 export function buildNotFoundMarkdown(requestedPath: string): string {
   const safePath =
     requestedPath
-      .replace(/[\r\n\t`<>]/g, "")
-      .replace(/[\x00-\x1f\x7f]/g, "")
-      .trim()
-      .slice(0, 160) || "/";
+      .replace(/[^a-zA-Z0-9/_\-.]/g, "")
+      .slice(0, 120) || "/";
 
   const { brand, contact } = jlhContent;
 
@@ -196,6 +201,9 @@ export function buildNotFoundMarkdown(requestedPath: string): string {
     `## Rotas válidas disponíveis`,
     "",
     `- Página inicial (visão geral, ambientes, processo e garantia): ${SITE_URL}/`,
+    ...SEO_LANDING_PAGES.map(
+      (page) => `- [${page.shortLabel}](${SITE_URL}/${page.slug}): ${page.lead}`
+    ),
     `- Política de Privacidade: ${SITE_URL}/privacidade`,
     `- Política de Cookies: ${SITE_URL}/cookies`,
     "",
@@ -207,13 +215,62 @@ export function buildNotFoundMarkdown(requestedPath: string): string {
   ].join("\n");
 }
 
+export function buildSeoLandingMarkdown(slug: string): string | null {
+  const page = getSeoLandingPage(slug);
+  if (!page) return null;
+
+  const { brand, contact } = jlhContent;
+  const highlightsMd = page.highlights
+    .map((item) => `- **${item.title}:** ${item.detail}`)
+    .join("\n");
+  const faqsMd = page.faqs
+    .map((faq) => `- **${faq.question}** ${faq.answer}`)
+    .join("\n");
+  const relatedMd = SEO_LANDING_PAGES.filter((p) => p.slug !== page.slug)
+    .map((p) => `- [${p.shortLabel}](${SITE_URL}/${p.slug}): ${p.lead}`)
+    .join("\n");
+
+  return [
+    `# ${page.h1}`,
+    "",
+    `> ${page.lead}`,
+    "",
+    `## Diferenciais e especificações`,
+    "",
+    highlightsMd,
+    "",
+    `## Materiais e processo`,
+    "",
+    `- **Atuação:** ${brand.sinceLabel} com fabricação própria em Campo Limpo Paulista para ${brand.region}.`,
+    `- **Prazo médio de fabricação e entrega:** ${brand.deliveryTimeSummary}`,
+    `- **Garantia:** 5+ anos estrutural e de acabamento com pós-venda direto.`,
+    "",
+    `## Dúvidas frequentes`,
+    "",
+    faqsMd,
+    "",
+    `## Outros ambientes e regiões`,
+    "",
+    relatedMd,
+    "",
+    `## Contato oficial`,
+    "",
+    `- **WhatsApp:** ${contact.whatsapp} — ${contact.whatsappUrl}`,
+    `- **Endereço:** ${contact.address}`,
+    `- **Horário:** ${contact.openingHours}`,
+    `- **Página inicial:** ${SITE_URL}/`,
+    `- **Guia llms.txt:** ${SITE_URL}/llms.txt`,
+    `- **Sitemap:** ${SITE_URL}/sitemap.xml`,
+  ].join("\n");
+}
+
 export function buildLlmsTxt(): string {
   const { brand, environments, process, guarantees, contact } = jlhContent;
 
   return [
     `# ${brand.name}`,
     "",
-    `> Marcenaria JLH (Marcenaria JLh móveis planejados) — fabricação própria de móveis planejados sob medida em Campo Limpo Paulista (SP), atendendo Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva com 5+ anos de garantia e pós-venda direto.`,
+    `> Marcenaria JLH (Marcenaria JLh móveis planejados) — desde ${brand.foundedYear} com fabricação própria de móveis planejados sob medida em Campo Limpo Paulista (SP), atendendo Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva com prazo médio de ${brand.deliveryTimeLabel} conforme a escala do projeto, 5+ anos de garantia e pós-venda direto.`,
     "",
     `## When to use this`,
     "",

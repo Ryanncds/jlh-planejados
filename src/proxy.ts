@@ -5,9 +5,9 @@ import {
   wantsMarkdown,
 } from "@/lib/agent-markdown";
 
-const STATIC_PREFIXES = ["/_next/", "/images/", "/api/"];
+const STATIC_PREFIXES = ["/_next/", "/images/", "/videos/", "/api/"];
 const STATIC_ASSET_RE =
-  /\.(?:png|jpe?g|webp|gif|svg|ico|css|js|mjs|map|woff2?|ttf|eot|pdf|mp4|webm|txt|xml)$/i;
+  /\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|map|woff2?|ttf|eot|pdf|mp4|webm|txt|xml|html)$/i;
 
 function markdownResponse(
   body: string,
@@ -22,6 +22,7 @@ function markdownResponse(
       Vary: "Accept",
       "Cache-Control": cacheControl,
       "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }
@@ -59,6 +60,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|images/|favicon\\.ico|icon\\.png|apple-icon\\.png|icon-192\\.png|icon-jlh\\.png|apple-icon-jlh\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|8f3c9a2e4b7d1056a9e2c4f8b1d30762\\.txt|googled332d0b96583700a\\.html|BingSiteAuth\\.xml).*)",
+    "/((?!_next/static|_next/image|images/|videos/|favicon\\.ico|icon\\.png|apple-icon\\.png|icon-192\\.png|icon-jlh\\.png|apple-icon-jlh\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|BingSiteAuth\\.xml|[a-f0-9]{32}\\.txt|google[a-f0-9]+\\.html).*)",
   ],
 };

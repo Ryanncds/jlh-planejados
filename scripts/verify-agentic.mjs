@@ -19,14 +19,11 @@ const CURL_BIN = process.platform === "win32" ? "curl.exe" : "curl";
 
 function parseHttpResponse(raw) {
   const normalized = raw.replace(/\r\n/g, "\n");
-  // Handle possible multiple header blocks from -L redirects
   const parts = normalized.split("\n\n");
   let headerBlockIndex = 0;
   for (let i = 0; i < parts.length - 1; i++) {
     if (/^HTTP\/\d/i.test(parts[i])) {
       headerBlockIndex = i;
-    } else {
-      break;
     }
   }
   const headerBlock = parts[headerBlockIndex] || "";
@@ -169,6 +166,28 @@ async function main() {
     assert.match(t1.body, /\/sitemap\.xml/, "T1: deve conter link /sitemap.xml");
     console.log(
       `[PASS] T1 GET / (Accept: text/markdown) -> HTTP ${t1.status} | Content-Type: ${t1.headers["content-type"]} | Vary: ${t1.headers["vary"]} | bytes=${t1.body.length}`
+    );
+
+    // 1b. GET /cozinhas-planejadas com Accept: text/markdown
+    const t1b = await runCurl(`${BASE_URL}/cozinhas-planejadas`, "text/markdown");
+    assert.equal(
+      t1b.status,
+      200,
+      "T1b: esperado HTTP 200 em /cozinhas-planejadas com text/markdown"
+    );
+    assert.match(
+      t1b.headers["content-type"] || "",
+      /text\/markdown/i,
+      "T1b: Content-Type deve ser text/markdown"
+    );
+    assert.match(
+      t1b.headers["vary"] || "",
+      /(?:^|,)\s*accept\s*(?:,|$)/i,
+      "T1b: Vary deve conter Accept"
+    );
+    assert.ok(t1b.body.trim().length >= 400, "T1b: corpo Markdown >= 400 chars");
+    console.log(
+      `[PASS] T1b GET /cozinhas-planejadas (Accept: text/markdown) -> HTTP ${t1b.status} | Vary: ${t1b.headers["vary"]} | bytes=${t1b.body.length}`
     );
 
     // 2. GET / com Accept: text/html

@@ -115,7 +115,7 @@ function createParticles(
 }
 
 export function ChristmasAmbient({
-  className = "pointer-events-none absolute inset-0 z-[4] h-full w-full",
+  className = "pointer-events-none fixed inset-0 z-[4] h-full w-full",
 }: ChristmasAmbientProps) {
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -131,11 +131,10 @@ export function ChristmasAmbient({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const target = canvas.parentElement ?? canvas;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = motionQuery.matches;
     let tabVisible = !document.hidden;
-    let isInView = true;
+    const isInView = true;
     let rafId = 0;
     let lastDrawMs = 0;
     let width = 0;
@@ -229,9 +228,8 @@ export function ChristmasAmbient({
     };
 
     const setup = () => {
-      const rect = target.getBoundingClientRect();
-      width = Math.round(rect.width);
-      height = Math.round(rect.height);
+      width = Math.round(window.innerWidth);
+      height = Math.round(window.innerHeight);
 
       if (width <= 0 || height <= 0) {
         stopLoop();
@@ -283,32 +281,14 @@ export function ChristmasAmbient({
 
     setup();
 
-    const ro = new ResizeObserver(setup);
-    ro.observe(target);
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        isInView = entry.isIntersecting;
-        if (isInView && (width <= 0 || height <= 0)) {
-          setup();
-        } else {
-          syncLoop();
-        }
-      },
-      { threshold: 0 }
-    );
-    io.observe(target);
-
+    window.addEventListener("resize", setup, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
     motionQuery.addEventListener("change", handleMotion);
 
     return () => {
       stopLoop();
-      ro.disconnect();
-      io.disconnect();
+      window.removeEventListener("resize", setup);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibility);
       motionQuery.removeEventListener("change", handleMotion);

@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
+const hasGoogleAds = Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim());
+
+const SEO_MARKDOWN_PATHS = [
+  "/cozinhas-planejadas",
+  "/areas-gourmet",
+  "/closets-e-dormitorios",
+  "/salas-e-paineis",
+  "/moveis-planejados-jundiai",
+  "/moveis-planejados-campo-limpo-paulista",
+] as const;
 
 const cspDirectives = [
   "default-src 'self'",
@@ -10,14 +20,31 @@ const cspDirectives = [
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
     "https://googleads.g.doubleclick.net",
+    hasGoogleAds ? "https://www.googleadservices.com" : "",
   ]
     .filter(Boolean)
     .join(" "),
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.com.br",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  [
+    "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.com.br",
+    hasGoogleAds
+      ? "https://www.googleadservices.com https://pagead2.googlesyndication.com"
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" "),
+  "font-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' blob: data: https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.com.br",
+  "frame-src 'none'",
+  "worker-src 'self' blob:",
+  [
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.com.br",
+    hasGoogleAds
+      ? "https://www.googleadservices.com https://pagead2.googlesyndication.com"
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" "),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -46,7 +73,16 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    value:
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  },
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "X-Permitted-Cross-Domain-Policies",
+    value: "none",
   },
   {
     key: "X-DNS-Prefetch-Control",
@@ -61,21 +97,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  transpilePackages: ["three"],
   allowedDevOrigins: [
     "localhost",
     "127.0.0.1",
     ...(process.env.DEV_LAN_ORIGIN ? [process.env.DEV_LAN_ORIGIN] : []),
-    "192.168.*.*",
-    "10.*.*.*",
-    "172.16.*.*",
-    "172.17.*.*",
-    "172.18.*.*",
-    "172.19.*.*",
-    "172.2*.*.*",
-    "172.30.*.*",
-    "172.31.*.*",
-    "*.local",
   ],
   cacheComponents: true,
   partialPrefetching: true,
@@ -122,6 +147,12 @@ const nextConfig: NextConfig = {
           has: markdownAcceptHas,
           missing: markdownAcceptMissing,
         },
+        ...SEO_MARKDOWN_PATHS.map((source) => ({
+          source,
+          destination: `/api/markdown${source}`,
+          has: markdownAcceptHas,
+          missing: markdownAcceptMissing,
+        })),
       ],
     };
   },
@@ -130,15 +161,6 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
-      },
-      {
-        source: "/models/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
       },
       {
         source: "/",
@@ -170,6 +192,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...SEO_MARKDOWN_PATHS.map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Vary",
+            value:
+              "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+          },
+        ],
+      })),
     ];
   },
   turbopack: {

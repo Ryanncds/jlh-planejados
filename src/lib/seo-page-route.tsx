@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SeoLandingTemplate } from "@/components/SeoLandingTemplate";
 import { SiteIconSprite } from "@/components/SiteIcons";
 import { getSeoLandingPage } from "@/data/seo-landing-pages";
-import { SITE_URL } from "@/lib/site-config";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/site-config";
 
 export function buildSeoPageMetadata(slug: string): Metadata {
   const page = getSeoLandingPage(slug);
@@ -10,7 +10,23 @@ export function buildSeoPageMetadata(slug: string): Metadata {
     throw new Error(`SEO landing page not found for slug: ${slug}`);
   }
 
-  const primaryImage = page.gallery[0];
+  const landscapeImage = page.gallery.find(
+    (item) => item.orientation === "landscape"
+  );
+  const ogImage = landscapeImage
+    ? {
+        url: `${SITE_URL}${landscapeImage.src}`,
+        secureUrl: `${SITE_URL}${landscapeImage.src}`,
+        alt: landscapeImage.alt,
+      }
+    : {
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: page.metaTitle,
+      };
   const canonicalUrl = `${SITE_URL}/${page.slug}`;
 
   return {
@@ -42,21 +58,13 @@ export function buildSeoPageMetadata(slug: string): Metadata {
       siteName: "JLH Planejados",
       title: page.metaTitle,
       description: page.metaDescription,
-      images: [
-        {
-          url: `${SITE_URL}${primaryImage.src}`,
-          secureUrl: `${SITE_URL}${primaryImage.src}`,
-          width: 1200,
-          height: 800,
-          alt: primaryImage.alt,
-        },
-      ],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: page.metaTitle,
       description: page.metaDescription,
-      images: [`${SITE_URL}${primaryImage.src}`],
+      images: [ogImage.url],
     },
   };
 }

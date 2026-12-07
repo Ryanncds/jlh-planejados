@@ -158,6 +158,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         cancelAnimationFrame(rafId);
         lenis.off("scroll", handleLenisScroll);
         gsap.ticker.remove(update);
+        gsap.ticker.lagSmoothing(500, 33);
         lenis.destroy();
         lenisInstance = null;
         window.__jlhScrollVelocity = 0;

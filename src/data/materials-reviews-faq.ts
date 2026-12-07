@@ -327,8 +327,8 @@ export const BRAND_SHOWCASE_ITEMS: BrandShowcaseItem[] = [
     name: "FGV",
     category: "Corrediças & dobradiças",
     logoSrc: "/images/marcas/fgvtn.png",
-    logoWidth: 86,
-    logoHeight: 45,
+    logoWidth: 117,
+    logoHeight: 71,
     scaleClass: "max-h-[24px]",
   },
   {
@@ -404,7 +404,13 @@ export const HOME_FAQS: FaqItem[] = [
     id: "fabricacao-propria",
     question: "A fabricação e a instalação são próprias ou terceirizadas?",
     answer:
-      "Todo o processo é executado pela nossa própria estrutura: medição presencial, projeto executivo em 3D, corte e usinagem na oficina em Campo Limpo Paulista e montagem feita diretamente pela equipe da JLH em Jundiaí e região, sem terceirizar a instalação.",
+      "Desde 2013, todo o processo é executado pela nossa própria estrutura: medição presencial, projeto executivo em 3D, corte e usinagem na oficina em Campo Limpo Paulista e montagem feita diretamente pela equipe da JLH em Jundiaí e região, sem terceirizar a instalação.",
+  },
+  {
+    id: "prazo-fabricacao-entrega",
+    question: "Qual é o prazo médio de fabricação e entrega?",
+    answer:
+      "O prazo médio de fabricação e entrega varia de 1 a 3 meses, dependendo da escala, da quantidade de ambientes e do detalhamento técnico do projeto. A previsão exata é alinhada no fechamento do projeto executivo.",
   },
   {
     id: "um-ambiente-ou-casa-toda",

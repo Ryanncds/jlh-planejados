@@ -71,8 +71,8 @@ export function ContactFooter() {
             <dl className="border-t border-[#F5F2EB]/12 pt-5 grid grid-cols-2 gap-x-6 gap-y-4">
               <div>
                 <dt className="type-label text-[#C5A47E]/85">Fabricação própria</dt>
-                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82">
-                  Campo Limpo Paulista · SP
+                <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82 tabular-nums">
+                  Desde 2013 · Campo Limpo Paulista, SP
                 </dd>
               </div>
               <div>
@@ -82,9 +82,9 @@ export function ContactFooter() {
                 </dd>
               </div>
               <div>
-                <dt className="type-label text-[#C5A47E]/85">Avaliação Google</dt>
+                <dt className="type-label text-[#C5A47E]/85">Prazo de entrega</dt>
                 <dd className="mt-1 font-sans text-[0.875rem] text-[#F5F2EB]/82 tabular-nums">
-                  {contact.googleRating.score} ★ · 66 avaliações reais
+                  {brand.deliveryTimeLabel} conforme a escala
                 </dd>
               </div>
               <div>
@@ -265,7 +265,7 @@ export function ContactFooter() {
                   {brand.shortName}
                 </span>
                 <span className="mt-1.5 font-sans text-xs text-[#F5F2EB]/65 leading-snug">
-                  Marcenaria JLH · Fabricação própria em Campo Limpo Paulista
+                  Marcenaria JLH · Desde 2013 em Campo Limpo Paulista
                 </span>
               </div>
             </div>

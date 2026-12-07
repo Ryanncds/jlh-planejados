@@ -175,9 +175,9 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         orientation: "landscape",
       },
       {
-        src: "/images/projetos/foto9-v2.webp",
-        alt: "Armários planejados em tom claro com prateleiras e iluminação embutida em ambiente gourmet",
-        caption: "Armários de apoio com iluminação integrada",
+        src: "/images/projetos/area-gourmet-terracota-churrasqueira-01.webp",
+        alt: "Área gourmet planejada sob medida com revestimento terracota, churrasqueira embutida e armários inferiores executados pela JLH Planejados",
+        caption: "Área gourmet com churrasqueira embutida e armários sob medida",
         orientation: "portrait",
       },
       {
@@ -279,7 +279,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         src: "/images/projetos/quarto-infantil-mezanino-v2.webp",
         alt: "Dormitório infantil com mezanino em madeira e grafite, escada e guarda-corpo executados pela JLH Planejados",
         caption: "Dormitório infantil com mezanino sob medida",
-        orientation: "landscape",
+        orientation: "portrait",
       },
     ],
     reviewIndices: [1, 0],
@@ -306,7 +306,7 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
         id: "closet-prazo",
         question: "Como são combinados prazos e etapas até a montagem?",
         answer:
-          "Após a medição técnica na obra e aprovação do projeto 3D, o prazo é combinado formalmente em contrato antes de iniciar o corte na marcenaria.",
+          "Após a medição técnica na obra e aprovação do projeto 3D, o prazo médio de fabricação e entrega varia de 1 a 3 meses conforme a escala do projeto e é formalizado antes de iniciar o corte na marcenaria.",
       },
     ],
     whatsappPrefill:

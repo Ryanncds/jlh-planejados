@@ -27,6 +27,60 @@
           "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
         }
       ]
+    },
+    {
+      "source": "/cozinhas-planejadas",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
+    },
+    {
+      "source": "/areas-gourmet",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
+    },
+    {
+      "source": "/closets-e-dormitorios",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
+    },
+    {
+      "source": "/salas-e-paineis",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
+    },
+    {
+      "source": "/moveis-planejados-jundiai",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
+    },
+    {
+      "source": "/moveis-planejados-campo-limpo-paulista",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept"
+        }
+      ]
     }
   ]
 }

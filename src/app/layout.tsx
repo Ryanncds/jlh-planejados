@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant_Garamond,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -11,25 +7,17 @@ import { SEASONAL_THEME } from "@/lib/seasonal";
 import { SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -39,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#151412",
+  themeColor: "#141210",
 };
 
 export const metadata: Metadata = {
@@ -92,9 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       data-season={SEASONAL_THEME.christmas ? "christmas" : undefined}
-      className={`${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased overflow-x-clip`}
+      className={`${plusJakarta.variable} ${dmSans.variable} antialiased overflow-x-clip`}
     >
-      <body className="min-h-[100svh] flex flex-col bg-[#151412] text-[#F2EEE6] overflow-x-clip">
+      <body className="min-h-[100svh] flex flex-col bg-[#141210] text-[#F5F2EB] overflow-x-clip">
         <SmoothScrollProvider>
           {children}
           <CookieConsentBanner />

@@ -1,7 +1,53 @@
-import Script from "next/script";
+"use client";
+
+import { useEffect } from "react";
+import {
+  applyGoogleConsentUpdate,
+  buildGoogleConsentState,
+  CONSENT_UPDATED_EVENT,
+  readStoredConsent,
+  type ConsentPreferences,
+} from "@/lib/consent";
 
 const GA_ID_PATTERN = /^G-[A-Z0-9]+$/i;
 const ADS_ID_PATTERN = /^AW-[0-9]+$/i;
+const GTAG_SCRIPT_ID = "jlh-gtag-js";
+
+function ensureGtagBootstrapped(gaId: string, adsId: string, consent: ConsentPreferences) {
+  if (typeof window === "undefined") return;
+
+  const primaryTagId = gaId || adsId;
+  if (!primaryTagId) return;
+
+  if (typeof window.gtag !== "function") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+    window.gtag("consent", "default", {
+      ...buildGoogleConsentState(consent),
+      wait_for_update: 500,
+    });
+    window.gtag("js", new Date());
+    if (gaId) {
+      window.gtag("config", gaId);
+    }
+    if (adsId) {
+      window.gtag("config", adsId);
+    }
+  } else {
+    applyGoogleConsentUpdate(consent);
+  }
+
+  if (!document.getElementById(GTAG_SCRIPT_ID)) {
+    const script = document.createElement("script");
+    script.id = GTAG_SCRIPT_ID;
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`;
+    document.head.appendChild(script);
+  }
+}
 
 export function AnalyticsScripts() {
   const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "";
@@ -10,68 +56,30 @@ export function AnalyticsScripts() {
   const gaId = GA_ID_PATTERN.test(rawGaId) ? rawGaId : "";
   const adsId = ADS_ID_PATTERN.test(rawAdsId) ? rawAdsId : "";
 
-  const primaryTagId = gaId || adsId;
-  if (!primaryTagId) {
-    return null;
-  }
+  useEffect(() => {
+    if (!gaId && !adsId) return;
 
-  const configCalls = [
-    gaId ? `gtag('config', '${gaId}');` : "",
-    adsId ? `gtag('config', '${adsId}');` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
+    const syncConsent = (consent: ConsentPreferences | null) => {
+      if (!consent) return;
+      if (consent.analytics || consent.marketing) {
+        ensureGtagBootstrapped(gaId, adsId, consent);
+      } else if (typeof window.gtag === "function") {
+        applyGoogleConsentUpdate(consent);
+      }
+    };
 
-  const initScript = `
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
+    syncConsent(readStoredConsent());
 
-var consentDefaults = {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500
-};
+    const handleConsentUpdated = (event: Event) => {
+      const detail = (event as CustomEvent<ConsentPreferences>).detail;
+      syncConsent(detail ?? readStoredConsent());
+    };
 
-try {
-  var cookieEntry = document.cookie
-    .split('; ')
-    .find(function (row) { return row.indexOf('jlh_consent_v1=') === 0; });
-  var rawConsent = cookieEntry
-    ? decodeURIComponent(cookieEntry.slice('jlh_consent_v1='.length))
-    : window.localStorage.getItem('jlh_consent_v1');
+    window.addEventListener(CONSENT_UPDATED_EVENT, handleConsentUpdated);
+    return () => {
+      window.removeEventListener(CONSENT_UPDATED_EVENT, handleConsentUpdated);
+    };
+  }, [gaId, adsId]);
 
-  if (rawConsent) {
-    var parsed = JSON.parse(rawConsent);
-    if (parsed && parsed.version === 1) {
-      consentDefaults.analytics_storage = parsed.analytics ? 'granted' : 'denied';
-      var adState = parsed.marketing ? 'granted' : 'denied';
-      consentDefaults.ad_storage = adState;
-      consentDefaults.ad_user_data = adState;
-      consentDefaults.ad_personalization = adState;
-    }
-  }
-} catch (e) {}
-
-gtag('consent', 'default', consentDefaults);
-gtag('js', new Date());
-${configCalls}
-`;
-
-  return (
-    <>
-      <Script id="jlh-google-consent-init" strategy="afterInteractive">
-        {initScript}
-      </Script>
-      <Script
-        id="jlh-gtag-js"
-        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-          primaryTagId
-        )}`}
-        strategy="afterInteractive"
-      />
-    </>
-  );
+  return null;
 }

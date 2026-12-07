@@ -54,6 +54,11 @@ export function CookieConsentBanner() {
     }
 
     if (pathname === "/privacidade" || pathname === "/cookies") {
+      clearOpenTimer();
+      queueMicrotask(() => {
+        setIsOpen(false);
+        setIsCustomizing(false);
+      });
       return;
     }
 
@@ -94,6 +99,27 @@ export function CookieConsentBanner() {
       );
     };
   }, [clearOpenTimer]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (!readStoredConsent()) {
+          try {
+            window.sessionStorage.setItem(DISMISS_SESSION_KEY, "1");
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
+        setIsOpen(false);
+        setIsCustomizing(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   const commitPreferences = (analytics: boolean, marketing: boolean) => {
     saveConsentPreferences({ analytics, marketing });
@@ -212,6 +238,7 @@ export function CookieConsentBanner() {
                   }`}
                 >
                   <span
+                    aria-hidden="true"
                     className={`inline-block h-5 w-5 rounded-[1px] transition-transform duration-200 ${
                       analyticsEnabled
                         ? "translate-x-6 bg-[#141210]"
@@ -247,6 +274,7 @@ export function CookieConsentBanner() {
                   }`}
                 >
                   <span
+                    aria-hidden="true"
                     className={`inline-block h-5 w-5 rounded-[1px] transition-transform duration-200 ${
                       marketingEnabled
                         ? "translate-x-6 bg-[#141210]"

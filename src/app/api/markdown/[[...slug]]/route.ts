@@ -4,6 +4,7 @@ import {
   buildHomeMarkdown,
   buildNotFoundMarkdown,
   buildPrivacyMarkdown,
+  buildSeoLandingMarkdown,
 } from "@/lib/agent-markdown";
 
 type RouteContext = {
@@ -62,6 +63,18 @@ async function handleMarkdown(
       "public, max-age=3600",
       request.method
     );
+  }
+
+  if (segments.length === 1) {
+    const landingMarkdown = buildSeoLandingMarkdown(segments[0]);
+    if (landingMarkdown) {
+      return markdownResponse(
+        landingMarkdown,
+        200,
+        "public, max-age=300, stale-while-revalidate=3600",
+        request.method
+      );
+    }
   }
 
   return markdownResponse(

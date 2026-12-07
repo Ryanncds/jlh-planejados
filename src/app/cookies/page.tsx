@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: APP_ROUTE_PATH,
+    canonical: `${SITE_URL}${APP_ROUTE_PATH}`,
   },
   openGraph: {
     title: "Política de Cookies | JLH Planejados",
@@ -37,7 +37,7 @@ const COOKIE_GROUPS = [
     badge: "Sempre ativos",
     isRequired: true,
     description:
-      "Necessários para o funcionamento básico do site e para lembrar sua escolha no aviso de cookies.",
+      "Necessários para o funcionamento básico do site e para lembrar sua escolha de privacidade (armazenada em cookie próprio por até 180 dias e, em caso de dispensa temporária, na sessão).",
   },
   {
     title: "Cookies de desempenho e estatísticas",
@@ -63,6 +63,7 @@ export default function CookiesPage() {
       <header className="container-arch flex items-center justify-between gap-4 border-b border-[#F5F2EB]/10 pb-6">
         <Link
           href="/"
+          aria-label="JLH Planejados — voltar para a página inicial"
           className="inline-flex items-center gap-3.5 rounded-sm transition-opacity duration-200 hover:opacity-90"
         >
           <BrandLogo

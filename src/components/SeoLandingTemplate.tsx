@@ -61,6 +61,17 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
         ],
       },
       {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/${page.slug}#webpage`,
+        url: `${SITE_URL}/${page.slug}`,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        inLanguage: "pt-BR",
+        about: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+      {
         "@type": "Service",
         name: page.shortLabel,
         description: page.metaDescription,
@@ -68,12 +79,12 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
           "@id": `${SITE_URL}/#organization`,
         },
         areaServed: [
-          "Campo Limpo Paulista, SP",
-          "Jundiaí, SP",
-          "Várzea Paulista, SP",
-          "Itupeva, SP",
-          "Louveira, SP",
-          "Cabreúva, SP",
+          { "@type": "City", name: "Campo Limpo Paulista, SP" },
+          { "@type": "City", name: "Jundiaí, SP" },
+          { "@type": "City", name: "Várzea Paulista, SP" },
+          { "@type": "City", name: "Itupeva, SP" },
+          { "@type": "City", name: "Louveira, SP" },
+          { "@type": "City", name: "Cabreúva, SP" },
         ],
         url: `${SITE_URL}/${page.slug}`,
       },
@@ -104,6 +115,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
       <header className="container-arch pt-[calc(env(safe-area-inset-top,0px)+20px)] pb-5 flex items-center justify-between gap-4 border-b border-[#F5F2EB]/10">
         <Link
           href="/"
+          aria-label="JLH Planejados — voltar para a página inicial"
           className="inline-flex items-center gap-3 rounded-sm transition-opacity duration-150 hover:opacity-90"
         >
           <BrandLogo

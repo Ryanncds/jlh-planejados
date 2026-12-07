@@ -131,6 +131,23 @@ function paintBrushedMetalMaps(
   }
 }
 
+function resolveMedalFonts() {
+  if (typeof window === "undefined") {
+    return {
+      display: '"Plus Jakarta Sans", system-ui, sans-serif',
+      sans: '"DM Sans", system-ui, sans-serif',
+    };
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const displayFamily = styles.getPropertyValue("--font-plus-jakarta").trim();
+  const sansFamily = styles.getPropertyValue("--font-dm-sans").trim();
+  const bodyFont = getComputedStyle(document.body).fontFamily.trim();
+  return {
+    display: displayFamily || '"Plus Jakarta Sans", system-ui, sans-serif',
+    sans: sansFamily || bodyFont || '"DM Sans", system-ui, sans-serif',
+  };
+}
+
 function paintMedalFace(
   colorCanvas: HTMLCanvasElement,
   bumpCanvas: HTMLCanvasElement
@@ -138,6 +155,7 @@ function paintMedalFace(
   const size = 1024;
   const cx = size / 2;
   const cy = size / 2;
+  const fonts = resolveMedalFonts();
 
   colorCanvas.width = size;
   colorCanvas.height = size;
@@ -208,10 +226,10 @@ function paintMedalFace(
 
   // Circular arc typography strictly centered at r=412 (zero clipping with 3D rim)
   ctx.fillStyle = goldGrad;
-  ctx.font = '600 32px "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif';
+  ctx.font = `600 32px ${fonts.display}`;
   drawArcTextTop(ctx, "JLH PLANEJADOS", cx, cy, 412, 0.088);
 
-  ctx.font = '500 26px "DM Sans", system-ui, sans-serif';
+  ctx.font = `500 26px ${fonts.sans}`;
   drawArcTextBottom(ctx, "MARCENARIA SOB MEDIDA", cx, cy, 412, 0.064);
 
   // Side architectural diamonds at r=412
@@ -250,7 +268,7 @@ function paintMedalFace(
   ctx.fillStyle = goldGrad;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '700 236px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = `700 236px ${fonts.display}`;
   ctx.fillText("5+", cx + 6, cy - 16);
   ctx.restore();
 
@@ -266,7 +284,7 @@ function paintMedalFace(
   ctx.fillStyle = "#F5F2EB";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '600 28px "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif';
+  ctx.font = `600 28px ${fonts.display}`;
   const label = "ANOS DE GARANTIA";
   const labelWidth = 360;
   const startX = cx - labelWidth / 2;
@@ -292,10 +310,10 @@ function paintMedalFace(
   bctx.stroke();
 
   bctx.fillStyle = "#E8E8E8";
-  bctx.font = '600 32px "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif';
+  bctx.font = `600 32px ${fonts.display}`;
   drawArcTextTop(bctx, "JLH PLANEJADOS", cx, cy, 412, 0.088);
 
-  bctx.font = '500 26px "DM Sans", system-ui, sans-serif';
+  bctx.font = `500 26px ${fonts.sans}`;
   drawArcTextBottom(bctx, "MARCENARIA SOB MEDIDA", cx, cy, 412, 0.064);
 
   for (let i = 0; i < starAngles.length; i++) {
@@ -314,10 +332,10 @@ function paintMedalFace(
   bctx.fillStyle = "#FFFFFF";
   bctx.textAlign = "center";
   bctx.textBaseline = "middle";
-  bctx.font = '700 236px "Plus Jakarta Sans", system-ui, sans-serif';
+  bctx.font = `700 236px ${fonts.display}`;
   bctx.fillText("5+", cx + 6, cy - 16);
 
-  bctx.font = '600 28px "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif';
+  bctx.font = `600 28px ${fonts.display}`;
   for (let i = 0; i < label.length; i++) {
     bctx.fillText(label[i], startX + i * stepX, cy + 164);
   }
@@ -588,6 +606,7 @@ export function GuaranteeMedal3D() {
         brightGoldMat,
         ribCount
       );
+      disposables.push(ribInstances);
       const dummy = new THREE.Object3D();
       for (let i = 0; i < ribCount; i++) {
         const angle = (i / ribCount) * Math.PI * 2;
@@ -908,6 +927,8 @@ export function GuaranteeMedal3D() {
       queueMicrotask(() => {
         if (!isDisposed) setWebglFailed(true);
       });
+      envRenderTarget?.dispose();
+      disposables.forEach((d) => d.dispose());
       if (renderer) {
         renderer.dispose();
       }

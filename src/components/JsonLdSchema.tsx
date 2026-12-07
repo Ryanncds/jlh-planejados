@@ -32,6 +32,7 @@ export function buildOrganizationJsonLd() {
       "Marcenaria JLH",
       "JLH Móveis Planejados",
     ],
+    foundingDate: "2013",
     description: hero.description,
     url: `${SITE_URL}/`,
     logo: {
@@ -102,8 +103,6 @@ export function buildOrganizationJsonLd() {
       "Closets sob medida",
       "Painéis planejados",
     ],
-    keywords:
-      "móveis planejados, marcenaria sob medida, cozinhas planejadas, áreas gourmet, closets, painéis, Jundiaí, Campo Limpo Paulista",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Ambientes planejados sob medida",
@@ -190,6 +189,8 @@ export function JsonLdSchema() {
         name: "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
         description:
           "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
+        keywords:
+          "móveis planejados, marcenaria sob medida, cozinhas planejadas, áreas gourmet, closets, painéis, Jundiaí, Campo Limpo Paulista",
         inLanguage: "pt-BR",
         isPartOf: {
           "@id": `${SITE_URL}/#website`,
@@ -199,7 +200,7 @@ export function JsonLdSchema() {
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${OG_IMAGE_URL}?v=3`,
+          url: OG_IMAGE_URL,
         },
       },
       {

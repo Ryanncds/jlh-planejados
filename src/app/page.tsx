@@ -14,9 +14,9 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { SiteIconSprite } from "@/components/SiteIcons";
 import { SEASONAL_THEME } from "@/lib/seasonal";
-import { SITE_URL } from "@/lib/site-config";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/site-config";
 
-const OG_IMAGE_V3 = `${SITE_URL}/images/og-jlh.jpg?v=3`;
+const OG_IMAGE_V3 = OG_IMAGE_URL;
 
 export const metadata: Metadata = {
   title: {

@@ -130,6 +130,11 @@ export const jlhContent = {
     shortName: "JLH PLANEJADOS",
     region: "Jundiaí e região",
     tagline: "Marcenaria de móveis sob medida",
+    foundedYear: 2013,
+    sinceLabel: "Desde 2013",
+    deliveryTimeLabel: "1 a 3 meses",
+    deliveryTimeSummary:
+      "O prazo médio de fabricação e entrega varia de 1 a 3 meses, conforme a escala e o detalhamento do projeto.",
     logo: {
       src: "/images/imagem_2026-12-04_001420710.png",
       alt: "JLH Planejados — Marcenaria de móveis sob medida",
@@ -168,7 +173,7 @@ export const jlhContent = {
     titleAccent: "viver cada ambiente.",
     titleLines: ["Móveis planejados", "para viver", "cada ambiente."],
     description:
-      "Fabricação própria em Campo Limpo Paulista para Jundiaí e região — cozinhas, áreas gourmet, closets e painéis executados sob medida.",
+      "Desde 2013, fabricação própria em Campo Limpo Paulista para Jundiaí e região — cozinhas, áreas gourmet, closets e painéis executados sob medida.",
     mobileDescription:
       "Cozinhas, áreas gourmet, closets e painéis sob medida em Jundiaí e região.",
     primaryCta: {
@@ -228,7 +233,7 @@ export const jlhContent = {
     id: "sobre",
     title: "Cada móvel nasce das medidas reais do seu espaço.",
     summary:
-      "Marcenaria própria em Campo Limpo Paulista atendendo Jundiaí e região — cada projeto nasce das medidas reais da sua obra.",
+      "Desde 2013, a Marcenaria JLH Planejados desenvolve móveis sob medida com fabricação própria em Campo Limpo Paulista para Jundiaí e região — de cozinhas, áreas gourmet, closets e dormitórios a painéis ripados, home theater, banheiros e ambientes comerciais.",
     studioMedia: {
       src: "/images/projetos/cozinha-provencal-v2.webp",
       alt: "Armários planejados provençais com cristaleiras e acabamento sob medida executados pela JLH Planejados",
@@ -899,7 +904,7 @@ export const jlhContent = {
         title: "Montagem e entrega",
         deliverable: "Instalação conferida",
         description:
-          "Instalação cuidadosa com equipe própria, alinhamento fino de portas e gavetas e conferência completa ambiente por ambiente.",
+          "Instalação limpa e alinhada pela nossa própria equipe, com conferência ambiente por ambiente. O prazo médio de fabricação e entrega varia de 1 a 3 meses, conforme a escala do projeto.",
         media: {
           src: "/images/projetos/living-painel-v2.jpg",
           alt: "Estante sob medida com arcos usinados e alinhamento fino de portas instalados pela JLH Planejados",

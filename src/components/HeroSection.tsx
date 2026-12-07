@@ -89,7 +89,7 @@ export function HeroSection() {
                   scale: 1.05,
                   transformOrigin: "50% 100%",
                   ease: "none",
-                  scrollTrigger: trigger,
+                  scrollTrigger: { ...trigger },
                 });
               }
 
@@ -97,7 +97,7 @@ export function HeroSection() {
                 gsap.to(contentRef.current, {
                   y: -64,
                   ease: "none",
-                  scrollTrigger: trigger,
+                  scrollTrigger: { ...trigger },
                 });
               }
 
@@ -105,7 +105,7 @@ export function HeroSection() {
                 gsap.to(railRef.current, {
                   y: -28,
                   ease: "none",
-                  scrollTrigger: trigger,
+                  scrollTrigger: { ...trigger },
                 });
               }
             }, containerRef);

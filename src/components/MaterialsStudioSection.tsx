@@ -275,7 +275,7 @@ export function MaterialsStudioSection() {
                         swatch={entry.swatch}
                         className="h-11 sm:h-14 w-full border-b"
                       />
-                      <div className="p-3 sm:p-3.5 flex flex-col gap-0.5">
+                      <span className="p-3 sm:p-3.5 flex flex-col gap-0.5">
                         <span className="font-sans text-[0.72rem] font-medium text-[#7D5E3A]">
                           {entry.role}
                         </span>
@@ -285,7 +285,7 @@ export function MaterialsStudioSection() {
                         <span className="font-sans text-[0.75rem] text-muted leading-snug">
                           {entry.swatch.brands}
                         </span>
-                      </div>
+                      </span>
                     </button>
                   );
                 })}
@@ -380,6 +380,7 @@ export function MaterialsStudioSection() {
                 <button
                   type="button"
                   aria-expanded={isCustomizing}
+                  aria-controls="materials-custom-panel"
                   onClick={() => setIsCustomizing((prev) => !prev)}
                   className="min-h-[44px] w-full rounded-[2px] border border-[#1C1916]/16 bg-transparent px-3.5 py-2 flex items-center justify-between gap-2 font-sans text-[0.84rem] font-medium text-ink transition-colors duration-150 hover:border-[#1C1916]/40 cursor-pointer"
                 >
@@ -392,6 +393,7 @@ export function MaterialsStudioSection() {
                 <AnimatePresence initial={false}>
                   {isCustomizing && (
                     <motion.div
+                      id="materials-custom-panel"
                       initial={
                         reducedMotion
                           ? { opacity: 0 }
@@ -505,17 +507,17 @@ export function MaterialsStudioSection() {
                         className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-[#C5A47E]"
                       />
                     )}
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-[1.06rem] sm:text-[1.14rem] font-semibold tracking-[-0.02em] text-ink">
+                    <span className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-display text-[1.06rem] sm:text-[1.14rem] font-semibold tracking-[-0.02em] text-ink">
                         {hw.title}
-                      </h3>
+                      </span>
                       <span className="font-sans text-[0.78rem] font-medium text-[#7D5E3A]">
                         {hw.brands}
                       </span>
-                    </div>
-                    <p className="font-sans text-[0.9rem] leading-[1.56] text-muted max-w-[58ch]">
+                    </span>
+                    <span className="block font-sans text-[0.9rem] leading-[1.56] text-muted max-w-[58ch]">
                       {hw.description}
-                    </p>
+                    </span>
                   </button>
                 );
               })}

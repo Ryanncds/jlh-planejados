@@ -2,8 +2,8 @@ import process from "node:process";
 
 const HOST = "www.jlhplanejados.com.br";
 const SITE_URL = `https://${HOST}`;
-const INDEXNOW_KEY = "8f3c9a2e4b7d1056a9e2c4f8b1d30762";
-const KEY_URL = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
+const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || "").trim();
+const KEY_URL = INDEXNOW_KEY ? `${SITE_URL}/${INDEXNOW_KEY}.txt` : "";
 
 const EXPECTED_LANDING_SLUGS = [
   "cozinhas-planejadas",
@@ -89,8 +89,16 @@ async function checkRedirectsAndAssets() {
     ["favicon.ico", `${SITE_URL}/favicon.ico`],
     ["icon-192.png", `${SITE_URL}/icon-192.png`],
     ["llms.txt", `${SITE_URL}/llms.txt`],
-    ["IndexNow Key", KEY_URL],
+    ...(KEY_URL ? [["IndexNow Key", KEY_URL]] : []),
   ];
+
+  if (!INDEXNOW_KEY) {
+    record(
+      "WARN",
+      "IndexNow Key",
+      "variável INDEXNOW_KEY não definida; validação da chave ignorada"
+    );
+  }
 
   let sitemapXml = "";
 
@@ -293,6 +301,14 @@ async function auditOnPageAndLegal() {
 
 async function submitIndexNow(urlList) {
   console.log("\n3) Envio em tempo real via IndexNow");
+  if (!INDEXNOW_KEY) {
+    record(
+      "WARN",
+      "IndexNow Push",
+      "variável INDEXNOW_KEY não definida; envio ignorado"
+    );
+    return;
+  }
   if (!urlList.length) {
     record("FAIL", "IndexNow", "Nenhuma URL encontrada no sitemap.xml");
     return;

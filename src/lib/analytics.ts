@@ -1,3 +1,5 @@
+import { readStoredConsent } from "@/lib/consent";
+
 export type WhatsAppLocation =
   | "hero"
   | "hero_desktop"
@@ -55,7 +57,11 @@ export function trackEvent<K extends keyof AnalyticsEventMap>(
   eventName: K,
   params: AnalyticsEventMap[K]
 ): void {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+  if (
+    typeof window === "undefined" ||
+    typeof window.gtag !== "function" ||
+    !readStoredConsent()?.analytics
+  ) {
     return;
   }
 

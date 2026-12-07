@@ -67,15 +67,6 @@ export function readStoredConsent(): ConsentPreferences | null {
     // Ignora leitura de cookie se bloqueado pelo navegador
   }
 
-  try {
-    const rawStorage = window.localStorage.getItem(CONSENT_COOKIE_NAME);
-    if (rawStorage) {
-      return parseConsentJson(rawStorage);
-    }
-  } catch {
-    // Modo privado do Safari pode restringir localStorage
-  }
-
   return null;
 }
 
@@ -128,7 +119,7 @@ export function saveConsentPreferences(prefs: {
     }
 
     try {
-      window.localStorage.setItem(CONSENT_COOKIE_NAME, serialized);
+      window.localStorage.removeItem(CONSENT_COOKIE_NAME);
     } catch {
       // Modo privado do Safari pode restringir localStorage
     }

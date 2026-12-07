@@ -47,6 +47,9 @@ export function ProjectLightbox({
   }>({ projectIdx: activeIndex, slideIdx: 0 });
   const lockActiveRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
   const activeItem = isOpen ? items[activeIndex] : null;
@@ -65,7 +68,7 @@ export function ProjectLightbox({
   );
 
   const goPrevMedia = useCallback(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || items.length === 0) return;
     if (currentSlideIdx > 0) {
       setSlideIdx(currentSlideIdx - 1);
       return;
@@ -80,7 +83,7 @@ export function ProjectLightbox({
   }, [activeIndex, currentSlideIdx, items, onSelect, setSlideIdx]);
 
   const goNextMedia = useCallback(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || items.length === 0) return;
     if (currentSlideIdx < slides.length - 1) {
       setSlideIdx(currentSlideIdx + 1);
       return;
@@ -93,14 +96,26 @@ export function ProjectLightbox({
   useEffect(() => {
     if (isOpen && !lockActiveRef.current) {
       lockActiveRef.current = true;
+      prevFocusRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
       window.dispatchEvent(
         new CustomEvent("jlh:scroll-lock", { detail: { id: "lightbox" } })
       );
+      requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
     } else if (!isOpen && lockActiveRef.current) {
       lockActiveRef.current = false;
       window.dispatchEvent(
         new CustomEvent("jlh:scroll-unlock", { detail: { id: "lightbox" } })
       );
+      queueMicrotask(() => {
+        setMediaState({ projectIdx: null, slideIdx: 0 });
+      });
+      prevFocusRef.current?.focus();
+      prevFocusRef.current = null;
     }
   }, [isOpen]);
 
@@ -125,6 +140,25 @@ export function ProjectLightbox({
         goPrevMedia();
       } else if (event.key === "ArrowRight") {
         goNextMedia();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -170,6 +204,7 @@ export function ProjectLightbox({
 
   return createPortal(
     <div
+      ref={dialogRef}
       key="project-lightbox"
       role="dialog"
       aria-modal="true"
@@ -216,6 +251,7 @@ export function ProjectLightbox({
             <IconArrowRight className="h-4 w-4" />
           </button>
           <button
+            ref={closeBtnRef}
             type="button"
             aria-label="Fechar visualização ampliada"
             onClick={onClose}

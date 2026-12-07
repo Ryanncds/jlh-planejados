@@ -77,6 +77,7 @@ export default function Error({ error, reset }: RouteErrorProps) {
       <header className="container-arch relative z-10 flex items-center justify-between">
         <Link
           href="/"
+          aria-label="JLH Planejados — voltar para a página inicial"
           className="inline-flex items-center gap-3.5 rounded-sm transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#C5A47E] focus-visible:outline-offset-4"
         >
           <Image

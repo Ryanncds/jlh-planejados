@@ -67,6 +67,7 @@ export function HairlineRule({ className = "bg-[#1C1916]/12" }: { className?: st
 interface PhotoRevealProps {
   className?: string;
   delay?: number;
+  as?: "div" | "span";
   children: ReactNode;
 }
 
@@ -77,13 +78,34 @@ interface PhotoRevealProps {
 export function PhotoReveal({
   className = "jlh-full-gpu",
   delay = 0,
+  as = "div",
   children,
 }: PhotoRevealProps) {
   const reduced = useReducedMotion();
   const viewportMode = useViewportMode();
 
   if (reduced || viewportMode !== "desktop") {
-    return <div className={className}>{children}</div>;
+    return as === "span" ? (
+      <span className={`block ${className}`}>{children}</span>
+    ) : (
+      <div className={className}>{children}</div>
+    );
+  }
+
+  if (as === "span") {
+    return (
+      <span className={`block overflow-hidden ${className}`}>
+        <motion.span
+          className="block h-full w-full will-change-transform"
+          initial={{ scale: PHOTO_SCALE_FROM }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.9, delay, ease: EASE_PHOTO }}
+        >
+          {children}
+        </motion.span>
+      </span>
+    );
   }
 
   return (

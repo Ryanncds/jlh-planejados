@@ -50,3 +50,8 @@ next-env.d.ts
 # agent tooling
 .agents/
 skills-lock.json
+
+# local archives & internal planning notes
+*.zip
+design-v2.md
+memory-v2.md

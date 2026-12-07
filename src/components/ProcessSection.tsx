@@ -109,63 +109,68 @@ export function ProcessSection() {
                     />
                   )}
 
-                  <button
-                    type="button"
-                    aria-expanded={isActive}
-                    onClick={() => setActiveIndex(idx)}
-                    onMouseEnter={() => {
-                      if (
-                        typeof window !== "undefined" &&
-                        window.innerWidth >= 1024 &&
-                        window.matchMedia("(hover: hover) and (pointer: fine)")
-                          .matches
-                      ) {
-                        setActiveIndex(idx);
-                      }
-                    }}
-                    className="group jlh-step-btn"
-                  >
-                    <div className="flex items-center justify-between gap-4 sm:gap-6">
-                      <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      aria-controls={`process-panel-${step.number}`}
+                      onClick={() => setActiveIndex(idx)}
+                      onMouseEnter={() => {
+                        if (
+                          typeof window !== "undefined" &&
+                          window.innerWidth >= 1024 &&
+                          window.matchMedia("(hover: hover) and (pointer: fine)")
+                            .matches
+                        ) {
+                          setActiveIndex(idx);
+                        }
+                      }}
+                      className="group jlh-step-btn"
+                    >
+                      <span className="flex items-center justify-between gap-4 sm:gap-6">
+                        <span className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                          <span
+                            className={`type-label tabular-nums shrink-0 transition-colors duration-200 ${
+                              isActive
+                                ? "text-[#141210]"
+                                : "text-muted group-hover:text-ink"
+                            }`}
+                          >
+                            {step.number}
+                          </span>
+                          <span className={`jlh-step-h3 ${isActive ? "jlh-step-h3--on" : ""}`}>
+                            {step.title}
+                          </span>
+                        </span>
+
                         <span
-                          className={`type-label tabular-nums shrink-0 transition-colors duration-200 ${
+                          aria-hidden="true"
+                          className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border transition-colors duration-200 ${
                             isActive
-                              ? "text-[#141210]"
-                              : "text-muted group-hover:text-ink"
+                              ? "border-[#141210]/25 bg-[#141210]/8"
+                              : "border-black/10 bg-white/70"
                           }`}
                         >
-                          {step.number}
+                          <span
+                            className={`block h-[1.5px] w-3 transition-colors duration-200 ${
+                              isActive ? "bg-[#141210]" : "bg-muted group-hover:bg-ink"
+                            }`}
+                          />
+                          <span
+                            className={`absolute h-3 w-[1.5px] transition-transform duration-250 ease-out ${
+                              isActive
+                                ? "scale-y-0 bg-[#141210]"
+                                : "scale-y-100 bg-muted group-hover:bg-ink"
+                            }`}
+                          />
                         </span>
-                        <h3 className={`jlh-step-h3 ${isActive ? "jlh-step-h3--on" : ""}`}>
-                          {step.title}
-                        </h3>
-                      </div>
-
-                      <span
-                        aria-hidden="true"
-                        className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border transition-colors duration-200 ${
-                          isActive
-                            ? "border-[#141210]/25 bg-[#141210]/8"
-                            : "border-black/10 bg-white/70"
-                        }`}
-                      >
-                        <span
-                          className={`block h-[1.5px] w-3 transition-colors duration-200 ${
-                            isActive ? "bg-[#141210]" : "bg-muted group-hover:bg-ink"
-                          }`}
-                        />
-                        <span
-                          className={`absolute h-3 w-[1.5px] transition-transform duration-250 ease-out ${
-                            isActive
-                              ? "scale-y-0 bg-[#141210]"
-                              : "scale-y-100 bg-muted group-hover:bg-ink"
-                          }`}
-                        />
                       </span>
-                    </div>
-                  </button>
+                    </button>
+                  </h3>
 
                   <motion.div
+                    id={`process-panel-${step.number}`}
+                    aria-hidden={!isActive}
                     initial={false}
                     animate={{
                       height: isActive ? "auto" : 0,
@@ -187,8 +192,8 @@ export function ProcessSection() {
 
           <HairlineRule className="mt-4 bg-[#1C1916]/10" />
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="type-label text-muted">
-              Atendimento em {jlhContent.brand.region}
+            <span className="type-label text-muted tabular-nums">
+              Prazo médio de {jlhContent.brand.deliveryTimeLabel} conforme a escala do projeto · {jlhContent.brand.region}
             </span>
 
             <LuxuryButton
