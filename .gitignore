@@ -27,6 +27,7 @@ Desktop.ini
 *.pem
 *.key
 *.cert
+secrets.*
 
 # debug
 npm-debug.log*
@@ -49,6 +50,7 @@ next-env.d.ts
 
 # agent tooling
 .agents/
+AGENTS.md
 skills-lock.json
 
 # local archives & internal planning notes

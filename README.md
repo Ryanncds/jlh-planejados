@@ -2,6 +2,8 @@
 
 Site institucional da **JLH Planejados** (marcenaria de móveis planejados sob medida em Campo Limpo Paulista, atendendo Jundiaí e região).
 
+**Site oficial:** [https://jlhplanejados.com.br](https://jlhplanejados.com.br)
+
 ## Stack
 
 - **Framework:** Next.js 16.5 (App Router, Turbopack, Cache Components) + React 19 + TypeScript
