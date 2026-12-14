@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "JLH Planejados — Móveis Planejados em Jundiaí e Campo Limpo Paulista",
+      "JLH Planejados — Marcenaria em Campo Limpo Paulista e Jundiaí",
     template: "%s | JLH Planejados",
   },
   description:
-    "Marcenaria em Campo Limpo Paulista para Jundiaí, Várzea Paulista, Itupeva, Louveira e Cabreúva. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
+    "Marcenaria em Campo Limpo Paulista com móveis planejados sob medida para Jundiaí e região. Cozinhas, closets e áreas gourmet com 5+ anos de garantia.",
   category: "Móveis planejados e marcenaria",
   robots: {
     index: true,

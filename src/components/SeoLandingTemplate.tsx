@@ -35,6 +35,12 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
     .map((idx) => GOOGLE_REVIEWS[idx])
     .filter(Boolean);
   const otherPages = SEO_LANDING_PAGES.filter((p) => p.slug !== page.slug);
+  const faqTopicLabel =
+    page.slug === "moveis-planejados-campo-limpo-paulista"
+      ? "marcenaria em Campo Limpo Paulista"
+      : page.slug === "moveis-planejados-jundiai"
+        ? "móveis planejados em Jundiaí"
+        : page.shortLabel.toLowerCase();
   const whatsappHref = `${contact.whatsappUrl}?text=${encodeURIComponent(
     page.whatsappPrefill
   )}`;
@@ -420,7 +426,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
           <div className="container-arch grid grid-cols-12 items-start gap-y-10 lg:gap-x-12">
             <div className="col-span-12 lg:col-span-4 flex flex-col gap-5">
               <h2 className="type-h2 text-ink">
-                Dúvidas sobre {page.shortLabel.toLowerCase()}.
+                Dúvidas sobre {faqTopicLabel}.
               </h2>
               <p className="type-body text-muted">
                 Envie sua planta ou medidas pelo WhatsApp para receber um

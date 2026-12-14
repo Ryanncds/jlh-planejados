@@ -407,8 +407,106 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
       "Olá! Gostaria de solicitar um orçamento de painel ou estante para sala com a JLH Planejados.",
   },
   {
+    slug: "moveis-planejados-campo-limpo-paulista",
+    shortLabel: "Marcenaria em Campo Limpo Paulista",
+    group: "cidade",
+    metaTitle:
+      "Marcenaria em Campo Limpo Paulista — Móveis Planejados | JLH",
+    metaDescription:
+      "Marcenaria em Campo Limpo Paulista desde 2013 com fábrica própria na Vila Chacrinha. Móveis planejados sob medida, nota 5,0 no Google e 5+ anos de garantia.",
+    keywords: [
+      "marcenaria em Campo Limpo Paulista",
+      "marcenaria em Campo Limpo",
+      "marcenaria Campo Limpo Paulista",
+      "móveis planejados Campo Limpo Paulista",
+      "Marcenaria JLH Campo Limpo Paulista",
+      "marcenaria Botujuru",
+      "móveis planejados Várzea Paulista",
+    ],
+    h1: "Marcenaria em Campo Limpo Paulista: móveis planejados sob medida.",
+    lead: "Oficina própria na Vila Chacrinha (Botujuru), CEP 13238-110 — projetos sob medida para Campo Limpo Paulista, Várzea Paulista e região sem intermediários.",
+    introParagraphs: [
+      "Atuando desde 2013 como marcenaria em Campo Limpo Paulista, a JLH Planejados projeta e fabrica seus móveis na própria oficina na R. das Américas, 60 — Vila Chacrinha (Botujuru), Campo Limpo Paulista - SP, CEP 13238-110. Produzir na cidade garante controle direto do corte, da furação e da pré-montagem antes das peças chegarem ao seu imóvel.",
+      "Atendemos projetos residenciais e comerciais em Campo Limpo Paulista, Várzea Paulista, Jundiaí, Itupeva, Louveira e Cabreúva, mantendo acompanhamento próximo do proprietário durante toda a instalação.",
+    ],
+    highlights: [
+      {
+        title: "Fábrica própria em Campo Limpo Paulista",
+        detail:
+          "Sem revendedores ou terceirização: você fala direto com a marcenaria que projeta, corta e monta.",
+      },
+      {
+        title: "Nota 5,0 com 66 avaliações reais no Google",
+        detail:
+          "Reconhecimento de clientes da região pela pontualidade, capricho no acabamento e preço justo.",
+      },
+      {
+        title: "Transporte próprio e montagem cuidadosa",
+        detail:
+          "Módulos pré-conferidos na oficina e instalados com alinhamento fino e limpeza final.",
+      },
+      {
+        title: "5+ anos de garantia e suporte local",
+        detail:
+          "Segurança de contar com uma marcenaria estabelecida na cidade para qualquer ajuste futuro.",
+      },
+    ],
+    recommendedMaterials: ["louro-freijo", "branco-texturizado", "grafite", "gianduia"],
+    recommendedHardwareId: "telescopica-reforcada",
+    gallery: [
+      {
+        src: "/images/projetos/producaoimagem.webp",
+        alt: "Fábrica e oficina própria da JLH Planejados em Campo Limpo Paulista",
+        caption: "Oficina e frota própria em Campo Limpo Paulista",
+        orientation: "landscape",
+      },
+      {
+        src: "/images/projetos/producao2-v2.webp",
+        alt: "Pré-montagem de gaveteiros e módulos em MDF com corrediças na oficina própria da JLH Planejados em Campo Limpo Paulista",
+        caption: "Pré-montagem de gaveteiros e módulos na oficina",
+        orientation: "landscape",
+      },
+      {
+        src: "/images/projetos/cozinhatop-v2.webp",
+        alt: "Cozinha contemporânea sob medida com iluminação LED e acabamento fino executada pela JLH Planejados",
+        caption: "Cozinha contemporânea com acabamento fino sob medida",
+        orientation: "portrait",
+        objectPosition: "52% 50%",
+      },
+    ],
+    reviewIndices: [2, 0],
+    faqs: [
+      {
+        id: "clp-endereco",
+        question: "Onde fica a Marcenaria JLH em Campo Limpo Paulista?",
+        answer:
+          "Nossa marcenaria fica na R. das Américas, 60 — Vila Chacrinha (Botujuru), Campo Limpo Paulista - SP, CEP 13238-110, com atendimento de segunda a sexta, das 08:00 às 18:00.",
+      },
+      {
+        id: "clp-varzea",
+        question: "Vocês também atendem Várzea Paulista e Jarinu/região?",
+        answer:
+          "Atendemos Campo Limpo Paulista, Várzea Paulista, Jundiaí, Itupeva, Louveira e Cabreúva com medição presencial na obra.",
+      },
+      {
+        id: "clp-comercial",
+        question: "Além de casas, vocês fazem móveis comerciais?",
+        answer:
+          "Sim. Além de cozinhas, closets e salas residenciais, também fabricamos balcões, quiosques e mobiliário corporativo sob medida.",
+      },
+      {
+        id: "clp-orcamento",
+        question: "Como faço para pedir um orçamento sem compromisso?",
+        answer:
+          "Basta enviar sua planta ou medidas pelo WhatsApp (11) 99556-2828 informando os ambientes desejados e a cidade.",
+      },
+    ],
+    whatsappPrefill:
+      "Olá! Estou em Campo Limpo Paulista / região e gostaria de solicitar um orçamento com a JLH Planejados.",
+  },
+  {
     slug: "moveis-planejados-jundiai",
-    shortLabel: "Jundiaí e região",
+    shortLabel: "Móveis Planejados em Jundiaí",
     group: "cidade",
     metaTitle: "Móveis Planejados em Jundiaí — Marcenaria JLH",
     metaDescription:
@@ -500,102 +598,6 @@ export const SEO_LANDING_PAGES: SeoLandingPageData[] = [
     ],
     whatsappPrefill:
       "Olá! Tenho um projeto em Jundiaí e gostaria de solicitar um orçamento com a JLH Planejados.",
-  },
-  {
-    slug: "moveis-planejados-campo-limpo-paulista",
-    shortLabel: "Campo Limpo Paulista",
-    group: "cidade",
-    metaTitle:
-      "Marcenaria e Móveis Planejados em Campo Limpo Paulista | JLH",
-    metaDescription:
-      "Marcenaria e móveis planejados em Campo Limpo Paulista com oficina própria na Vila Chacrinha (Botujuru), CEP 13238-110. Nota 5,0 no Google e 5+ anos de garantia.",
-    keywords: [
-      "móveis planejados Campo Limpo Paulista",
-      "marcenaria Campo Limpo Paulista",
-      "Marcenaria JLH Campo Limpo Paulista",
-      "móveis sob medida Botujuru",
-      "móveis planejados Várzea Paulista",
-    ],
-    h1: "Marcenaria e Móveis Planejados em Campo Limpo Paulista.",
-    lead: "Oficina própria na Vila Chacrinha (Botujuru), CEP 13238-110 — projetos sob medida para Campo Limpo Paulista, Várzea Paulista e região sem intermediários.",
-    introParagraphs: [
-      "A JLH Planejados projeta e fabrica seus móveis na própria oficina na R. das Américas, 60 — Vila Chacrinha (Botujuru), Campo Limpo Paulista - SP, CEP 13238-110. Produzir na cidade garante controle direto do corte, da furação e da pré-montagem antes das peças chegarem ao seu imóvel.",
-      "Atendemos projetos residenciais e comerciais em Campo Limpo Paulista, Várzea Paulista, Jundiaí, Itupeva, Louveira e Cabreúva, mantendo acompanhamento próximo do proprietário durante toda a instalação.",
-    ],
-    highlights: [
-      {
-        title: "Fábrica própria em Campo Limpo Paulista",
-        detail:
-          "Sem revendedores ou terceirização: você fala direto com a marcenaria que projeta, corta e monta.",
-      },
-      {
-        title: "Nota 5,0 com 66 avaliações reais no Google",
-        detail:
-          "Reconhecimento de clientes da região pela pontualidade, capricho no acabamento e preço justo.",
-      },
-      {
-        title: "Transporte próprio e montagem cuidadosa",
-        detail:
-          "Módulos pré-conferidos na oficina e instalados com alinhamento fino e limpeza final.",
-      },
-      {
-        title: "5+ anos de garantia e suporte local",
-        detail:
-          "Segurança de contar com uma marcenaria estabelecida na cidade para qualquer ajuste futuro.",
-      },
-    ],
-    recommendedMaterials: ["louro-freijo", "branco-texturizado", "grafite", "gianduia"],
-    recommendedHardwareId: "telescopica-reforcada",
-    gallery: [
-      {
-        src: "/images/projetos/producaoimagem.webp",
-        alt: "Fábrica e oficina própria da JLH Planejados em Campo Limpo Paulista",
-        caption: "Oficina e frota própria em Campo Limpo Paulista",
-        orientation: "landscape",
-      },
-      {
-        src: "/images/projetos/producao2-v2.webp",
-        alt: "Pré-montagem de gaveteiros e módulos em MDF com corrediças na oficina própria da JLH Planejados em Campo Limpo Paulista",
-        caption: "Pré-montagem de gaveteiros e módulos na oficina",
-        orientation: "landscape",
-      },
-      {
-        src: "/images/projetos/cozinhatop-v2.webp",
-        alt: "Cozinha contemporânea sob medida com iluminação LED e acabamento fino executada pela JLH Planejados",
-        caption: "Cozinha contemporânea com acabamento fino sob medida",
-        orientation: "portrait",
-        objectPosition: "52% 50%",
-      },
-    ],
-    reviewIndices: [2, 0],
-    faqs: [
-      {
-        id: "clp-endereco",
-        question: "Onde fica a Marcenaria JLH em Campo Limpo Paulista?",
-        answer:
-          "Nossa marcenaria fica na R. das Américas, 60 — Vila Chacrinha (Botujuru), Campo Limpo Paulista - SP, CEP 13238-110, com atendimento de segunda a sexta, das 08:00 às 18:00.",
-      },
-      {
-        id: "clp-varzea",
-        question: "Vocês também atendem Várzea Paulista e Jarinu/região?",
-        answer:
-          "Atendemos Campo Limpo Paulista, Várzea Paulista, Jundiaí, Itupeva, Louveira e Cabreúva com medição presencial na obra.",
-      },
-      {
-        id: "clp-comercial",
-        question: "Além de casas, vocês fazem móveis comerciais?",
-        answer:
-          "Sim. Além de cozinhas, closets e salas residenciais, também fabricamos balcões, quiosques e mobiliário corporativo sob medida.",
-      },
-      {
-        id: "clp-orcamento",
-        question: "Como faço para pedir um orçamento sem compromisso?",
-        answer:
-          "Basta enviar sua planta ou medidas pelo WhatsApp (11) 99556-2828 informando os ambientes desejados e a cidade.",
-      },
-    ],
-    whatsappPrefill:
-      "Olá! Estou em Campo Limpo Paulista / região e gostaria de solicitar um orçamento com a JLH Planejados.",
   },
 ];
 

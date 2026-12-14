@@ -321,7 +321,7 @@ export function ContactFooter() {
           className="border-t border-[#F5F2EB]/8 py-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#F5F2EB]/65"
         >
           <span className="font-medium text-[#C5A47E]">
-            Especialidades · Jundiaí e região:
+            Especialidades · Campo Limpo Paulista e região:
           </span>
           {SEO_LANDING_PAGES.map((page) => (
             <Link
