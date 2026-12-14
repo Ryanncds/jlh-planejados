@@ -45,7 +45,7 @@ const cspDirectives = [
   ]
     .filter(Boolean)
     .join(" "),
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self' https://www.ryanncds.tech https://ryanncds.tech",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
@@ -58,10 +58,6 @@ const securityHeaders = [
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
-  },
-  {
-    key: "X-Frame-Options",
-    value: "DENY",
   },
   {
     key: "X-Content-Type-Options",
